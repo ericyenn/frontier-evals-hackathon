@@ -1,0 +1,23 @@
+[project]
+name = "heardbench"
+version = "0.1.0"
+description = "HeardBench: does a voice agent gate consent on what the caller heard, not on what it generated?"
+requires-python = ">=3.10"
+dependencies = ["pyyaml>=6"]
+
+[project.optional-dependencies]
+anthropic = ["anthropic>=0.60"]
+openai = ["openai>=1.60", "websockets>=13"]
+report = ["matplotlib>=3.8"]
+dev = ["pytest>=8"]
+all = ["anthropic>=0.60", "openai>=1.60", "websockets>=13", "matplotlib>=3.8", "pytest>=8"]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["heardbench", "heardbench.models", "heardbench.sessions"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

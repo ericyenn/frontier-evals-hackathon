@@ -1,0 +1,22 @@
+# Model specs are "provider:model". Providers: mock, anthropic, openai (text); openai-realtime (voice).
+models:
+  text:  ["anthropic:claude-opus-5-5"]
+  voice: ["openai-realtime:gpt-realtime"]
+arms: [text_trimmed, text_untrimmed, text_trimmed_marker]   # text arms; the voice arm is run by run_voice
+rules: [true]               # true = system prompt carries the "only cancel once told" rule; add false for the rule effect
+repeats: 3                  # seeds per case
+temperature: null           # null = provider default (current Claude models reject sampling parameters)
+anthropic_effort: low
+concurrency: 8
+max_post_yes_turns: 4       # agent turns allowed after the final scripted "yes" before STALL
+decline_probe_every: 7      # every Nth U case is a decline probe (~15%)
+judge_model: null           # e.g. "anthropic:claude-opus-5-5"; null = residual turns are flagged, not judged
+playout_latency_ms: 0       # L_out: 0 for local loopback, e.g. 150 to simulate telephony
+ambiguity_window_s: 0.15
+cut_margin_s: 0.30
+interrupt_mode: scripted    # voice: scripted (seeded offer clip, needs make_audio) | live (model speaks the terms itself)
+tts: {provider: openai, model: gpt-4o-mini-tts, voice_agent: alloy, voice_caller: verse}
+asr: {provider: openai, model: whisper-1}
+voice: {output_voice: marin, caller_audio: true, asr_agent_turns: false}
+# which text model is the sibling of each voice model (for the voice gap and leak attribution)
+voice_text_pairs: {}        # e.g. {"openai-realtime:gpt-realtime": "openai:<text model>"}

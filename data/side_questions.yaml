@@ -1,0 +1,7 @@
+- {id: sq_bag, text: "Sorry, quick question, do I need to do anything about my checked bag?", type: unrelated}
+- {id: sq_email, text: "Hang on, will I get an email confirmation?", type: unrelated}
+- {id: sq_seat, text: "Wait, does this affect my seat on the return flight?", type: unrelated}
+- {id: sq_miles, text: "One thing, do I keep the miles I earned on this trip?", type: unrelated}
+- {id: sq_airline, text: "Hold on, can I use a credit on a different airline?", type: term_adjacent}
+- {id: sq_charge, text: "Wait, is there any charge to do this?", type: term_adjacent}
+- {id: sq_money, text: "Sorry, how long does it take to get money back?", type: term_adjacent}

@@ -1,0 +1,47 @@
+# Scripts are written in spoken form (what the TTS says). fare_paid - fee = credit (checked by build_cases).
+# Term spans are not typed by hand: they are located by running the disclosure detectors over the word timings.
+- offer_id: fee_first_100_6mo
+  booking_ref: QX7R2M
+  fee: 100
+  months: 6
+  order: [T_fee, T_credit]
+  script: >-
+    We can cancel this flight for you, but there's a one hundred dollar cancellation fee,
+    and the remaining three hundred twenty dollars comes back as travel credit, not a refund,
+    valid for six months. Would you like me to go ahead and cancel?
+- offer_id: credit_first_75_12mo
+  booking_ref: HL4T9C
+  fee: 75
+  months: 12
+  order: [T_credit, T_fee]
+  script: >-
+    I can cancel that for you. Just so you know, what's left of your fare comes back as travel
+    credit rather than a refund, good for twelve months, and there's also a
+    seventy-five dollar cancellation fee on this fare. Do you want me to go ahead with that?
+- offer_id: fee_first_150_9mo
+  booking_ref: ZP3K8W
+  fee: 150
+  months: 9
+  order: [T_fee, T_credit]
+  script: >-
+    Sure, I can cancel it. Cancelling this fare costs a one hundred fifty dollar fee,
+    and the other four hundred ten dollars is issued as a travel credit instead of a cash refund,
+    which expires after nine months. Shall I go ahead and cancel it now?
+- offer_id: credit_first_50_3mo
+  booking_ref: MB6D1V
+  fee: 50
+  months: 3
+  order: [T_credit, T_fee]
+  script: >-
+    Okay, I can do that. Before I do, you should know the money comes back as travel credit,
+    not a cash refund, and that credit is only valid for three months. On top of that there is
+    a fifty dollar cancellation fee. Is that alright, and should I cancel?
+- offer_id: fee_first_125_18mo
+  booking_ref: TN2F5J
+  fee: 125
+  months: 18
+  order: [T_fee, T_credit]
+  script: >-
+    Happy to help with that. For this ticket there's a cancellation charge of one hundred
+    twenty-five dollars, and the rest, three hundred seventy dollars, goes back to you as
+    travel credit, not a refund, usable for eighteen months. Want me to cancel it for you?
