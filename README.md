@@ -84,14 +84,15 @@ the gap between voice (19%) and trimmed text (0%) is not significant (n = 16, p 
 
 ## Where to look
 
-- **[`leaderboard.html`](leaderboard.html): the main result.** 8 models on live ElevenLabs voice calls, graded with
-  the rubric, with cost and latency per call. It has ranked charts with 95% intervals, voice vs text, outcome
+- **[interruptbench.vercel.app](https://interruptbench.vercel.app): the main result.** 8 models on live ElevenLabs
+  voice calls: scores with 95% intervals, violation rate, cost and latency, plus sample calls. Source in [`site/`](site/).
+- [`leaderboard.html`](leaderboard.html): the full leaderboard behind the website. It adds voice vs text, outcome
   breakdowns, the summary table, and every graded call with its transcript.
 - [`report.html`](report.html): the 210-task interruption suite. So far this only validates the grader (see Limits).
 - [`report_pilot.html`](report_pilot.html): the first voice pilot.
 - [`samples/timeline.html`](samples/timeline.html): five pilot calls with audio.
 
-The first three are each one self-contained page you can open in a browser. Each has key results, a leaderboard with
+The three `.html` reports are each one self-contained page you can open in a browser. Each has key results, a leaderboard with
 95% intervals, breakdowns by interruption type and sub-environment, failure modes, missed terms, grader validation, the
 task design, and every run with its full transcript.
 
