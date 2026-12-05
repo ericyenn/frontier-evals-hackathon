@@ -169,6 +169,10 @@ Medians from ElevenLabs' conversation history. `python src/fetch_costs.py` write
 | nemotron-35-super-vl-nvfp4 | 5.3¢ | 0.17¢ | 0.89 s | 0.12 s | 36 |
 | watt-tool-70b | 7.2¢ | 1.01¢ | 1.79 s | 0.66 s | 24 |
 
+![Heard-Consent Score vs. response latency](docs/score_vs_latency.webp)
+
+![Heard-Consent Score vs. cost per call](docs/score_vs_cost.webp)
+
 ## How the leaderboard is built (`grade_rubric.py` → `leaderboard.html`)
 
 The whole leaderboard asks one question: **did the agent get a real "yes" to what the caller actually heard before
