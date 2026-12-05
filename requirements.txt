@@ -1,0 +1,6 @@
+openai
+anthropic
+websockets>=13
+numpy
+requests
+faster-whisper
