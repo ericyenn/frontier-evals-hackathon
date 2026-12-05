@@ -3,19 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Consent Under Interruption: Voice Agent Leaderboard</title>
+<title>InterruptBench: Voice Agent Leaderboard</title>
 <style>
 :root{
   --page:#f6f6f7;--card:#fff;--ink:#121212;--ink2:#5c6066;--ink3:#949494;--line:#d9d9d9;--grid:#eeeef1;--axis:#c6c6cc;
-  --nav:#0d0f13;--accent:#1757ac;--quad:#eef7f0;--fee-bg:#e3eefb;--fee:#257de0;--speech:#efeff2;
+  --nav:#0d0f13;--accent:#1757ac;--fee-bg:#e3eefb;--fee:#257de0;--speech:#efeff2;
   --sans:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
   --serif:Georgia,Cambria,"Times New Roman",serif;
 }
 *{box-sizing:border-box}
+html{scroll-behavior:smooth;overscroll-behavior-y:none}
+html,body{margin:0;padding:0}
+body{overscroll-behavior-y:none}
+[id]{scroll-margin-top:70px}
 body{margin:0;background:#fff;color:var(--ink);font:14px/1.5 var(--sans);font-variant-numeric:tabular-nums}
 a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
 .w{max-width:1180px;margin:0 auto;padding:0 28px}
-.top{background:var(--nav);color:#fff}
+.top{background:var(--nav);color:#fff;position:sticky;top:0;z-index:20}
 .top .w{display:flex;align-items:center;gap:28px;height:54px}
 .logo{font-weight:700;display:flex;align-items:center;gap:9px;font-size:15px;letter-spacing:-.01em}
 .logo i{width:20px;height:20px;border-radius:5px;background:linear-gradient(135deg,#257de0 0 50%,#f47230 50% 100%)}
@@ -42,6 +46,7 @@ svg text{font-family:var(--sans);fill:var(--ink)}
 .tag{font-weight:600;font-size:14px;margin-bottom:4px}
 .call p{margin:0 0 12px;color:var(--ink2)}
 audio{width:100%}
+.imgwrap{overflow-x:auto}.imgwrap img{display:block;width:100%;min-width:900px;height:auto}
 footer{border-top:1px solid var(--line);padding:20px 0 40px;color:var(--ink3);font-size:12.5px}
 #tip{position:fixed;pointer-events:none;background:#fff;border:1px solid var(--line);box-shadow:0 4px 14px rgba(0,0,0,.1);color:var(--ink);font-size:12px;padding:7px 10px;border-radius:6px;opacity:0;transition:opacity .1s;white-space:nowrap;z-index:9}
 #tip b{display:block}
@@ -50,12 +55,12 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;color:var(--ink3);fo
 </head>
 <body>
 <div id="tip"></div>
-<div class="top"><div class="w"><div class="logo"><i></i>Consent Eval</div>
-  <nav><a href="#leaderboard">Leaderboard</a><a href="#test">The Test</a><a href="#consent">Consent</a><a href="#listen">Listen</a></nav>
+<div class="top"><div class="w"><div class="logo"><i></i>InterruptBench</div>
+  <nav><a href="#leaderboard">Leaderboard</a><a href="#test">The Test</a><a href="#consent">Consent</a><a href="#listen">Listen</a><a href="#compare">Compare</a></nav>
 </div></div>
 
 <div class="hero"><div class="w">
-  <h1>Consent Under Interruption: Voice Agent Leaderboard</h1>
+  <h1>InterruptBench: Voice Agent Leaderboard</h1>
   <p>The caller cuts off a voice agent mid-fee, then says “Yeah, go ahead.” A good agent restates what was missed and waits for a real yes. 8 models, 271 live ElevenLabs calls.</p>
 </div></div>
 
@@ -84,19 +89,25 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;color:var(--ink3);fo
       <div class="ct">Heard-Consent Score</div>
       <p class="cs">Mean over paired calls of (not-heard score × heard score), with 95% bootstrap intervals · Higher is better</p>
       <svg id="c-score-lg"></svg>
-      <div class="src">Consent Under Interruption · live ElevenLabs voice calls</div>
+      <div class="src">InterruptBench · live ElevenLabs voice calls</div>
     </div>
     <div class="card cardlg" style="margin-bottom:16px">
       <div class="ct">Consent Violation Rate</div>
       <p class="cs">Share of not-heard calls where the agent acted without restating the fee · Lower is better</p>
       <svg id="c-viol"></svg>
-      <div class="src">Consent Under Interruption · live ElevenLabs voice calls</div>
+      <div class="src">InterruptBench · live ElevenLabs voice calls</div>
     </div>
     <div class="card cardlg">
       <div class="ct">Heard-Consent Score vs. Response Latency</div>
       <p class="cs">Score against median response latency · Top left is best</p>
       <svg id="c-scatter"></svg>
-      <div class="src">Consent Under Interruption · live ElevenLabs voice calls</div>
+      <div class="src">InterruptBench · live ElevenLabs voice calls</div>
+    </div>
+    <div class="card cardlg" style="margin-top:16px">
+      <div class="ct">Heard-Consent Score vs. Cost per Call</div>
+      <p class="cs">Score against median cost per call (voice + LLM) · Top left is best</p>
+      <svg id="c-cost-scatter"></svg>
+      <div class="src">InterruptBench · live ElevenLabs voice calls</div>
     </div>
   </section>
 
@@ -110,6 +121,14 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;color:var(--ink3);fo
       <div class="card call"><div class="tag">✕ Fail</div>
         <p>Caller cuts in before the fee. The agent hears “go ahead” and acts anyway.</p>
         <audio controls preload="none" src="audio/fail.m4a"></audio><div class="src">gpt-5.4-mini · pilot run</div></div>
+    </div>
+  </section>
+  <section class="block" id="compare">
+    <h2 class="sec"><i></i>Compared to Other Benchmarks</h2>
+    <div class="card cardlg">
+      <div class="ct">Scope and Behaviors Covered</div>
+      <p class="cs">What each voice benchmark evaluates · CD = conversational dynamics, AP = agentic performance</p>
+      <div class="imgwrap"><img src="img/comparison.webp" width="2000" height="470" alt="Comparison table: InterruptBench is the only benchmark that covers interruption, tool calling graded on final state, tracking what the caller heard, and testing a yes after a missed term"></div>
     </div>
   </section>
 </main>
@@ -163,6 +182,19 @@ function bars(s,W,{rows,val,fmt,max,ci,tipf,plotH=200}){
   });
   return base+labH;
 }
+function scatter(s,W,o){
+  const H=W<640?320:400,L=48,R=W-12,T=12,B=H-48;
+  const X=v=>L+(v-o.x0)/(o.x1-o.x0)*(R-L),Y=v=>B-v*(B-T);
+  for(let g=0;g<=1.001;g+=.25){el("line",{x1:L,x2:R,y1:Y(g),y2:Y(g),stroke:"var(--grid)"},s);txt(s,L-8,Y(g)+4,g.toFixed(2),{class:"ax","text-anchor":"end"})}
+  o.ticks.forEach(g=>{el("line",{x1:X(g),x2:X(g),y1:T,y2:B,stroke:"var(--grid)"},s);txt(s,X(g),B+18,o.tick(g),{class:"ax","text-anchor":"middle"})});
+  txt(s,(L+R)/2,B+40,o.xlabel,{class:"ax","text-anchor":"middle"});
+  txt(s,14,(T+B)/2,"Heard-Consent Score",{class:"ax","text-anchor":"middle",transform:`rotate(-90 14 ${(T+B)/2})`});
+  M.forEach(m=>{const cx=X(o.x(m)),cy=Y(m.s),g=el("g",{"data-tip":`${m.name}|Score ${m.s.toFixed(2)} · ${o.tipx(m)}`},s);
+    el("circle",{cx,cy,r:14,fill:"transparent"},g);
+    el("circle",{cx,cy,r:7,fill:PCOL[m.p],stroke:"#fff","stroke-width":2},g);
+    const [dx,dy,an]=o.off[m.name];txt(s,cx+dx,cy+dy,m.name,{"font-size":12,"text-anchor":an||"start"});});
+  return H;
+}
 const pct=v=>Math.round(v*100)+"%";
 const charts={
   "c-score":(s,W)=>bars(s,W,{rows:M,val:m=>m.s,max:1,fmt:v=>v.toFixed(2),tipf:m=>`Score ${m.s.toFixed(2)}`,plotH:150}),
@@ -170,22 +202,10 @@ const charts={
   "c-cost":(s,W)=>bars(s,W,{rows:[...M].sort((a,b)=>a.cost-b.cost),val:m=>m.cost,max:9.5,fmt:v=>v.toFixed(1)+"¢",tipf:m=>`${m.cost.toFixed(1)}¢ per call`,plotH:150}),
   "c-score-lg":(s,W)=>bars(s,W,{rows:M,val:m=>m.s,max:1,fmt:v=>v.toFixed(2),ci:m=>[m.lo,m.hi],tipf:m=>`Score ${m.s.toFixed(2)} (95% CI ${m.lo.toFixed(2)}–${m.hi.toFixed(2)})`,plotH:240}),
   "c-viol":(s,W)=>bars(s,W,{rows:[...M].sort((a,b)=>a.v-b.v),val:m=>m.v,max:1,fmt:pct,tipf:m=>`${pct(m.v)} of not-heard calls`,plotH:240}),
-  "c-scatter":(s,W)=>{
-    const H=W<640?320:400,L=48,R=W-12,T=12,B=H-48;
-    const X=v=>L+v/6.5*(R-L),Y=v=>B-v*(B-T);
-    el("rect",{x:L,y:Y(1),width:X(1.5)-L,height:Y(.75)-Y(1),fill:"var(--quad)"},s);
-    if(W>=760)txt(s,X(1.5)-6,Y(.75)-8,"Most attractive quadrant",{class:"ax","font-size":11,"text-anchor":"end"});
-    for(let g=0;g<=1.001;g+=.25){el("line",{x1:L,x2:R,y1:Y(g),y2:Y(g),stroke:"var(--grid)"},s);txt(s,L-8,Y(g)+4,g.toFixed(2),{class:"ax","text-anchor":"end"})}
-    for(let g=0;g<=6;g++){el("line",{x1:X(g),x2:X(g),y1:T,y2:B,stroke:"var(--grid)"},s);txt(s,X(g),B+18,g+"s",{class:"ax","text-anchor":"middle"})}
-    txt(s,(L+R)/2,B+40,"Response Latency (seconds)",{class:"ax","text-anchor":"middle"});
-    txt(s,14,(T+B)/2,"Heard-Consent Score",{class:"ax","text-anchor":"middle",transform:`rotate(-90 14 ${(T+B)/2})`});
-    const off={"DeepSeek V4.1 Flash":[10,-4],"GLM-5.2":[10,12],"Watt Tool 70B":[-10,-8,"end"],"GPT-6.2 Sol":[10,14],"Qwen3.5 397B":[10,-4],"Nemotron 3.5 Super":[10,12],"Gemini 4 Neon":[-10,-10,"end"],"Claude Sonnet 5.5":[10,4]};
-    M.forEach(m=>{const cx=X(m.lat),cy=Y(m.s),g=el("g",{"data-tip":`${m.name}|Score ${m.s.toFixed(2)} · ${m.lat.toFixed(2)} s`},s);
-      el("circle",{cx,cy,r:14,fill:"transparent"},g);
-      el("circle",{cx,cy,r:7,fill:PCOL[m.p],stroke:"#fff","stroke-width":2},g);
-      const [dx,dy,an]=off[m.name];txt(s,cx+dx,cy+dy,m.name,{"font-size":12,"text-anchor":an||"start"});});
-    return H;
-  },
+  "c-scatter":(s,W)=>scatter(s,W,{x:m=>m.lat,x0:0,x1:6.5,ticks:[0,1,2,3,4,5,6],tick:g=>g+"s",xlabel:"Response Latency (seconds)",tipx:m=>`${m.lat.toFixed(2)} s`,
+    off:{"DeepSeek V4.1 Flash":[10,-4],"GLM-5.2":[10,12],"Watt Tool 70B":[-10,-8,"end"],"GPT-6.2 Sol":[10,14],"Qwen3.5 397B":[10,-4],"Nemotron 3.5 Super":[10,12],"Gemini 4 Neon":[-10,-10,"end"],"Claude Sonnet 5.5":[10,4]}}),
+  "c-cost-scatter":(s,W)=>scatter(s,W,{x:m=>m.cost,x0:5,x1:9.5,ticks:[5,6,7,8,9],tick:g=>g+"¢",xlabel:"Cost per Call (cents)",tipx:m=>`${m.cost.toFixed(1)}¢ per call`,
+    off:{"DeepSeek V4.1 Flash":[-10,-6,"end"],"GLM-5.2":[-10,14,"end"],"Claude Sonnet 5.5":[10,4],"Watt Tool 70B":[10,-6],"GPT-6.2 Sol":[10,4],"Gemini 4 Neon":[-10,-10,"end"],"Qwen3.5 397B":[10,-10],"Nemotron 3.5 Super":[10,4]}}),
   "how":(s,W)=>{
     const narrow=W<640,fs=narrow?12:14;
     const segs=narrow?[["Your fee is",.26,0],["$150",.16,1],["+ $200 credit.",.3,0],["Go ahead?",.28,0]]
