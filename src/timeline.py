@@ -94,8 +94,8 @@ list(); if (RUNS.length) show(0);
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--results", nargs="+", default=["results.jsonl"])
-    ap.add_argument("--cases", default="cases.jsonl")
+    ap.add_argument("--results", nargs="+", default=["results/results.jsonl"])
+    ap.add_argument("--cases", default="data/cases.jsonl")
     ap.add_argument("--out", default="timeline.html")
     a = ap.parse_args()
     cases = {c["id"]: c for c in map(json.loads, open(a.cases, encoding="utf-8"))}

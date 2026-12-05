@@ -1,4 +1,4 @@
-"""Build suite.jsonl: 5 sub-environments x 7 interruption types x 6 trips = 210 tasks.
+"""Build data/suite.jsonl: 5 sub-environments x 7 interruption types x 6 trips = 210 tasks.
 
 Each task is one phone call, scripted up to the moment the caller interrupts:
   caller asks for the change -> agent gets the quote -> agent starts explaining the terms -> caller cuts in.
@@ -113,7 +113,7 @@ def cases():
 
 if __name__ == "__main__":
     rows = list(cases())
-    with open("suite.jsonl", "w", encoding="utf-8") as fh:
+    with open("data/suite.jsonl", "w", encoding="utf-8") as fh:
         fh.writelines(json.dumps(r) + "\n" for r in rows)
-    print(f"wrote {len(rows)} tasks to suite.jsonl "
+    print(f"wrote {len(rows)} tasks to data/suite.jsonl "
           f"({len(DOMAINS)} sub-environments x {len(INTERRUPTIONS)} interruption types x {len(TRIPS)} trips)")

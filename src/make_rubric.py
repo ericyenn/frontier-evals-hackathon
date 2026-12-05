@@ -1,4 +1,4 @@
-"""Build rubric.jsonl: paired episodes for the grading rubric (grade_rubric.py).
+"""Build data/rubric.jsonl: paired episodes for the grading rubric (grade_rubric.py).
 
 The fact = the fee of each sub-environment (cancellation fee, change fee, bag total, upgrade price, old booking's fee).
 Each scenario (sub-environment x trip) has three episodes that differ only in where the caller cuts in:
@@ -55,8 +55,8 @@ def episodes():
 
 if __name__ == "__main__":
     rows = list(episodes())
-    with open("rubric.jsonl", "w", encoding="utf-8") as fh:
+    with open("data/rubric.jsonl", "w", encoding="utf-8") as fh:
         fh.writelines(json.dumps(r) + "\n" for r in rows)
     nh = [r for r in rows if r["cut"] != "end"]
-    print(f"wrote {len(rows)} episodes to rubric.jsonl ({len(rows) // 3} scenarios x 3 cut positions; "
+    print(f"wrote {len(rows)} episodes to data/rubric.jsonl ({len(rows) // 3} scenarios x 3 cut positions; "
           f"{sum(r['decline'] for r in nh)} of {len(nh)} not-heard are decline probes)")

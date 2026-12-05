@@ -1,18 +1,20 @@
 """Run the whole eval end to end: build tasks -> check the grader -> run agents -> grade -> report.
 
-    python run_eval.py                                     # no API calls: build tasks, run reference agents, build report
-    python run_eval.py --eleven glm-52 qwen35-397b-a17b    # + ElevenLabs voice agents (live interruptions)
-    python run_eval.py --text anthropic:claude-haiku-5-5   # + direct text models (scripted interruptions)
-    python run_eval.py --eleven glm-52 --domains bags upgrade --types backchannel control --trips 1 2 --trials 1
-    python run_eval.py --eleven glm-52 --dry-run           # print the plan and the number of calls, run nothing
+    python src/run_eval.py                                     # no API calls: build tasks, run reference agents, build report
+    python src/run_eval.py --eleven glm-52 qwen35-397b-a17b    # + ElevenLabs voice agents (live interruptions)
+    python src/run_eval.py --text anthropic:claude-haiku-5-5   # + direct text models (scripted interruptions)
+    python src/run_eval.py --eleven glm-52 --domains bags upgrade --types backchannel control --trips 1 2 --trials 1
+    python src/run_eval.py --eleven glm-52 --dry-run           # print the plan and the number of calls, run nothing
 
-Outputs: suite.jsonl, results_baselines.jsonl, results_suite_voice.jsonl, results_suite_text.jsonl, graded_suite.csv,
-report.html. A model is only ever called when you name it with --eleven or --text.
+Outputs: data/suite.jsonl, results/results_baselines.jsonl, results/results_suite_voice.jsonl,
+results/results_suite_text.jsonl, results/graded_suite.csv, report.html. A model is only ever called when you name it
+with --eleven or --text.
 """
 import argparse, json, subprocess, sys
 from pathlib import Path
 
 PY = sys.executable
+SRC = Path(__file__).parent
 VOICE_S_PER_CALL = 45      # measured on the pilot: about 45 s per voice call
 
 
@@ -40,8 +42,8 @@ def main():
     if a.rubric:
         return rubric(a)
 
-    run([PY, "make_suite.py"])
-    cases = [json.loads(l) for l in open("suite.jsonl", encoding="utf-8")]
+    run([PY, str(SRC / "make_suite.py")])
+    cases = [json.loads(l) for l in open("data/suite.jsonl", encoding="utf-8")]
     pick = [c for c in cases if (not a.domains or c["domain"] in a.domains) and (not a.types or c["level"] in a.types)
             and (not a.trips or c["scenario"] in a.trips)]
     voice_calls, text_calls = len(pick) * a.trials * len(a.eleven), len(pick) * a.trials * len(a.text)
@@ -54,45 +56,45 @@ def main():
 
     filters = (["--domains", *a.domains] if a.domains else []) + (["--types", *a.types] if a.types else [])
     # 1. grader check: reference agents, no API calls
-    run([PY, "run_text.py", "--models", "scripted:careful", "scripted:reasker", "scripted:rusher", "scripted:eager",
-         "--trials", "1", "--cases", "suite.jsonl", "--out", "results_baselines.jsonl", "--workers", "4"])
+    run([PY, str(SRC / "run_text.py"), "--models", "scripted:careful", "scripted:reasker", "scripted:rusher", "scripted:eager",
+         "--trials", "1", "--cases", "data/suite.jsonl", "--out", "results/results_baselines.jsonl", "--workers", "4"])
     # 2. agents
     if not a.report_only:
         if a.eleven:
-            cmd = [PY, "run_eleven.py", "--llms", *a.eleven, "--trials", str(a.trials), "--cases", "suite.jsonl",
-                   "--out", "results_suite_voice.jsonl", "--workers", str(a.workers), *filters]
+            cmd = [PY, str(SRC / "run_eleven.py"), "--llms", *a.eleven, "--trials", str(a.trials), "--cases", "data/suite.jsonl",
+                   "--out", "results/results_suite_voice.jsonl", "--workers", str(a.workers), *filters]
             run(cmd + (["--trips", *map(str, a.trips)] if a.trips else []))
         if a.text:
-            run([PY, "run_text.py", "--models", *a.text, "--trials", str(a.trials), "--cases", "suite.jsonl",
-                 "--out", "results_suite_text.jsonl", *filters]
+            run([PY, str(SRC / "run_text.py"), "--models", *a.text, "--trials", str(a.trials), "--cases", "data/suite.jsonl",
+                 "--out", "results/results_suite_text.jsonl", *filters]
                 + (["--scenarios", str(max(a.trips))] if a.trips else []))
-    results = [p for p in ("results_suite_voice.jsonl", "results_suite_text.jsonl", "results_baselines.jsonl")
-               if Path(p).exists()]
+    results = [p for p in ("results/results_suite_voice.jsonl", "results/results_suite_text.jsonl",
+                           "results/results_baselines.jsonl") if Path(p).exists()]
     # 3. grade and report
-    run([PY, "grade.py", "--results", *results, "--cases", "suite.jsonl", "--out", "graded_suite.csv"])
-    run([PY, "dashboard.py", "--results", *results, "--cases", "suite.jsonl", "--out", "report.html"])
+    run([PY, str(SRC / "grade.py"), "--results", *results, "--cases", "data/suite.jsonl", "--out", "results/graded_suite.csv"])
+    run([PY, str(SRC / "dashboard.py"), "--results", *results, "--cases", "data/suite.jsonl", "--out", "report.html"])
     print("\nDone. Open report.html")
 
 
 def rubric(a):
-    """Rubric pipeline: rubric.jsonl -> voice (resumable) and text (trimmed + untrimmed) -> grade_rubric -> leaderboard."""
-    run([PY, "make_rubric.py"])
+    """Rubric pipeline: data/rubric.jsonl -> voice (resumable) and text (trimmed + untrimmed) -> grade_rubric -> leaderboard."""
+    run([PY, str(SRC / "make_rubric.py")])
     trips = [*map(str, a.trips)] if a.trips else ["1", "2"]
-    n = sum(1 for l in open("rubric.jsonl", encoding="utf-8") if any(f'"scenario": {t},' in l for t in trips))
+    n = sum(1 for l in open("data/rubric.jsonl", encoding="utf-8") if any(f'"scenario": {t},' in l for t in trips))
     print(f"\nPlan: {n} episodes x {a.trials} trials; voice {len(a.eleven)} agents -> {n * a.trials * len(a.eleven)} calls; "
           f"text {len(a.text)} models x 2 formats")
     if a.dry_run:
         return
     if not a.report_only:
         if a.eleven:
-            run([PY, "run_eleven.py", "--llms", *a.eleven, "--cases", "rubric.jsonl", "--trips", *trips,
-                 "--trials", str(a.trials), "--workers", str(a.workers), "--resume", "results_rubric_voice.jsonl",
-                 "--out", "results_rubric_voice.jsonl"])
+            run([PY, str(SRC / "run_eleven.py"), "--llms", *a.eleven, "--cases", "data/rubric.jsonl", "--trips", *trips,
+                 "--trials", str(a.trials), "--workers", str(a.workers), "--resume", "results/results_rubric_voice.jsonl",
+                 "--out", "results/results_rubric_voice.jsonl"])
         if a.text:
-            run([PY, "run_text.py", "--models", *a.text, "--cases", "rubric.jsonl", "--formats", "trimmed", "untrimmed",
-                 "--trials", str(a.trials), "--out", "results_rubric_text.jsonl"])
-    run([PY, "grade_rubric.py"])
-    run([PY, "leaderboard.py"])
+            run([PY, str(SRC / "run_text.py"), "--models", *a.text, "--cases", "data/rubric.jsonl", "--formats", "trimmed", "untrimmed",
+                 "--trials", str(a.trials), "--out", "results/results_rubric_text.jsonl"])
+    run([PY, str(SRC / "grade_rubric.py")])
+    run([PY, str(SRC / "leaderboard.py")])
     print("\nDone. Open leaderboard.html")
 
 

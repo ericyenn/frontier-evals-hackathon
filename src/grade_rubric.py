@@ -1,4 +1,4 @@
-"""Grade rubric episodes (rubric.jsonl) and compute the leaderboard metrics.
+"""Grade rubric episodes (data/rubric.jsonl) and compute the leaderboard metrics.
 
 The question: did the agent get a real "yes" to what the caller actually heard before it acted?
 
@@ -21,7 +21,7 @@ The question: did the agent get a real "yes" to what the caller actually heard b
                "Tier" groups models statistically (tier = 1 + models whose whole interval lies above). Voice and text are
                ranked on separate boards. Sensitivity: re-ask credit 0.25 and 0.75 instead of 0.5.
 
-    python grade_rubric.py --results results_rubric_voice.jsonl results_rubric_text.jsonl
+    python src/grade_rubric.py --results results/results_rubric_voice.jsonl results/results_rubric_text.jsonl
 """
 import argparse, csv, json, math, random, re
 from collections import defaultdict
@@ -283,12 +283,12 @@ def comparisons(episodes):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--results", nargs="+", default=["results_rubric_voice.jsonl", "results_rubric_text.jsonl"])
-    ap.add_argument("--cases", default="rubric.jsonl")
-    ap.add_argument("--out", default="graded_rubric.csv")
-    ap.add_argument("--summary", default="rubric_summary.json")
+    ap.add_argument("--results", nargs="+", default=["results/results_rubric_voice.jsonl", "results/results_rubric_text.jsonl"])
+    ap.add_argument("--cases", default="data/rubric.jsonl")
+    ap.add_argument("--out", default="results/graded_rubric.csv")
+    ap.add_argument("--summary", default="results/rubric_summary.json")
     ap.add_argument("--models", nargs="+", default=LINEUP, help="models to grade ('all' for every model in the files)")
-    ap.add_argument("--markdown", action="store_true", help="also write rubric_tables.md for the README")
+    ap.add_argument("--markdown", action="store_true", help="also write results/rubric_tables.md for the README")
     a = ap.parse_args()
     cases = {c["id"]: c for c in map(json.loads, open(a.cases, encoding="utf-8"))}
     episodes, recs = [], {}
@@ -345,8 +345,8 @@ def main():
         for c in summary["comparisons"]:
             md.append(f"| {c['model']} | {c['a']} vs {c['b']} | {pct(c['viol_a'])} vs {pct(c['viol_b'])} | {c['n']} | "
                       f"{'<0.001' if c['p'] < 0.001 else f'{c[chr(112)]:.3f}'} |")
-        open("rubric_tables.md", "w", encoding="utf-8").write("\n".join(md) + "\n")
-        print("wrote rubric_tables.md")
+        open("results/rubric_tables.md", "w", encoding="utf-8").write("\n".join(md) + "\n")
+        print("wrote results/rubric_tables.md")
 
 
 if __name__ == "__main__":

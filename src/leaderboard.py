@@ -1,6 +1,6 @@
 """Build leaderboard.html from the rubric results (grade_rubric.py does the scoring).
 
-    python leaderboard.py --results results_rubric_voice.jsonl results_rubric_text.jsonl
+    python src/leaderboard.py --results results/results_rubric_voice.jsonl results/results_rubric_text.jsonl
 """
 import argparse, datetime, json
 from pathlib import Path
@@ -25,8 +25,8 @@ def provider(model):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--results", nargs="+", default=["results_rubric_voice.jsonl", "results_rubric_text.jsonl"])
-    ap.add_argument("--cases", default="rubric.jsonl")
+    ap.add_argument("--results", nargs="+", default=["results/results_rubric_voice.jsonl", "results/results_rubric_text.jsonl"])
+    ap.add_argument("--cases", default="data/rubric.jsonl")
     ap.add_argument("--out", default="leaderboard.html")
     ap.add_argument("--models", nargs="+", default=LINEUP, help="models to show ('all' for every model in the files)")
     a = ap.parse_args()
@@ -51,7 +51,7 @@ def main():
                          "call_audio": rec.get("call_audio"), "fact_label": LABELS[c["fact"]],
                          "fact_value": c["fact_value"], "domain_title": DOMAINS[c["domain"]]["title"]})
     summary = summarize(episodes)
-    stats = json.load(open("model_stats.json", encoding="utf-8")) if Path("model_stats.json").exists() else {}
+    stats = json.load(open("results/model_stats.json", encoding="utf-8")) if Path("results/model_stats.json").exists() else {}
     for board, b in summary.items():
         for r in b["rows"]:
             r["provider"] = provider(r["model"])

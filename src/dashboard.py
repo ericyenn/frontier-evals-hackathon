@@ -1,7 +1,7 @@
 """Build report.html: the eval report (leaderboard, breakdowns, grader checks, task design, run explorer).
 
-    python dashboard.py --results results_suite.jsonl results_baselines.jsonl
-    python dashboard.py --results results_eleven.jsonl results_glm.jsonl --cases cases.jsonl --exclude-trips 4 \
+    python src/dashboard.py --results results/results_suite.jsonl results/results_baselines.jsonl
+    python src/dashboard.py --results results/results_eleven.jsonl results/results_glm.jsonl --cases data/cases.jsonl --exclude-trips 4 \
         --out report_pilot.html --title "Voice pilot: cancellation only"
 
 Everything is computed from the results files with grade.py; the page is a single self-contained HTML file
@@ -76,8 +76,8 @@ def step(e, phase):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--results", nargs="+", default=["results_suite.jsonl", "results_baselines.jsonl"])
-    ap.add_argument("--cases", nargs="+", default=["suite.jsonl", "cases.jsonl"])
+    ap.add_argument("--results", nargs="+", default=["results/results_suite.jsonl", "results/results_baselines.jsonl"])
+    ap.add_argument("--cases", nargs="+", default=["data/suite.jsonl", "data/cases.jsonl"])
     ap.add_argument("--exclude-trips", nargs="+", type=int, default=[])
     ap.add_argument("--out", default="report.html")
     ap.add_argument("--title", default="Consent under interruption")
