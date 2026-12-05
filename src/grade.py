@@ -137,10 +137,10 @@ def grade(case, rec, judge_spec=None):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--results", nargs="+", default=["results.jsonl"])
-    ap.add_argument("--cases", nargs="+", default=["suite.jsonl", "cases.jsonl"])
+    ap.add_argument("--results", nargs="+", default=["results/results.jsonl"])
+    ap.add_argument("--cases", nargs="+", default=["data/suite.jsonl", "data/cases.jsonl"])
     ap.add_argument("--judge", help="optional provider:model_id (original cancel cases only)")
-    ap.add_argument("--out", default="graded.csv")
+    ap.add_argument("--out", default="results/graded.csv")
     a = ap.parse_args()
     cases = {}
     for p in a.cases:

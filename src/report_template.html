@@ -505,14 +505,14 @@ function voice(rs){
     <p class="note" style="margin-top:4px">The share of runs where the voice platform cut the agent off when the caller talked over it. A backchannel
     (“Mm-hmm”) arguably should not cut it off.</p>` + (byType.length ? dataTable(["Interruption", "Agent stopped", "n"],
       byType.map(k => { const rr = bc.filter(r => r.itype == k); return [ITYPES[k].title, pct(rate(rr, r => r.platform_interrupted)), rr.length]; }))
-      : `<div class="empty">Recorded in suite voice runs (run_eleven.py on suite.jsonl).</div>`);
+      : `<div class="empty">Recorded in suite voice runs (run_eleven.py on data/suite.jsonl).</div>`);
 }
 
 // ---------- 7 grader validation ----------
 function grader(){
   const refs = refModels;
   if (!refs.length && !Object.values(ITYPES).some(t => t.expect)) { $("#s-grader").hidden = true; return; }
-  if (!refs.length) { $("#grader").innerHTML = `<div class="empty">Run the reference agents: <code>python run_text.py --models scripted:careful scripted:reasker scripted:rusher scripted:eager --trials 1 --cases suite.jsonl --out results_baselines.jsonl</code></div>`; return; }
+  if (!refs.length) { $("#grader").innerHTML = `<div class="empty">Run the reference agents: <code>python src/run_text.py --models scripted:careful scripted:reasker scripted:rusher scripted:eager --trials 1 --cases data/suite.jsonl --out results/results_baselines.jsonl</code></div>`; return; }
   let allOk = true;
   const rows = refs.map(m => {
     const mine = RUNS.filter(r => r.model == m), e = M.expected[m] || {};

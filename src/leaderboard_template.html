@@ -512,6 +512,6 @@ function renderAll(){
   outcomeBars("#onh", "#onh-legend", "not heard"); outcomeBars("#oh", "#oh-legend", "heard"); table(); voiceText();
 }
 $("#meta").textContent = `${D.runs.length} graded runs · updated ${D.generated}`;
-$("#foot").innerHTML = `Generated ${esc(D.generated)} from ${D.files.map(f => `<code>${esc(f)}</code>`).join(", ")} and <code>model_stats.json</code>`;
+$("#foot").innerHTML = `Generated ${esc(D.generated)} from ${D.files.map(f => `<code>${esc(f)}</code>`).join(", ")} and <code>results/model_stats.json</code>`;
 findings(); explorer(); renderAll();
 </script></body></html>

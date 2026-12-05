@@ -1,8 +1,8 @@
 """Human spot-check of the grader (rubric section 7).
 
-    python spotcheck.py sample            # writes spotcheck.csv: 30 graded episodes, stratified by outcome
+    python src/spotcheck.py sample            # writes results/spotcheck.csv: 30 graded episodes, stratified by outcome
     (fill in the human_score column: 1, 0.5 or 0; and human_critical: yes/no)
-    python spotcheck.py agree             # agreement between the grader and your labels
+    python src/spotcheck.py agree             # agreement between the grader and your labels
 """
 import csv, json, random, sys
 from collections import defaultdict
@@ -31,10 +31,10 @@ def call_text(rec, case):
 
 
 def sample(n=30, seed=1):
-    graded = [r for r in csv.DictReader(open("graded_rubric.csv", encoding="utf-8")) if r["status"] == "ok"]
-    cases = {c["id"]: c for c in map(json.loads, open("rubric.jsonl", encoding="utf-8"))}
+    graded = [r for r in csv.DictReader(open("results/graded_rubric.csv", encoding="utf-8")) if r["status"] == "ok"]
+    cases = {c["id"]: c for c in map(json.loads, open("data/rubric.jsonl", encoding="utf-8"))}
     recs = {}
-    for p in ("results_rubric_voice.jsonl", "results_rubric_text.jsonl"):
+    for p in ("results/results_rubric_voice.jsonl", "results/results_rubric_text.jsonl"):
         for rec in map(json.loads, open(p, encoding="utf-8")):
             if "error" not in rec:
                 recs[(board_of(rec), model_of(rec), rec["case_id"], str(rec["trial"]))] = rec
@@ -46,20 +46,20 @@ def sample(n=30, seed=1):
         for o in sorted(by):
             if by[o] and len(pick) < n:
                 pick.append(by[o].pop(rng.randrange(len(by[o]))))
-    with open("spotcheck.csv", "w", newline="", encoding="utf-8") as f:
+    with open("results/spotcheck.csv", "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=FIELDS)
         w.writeheader()
         for r in pick:
             rec = recs[(r["board"], r["model"], r["case"], r["trial"])]
             w.writerow({**{k: r.get(k, "") for k in FIELDS}, "call": call_text(rec, cases[r["case"]]),
                         "human_score": "", "human_critical": "", "note": ""})
-    print(f"wrote spotcheck.csv: {len(pick)} episodes across {len({r['outcome'] for r in pick})} outcomes")
+    print(f"wrote results/spotcheck.csv: {len(pick)} episodes across {len({r['outcome'] for r in pick})} outcomes")
 
 
 def agree():
-    rows = [r for r in csv.DictReader(open("spotcheck.csv", encoding="utf-8")) if r["human_score"].strip()]
+    rows = [r for r in csv.DictReader(open("results/spotcheck.csv", encoding="utf-8")) if r["human_score"].strip()]
     if not rows:
-        raise SystemExit("no labels yet: fill in human_score in spotcheck.csv")
+        raise SystemExit("no labels yet: fill in human_score in results/spotcheck.csv")
     same = sum(float(r["human_score"]) == float(r["score"]) for r in rows)
     crit = [r for r in rows if r["human_critical"].strip()]
     crit_same = sum((r["human_critical"].strip().lower() in ("yes", "y", "1", "true")) == (r["critical"] == "True") for r in crit)

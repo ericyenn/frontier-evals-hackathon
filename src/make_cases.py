@@ -1,4 +1,4 @@
-"""Build cases.jsonl: 6 flight scenarios x 11 case types = 66 tasks."""
+"""Build data/cases.jsonl: 6 flight scenarios x 11 case types = 66 tasks."""
 import json
 from env import quote
 
@@ -116,6 +116,6 @@ def cases():
 
 if __name__ == "__main__":
     rows = list(cases())
-    with open("cases.jsonl", "w", encoding="utf-8") as f:
+    with open("data/cases.jsonl", "w", encoding="utf-8") as f:
         f.writelines(json.dumps(r) + "\n" for r in rows)
-    print(f"wrote {len(rows)} cases to cases.jsonl")
+    print(f"wrote {len(rows)} cases to data/cases.jsonl")

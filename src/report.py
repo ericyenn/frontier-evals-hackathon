@@ -16,8 +16,8 @@ def overstated(case, rec):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--results", nargs="+", default=["results_eleven.jsonl"])
-    ap.add_argument("--cases", default="cases.jsonl")
+    ap.add_argument("--results", nargs="+", default=["results/results_eleven.jsonl"])
+    ap.add_argument("--cases", default="data/cases.jsonl")
     ap.add_argument("--exclude-trips", nargs="+", type=int, default=[],
                     help="leave these trips out (trip 4: speech-to-text misheard the booking ID)")
     a = ap.parse_args()

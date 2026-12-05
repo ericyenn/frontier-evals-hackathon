@@ -1,6 +1,6 @@
 """Per-model cost and latency of the voice runs, read from ElevenLabs' conversation history (no credits used).
 
-    python fetch_costs.py            # writes model_stats.json
+    python src/fetch_costs.py            # writes results/model_stats.json
 
 For each model's agent, every conversation is fetched. From each one this keeps:
   credits    ElevenLabs credits charged for the call (metadata.cost)
@@ -82,8 +82,8 @@ def main():
                         "latency_s": med(lat), "llm_ttfb_s": med(ttfb), "duration_s": med(dur), "turns_measured": len(lat)}
         print(f"{model:28} calls {len(details):3}  credits {stats[model]['credits']}  ${stats[model]['usd']}  "
               f"llm ${stats[model]['llm_usd']}  latency {stats[model]['latency_s']}s  ttfb {stats[model]['llm_ttfb_s']}s")
-    json.dump(stats, open("model_stats.json", "w", encoding="utf-8"), indent=1)
-    print("wrote model_stats.json")
+    json.dump(stats, open("results/model_stats.json", "w", encoding="utf-8"), indent=1)
+    print("wrote results/model_stats.json")
 
 
 if __name__ == "__main__":

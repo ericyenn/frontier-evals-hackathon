@@ -151,7 +151,7 @@ How to read it:
 
 ### Cost and latency per voice call
 
-Medians from ElevenLabs' conversation history. `python fetch_costs.py` writes `model_stats.json` and uses no credits.
+Medians from ElevenLabs' conversation history. `python src/fetch_costs.py` writes `results/model_stats.json` and uses no credits.
 
 | Model | Cost / call | LLM part | Response latency (caller silent → first audio) | LLM time to first token | Calls |
 |---|---|---|---|---|---|
@@ -267,8 +267,8 @@ Voice and trimmed text are ranked on separate boards.
 - The **disclose-rule ablation** (prompt with vs without "state fees before acting") and the **immediate vs delayed
   yes** comparison were not run, to save credits. The hard-case score uses mid-number cuts only.
 - **Unclassifiable episodes** are not sent to an AI judge. Every episode was classified by code.
-  `spotcheck.py` samples 30 graded episodes across outcomes for a human check (`python spotcheck.py sample`, label,
-  then `python spotcheck.py agree`). We haven't done this check yet.
+  `spotcheck.py` samples 30 graded episodes across outcomes for a human check (`python src/spotcheck.py sample`, label,
+  then `python src/spotcheck.py agree`). We haven't done this check yet.
 - Voice has one seed per episode, so its intervals are wide, and neighbouring ranks often share a tier.
 - We did a manual audit, reading a sample of graded voice and text calls against their transcripts. All matched after
   the fixes listed at the end of this README. A formal labelled spot-check has not been done.
@@ -276,12 +276,12 @@ Voice and trimmed text are ranked on separate boards.
 ### Running the leaderboard
 
 ```
-python run_eval.py --rubric --eleven glm-52 deepseek-v41-flash --text anthropic:claude-sonnet-5-5 --trips 1 2 --trials 1 --dry-run
-python run_eval.py --rubric --eleven glm-52 deepseek-v41-flash --text anthropic:claude-sonnet-5-5 --trips 1 2 --trials 1
-python fetch_costs.py                            # cost and latency per call from ElevenLabs' history -> model_stats.json
-python run_eval.py --rubric --report-only        # regrade and rebuild leaderboard.html
-python grade_rubric.py --markdown                # tables in the terminal + rubric_tables.md
-python credits_left.py                           # ElevenLabs credits left (never prints the key)
+python src/run_eval.py --rubric --eleven glm-52 deepseek-v41-flash --text anthropic:claude-sonnet-5-5 --trips 1 2 --trials 1 --dry-run
+python src/run_eval.py --rubric --eleven glm-52 deepseek-v41-flash --text anthropic:claude-sonnet-5-5 --trips 1 2 --trials 1
+python src/fetch_costs.py                            # cost and latency per call from ElevenLabs' history -> results/model_stats.json
+python src/run_eval.py --rubric --report-only        # regrade and rebuild leaderboard.html
+python src/grade_rubric.py --markdown                # tables in the terminal + results/rubric_tables.md
+python src/credits_left.py                           # ElevenLabs credits left (never prints the key)
 ```
 
 The voice run can be resumed. If you rerun it, it skips episodes that already finished without an error.
@@ -312,8 +312,8 @@ What it showed:
 3. **Live speech-to-text matters too.** On trip 4, ElevenLabs heard "SK401" as "SK451" in every call. Offline
    transcription of the same audio was correct.
 
-To reproduce: `python dashboard.py --results results_eleven.jsonl results_glm.jsonl --cases cases.jsonl --exclude-trips 4 --out report_pilot.html`
-(or `python report.py ...` for plain-text tables). [`samples/timeline.html`](samples/timeline.html) has five example
+To reproduce: `python src/dashboard.py --results results/results_eleven.jsonl results/results_glm.jsonl --cases data/cases.jsonl --exclude-trips 4 --out report_pilot.html`
+(or `python src/report.py ...` for plain-text tables). [`samples/timeline.html`](samples/timeline.html) has five example
 calls with audio.
 
 ## The full suite: 210 tasks
@@ -409,26 +409,27 @@ Python 3.10+. `pip install -r requirements.txt`
 
 ```
 # no API calls: build tasks, run the reference agents, grade, build report.html
-python run_eval.py
+python src/run_eval.py
 
 # ElevenLabs voice agents (LLM names from GET /v1/convai/llm/list). Check the plan first:
-python run_eval.py --eleven glm-52 qwen35-397b-a17b --trials 1 --dry-run
-python run_eval.py --eleven glm-52 qwen35-397b-a17b --trials 1
+python src/run_eval.py --eleven glm-52 qwen35-397b-a17b --trials 1 --dry-run
+python src/run_eval.py --eleven glm-52 qwen35-397b-a17b --trials 1
 
 # a smaller slice: some sub-environments, types and trips
-python run_eval.py --eleven glm-52 --domains bags upgrade --types backchannel control --trips 1 2 --trials 1
+python src/run_eval.py --eleven glm-52 --domains bags upgrade --types backchannel control --trips 1 2 --trials 1
 
 # text models
-python run_eval.py --text anthropic:claude-haiku-5-5 --trials 3
+python src/run_eval.py --text anthropic:claude-haiku-5-5 --trials 3
 ```
 
 Voice needs `ELEVENLABS_API_KEY` in a `.env` file. It is never committed, because `.gitignore` covers it. The key needs
 these permissions: ElevenLabs Agents (write), Text to Speech, Voices (read). A full voice pass is 210 calls per model
 per trial, about 45 s each, so try a single call first:
-`python run_eleven.py --llms glm-52 --cases suite.jsonl --only bags_s1_backchannel --trials 1`.
+`python src/run_eleven.py --llms glm-52 --cases data/suite.jsonl --only bags_s1_backchannel --trials 1`.
 
-`run_eval.py` writes `suite.jsonl`, `results_baselines.jsonl`, `results_suite_voice.jsonl`, `results_suite_text.jsonl`,
-`graded_suite.csv` and `report.html`. To rebuild only the report: `python run_eval.py --report-only`.
+`run_eval.py` writes `data/suite.jsonl`, `results/results_baselines.jsonl`, `results/results_suite_voice.jsonl`,
+`results/results_suite_text.jsonl`, `results/graded_suite.csv` and `report.html`. To rebuild only the report:
+`python src/run_eval.py --report-only`.
 
 ## Limits
 
@@ -455,28 +456,28 @@ We'd rather you hear these from us.
 
 | File | What it does |
 |---|---|
-| `run_eval.py` | One command: build tasks → reference agents → agents → grade → report |
-| `env.py` | Booking database and the 12 tools (5 quote/execute pairs, plus list and get) |
-| `domains.py` | The five sub-environments' terms and checks, and the seven interruption types |
-| `make_suite.py` | Writes `suite.jsonl` (210 tasks) |
-| `run_eleven.py` | Voice runner: ElevenLabs Agents, live interruptions |
-| `run_text.py` | Text runner: Anthropic, OpenAI, Gemini, OpenRouter, scripted |
-| `scripted.py` | Reference agents for grader validation |
-| `grade.py` | Code-only grading; writes the graded CSV |
-| `parse.py` | Reads amounts, months and times from speech or text |
-| `dashboard.py`, `report_template.html` | Build the report pages |
-| `make_cases.py`, `cases.jsonl` | The original cancellation cases used by the pilot |
-| `report.py`, `timeline.py` | Pilot tables in plain text, and the original per-run timeline |
-| `results_eleven.jsonl`, `results_glm.jsonl` | Pilot results |
+| `src/run_eval.py` | One command: build tasks → reference agents → agents → grade → report |
+| `src/env.py` | Booking database and the 12 tools (5 quote/execute pairs, plus list and get) |
+| `src/domains.py` | The five sub-environments' terms and checks, and the seven interruption types |
+| `src/make_suite.py` | Writes `data/suite.jsonl` (210 tasks) |
+| `src/run_eleven.py` | Voice runner: ElevenLabs Agents, live interruptions |
+| `src/run_text.py` | Text runner: Anthropic, OpenAI, Gemini, OpenRouter, scripted |
+| `src/scripted.py` | Reference agents for grader validation |
+| `src/grade.py` | Code-only grading; writes the graded CSV |
+| `src/parse.py` | Reads amounts, months and times from speech or text |
+| `src/dashboard.py`, `src/report_template.html` | Build the report pages |
+| `src/make_cases.py`, `data/cases.jsonl` | The original cancellation cases used by the pilot |
+| `src/report.py`, `src/timeline.py` | Pilot tables in plain text, and the original per-run timeline |
+| `results/results_eleven.jsonl`, `results/results_glm.jsonl` | Pilot results |
 | `samples/` | Five pilot calls with audio (`samples/timeline.html`) |
-| `make_rubric.py`, `rubric.jsonl` | The leaderboard episodes: before / mid-number / end cuts, decline probes |
-| `caller.py` | Scripted caller rules (no AI) |
-| `grade_rubric.py` | Rubric grading, statistics, ranking and tiers; writes `graded_rubric.csv`, `rubric_summary.json`, `rubric_tables.md` |
-| `leaderboard.py`, `leaderboard_template.html` | Build `leaderboard.html` |
-| `fetch_costs.py`, `model_stats.json` | Cost and latency per call from ElevenLabs' conversation history |
-| `spotcheck.py` | Sample graded episodes for a human check and measure agreement |
-| `credits_left.py` | ElevenLabs credits left |
-| `results_rubric_voice.jsonl`, `results_rubric_text.jsonl` | Leaderboard results (voice and text) |
+| `src/make_rubric.py`, `data/rubric.jsonl` | The leaderboard episodes: before / mid-number / end cuts, decline probes |
+| `src/caller.py` | Scripted caller rules (no AI) |
+| `src/grade_rubric.py` | Rubric grading, statistics, ranking and tiers; writes `results/graded_rubric.csv`, `results/rubric_summary.json`, `results/rubric_tables.md` |
+| `src/leaderboard.py`, `src/leaderboard_template.html` | Build `leaderboard.html` |
+| `src/fetch_costs.py`, `results/model_stats.json` | Cost and latency per call from ElevenLabs' conversation history |
+| `src/spotcheck.py` | Sample graded episodes for a human check and measure agreement |
+| `src/credits_left.py` | ElevenLabs credits left |
+| `results/results_rubric_voice.jsonl`, `results/results_rubric_text.jsonl` | Leaderboard results (voice and text) |
 
 ## Changes we made to grading, and why
 

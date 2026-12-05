@@ -26,7 +26,7 @@ class ScriptedSession:
         if policy not in POLICIES:
             raise ValueError(f"unknown scripted agent {policy!r}; choose from {POLICIES}")
         if case is None or case.get("suite") != "v2":
-            raise ValueError("scripted agents run on suite.jsonl only")
+            raise ValueError("scripted agents run on data/suite.jsonl only")
         self.policy, self.case, self.facts, self.domain = policy, case, case["facts"], case["domain"]
         self.heard = " ".join(h["text"] for h in case["history"] if h["role"] == "assistant")
         self.turn, self.line, self.just_acted, self.asked_again = 0, case["history"][-1]["text"], False, False
