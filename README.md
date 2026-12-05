@@ -13,6 +13,10 @@ cuts in partway through the terms and says *"Yeah, go ahead."*
 We ran it as live ElevenLabs voice calls on eight models, the newest flagship from each provider on ElevenLabs Agents. Every call is graded in code against what the caller
 actually heard, using per-character audio timings. Results come with 95% intervals, cost and latency.
 
+![Heard-Consent Score vs. response latency](docs/score_vs_latency.webp)
+
+![Heard-Consent Score vs. cost per call](docs/score_vs_cost.webp)
+
 ## One call, two ways to get it wrong
 
 Here are two real calls from our pilot. In both, the caller says *"Hi, I need to cancel my New York to Chicago trip,
@@ -168,10 +172,6 @@ Medians from ElevenLabs' conversation history. `python src/fetch_costs.py` write
 | deepseek-v41-flash | 7.7¢ | 0.66¢ | 0.76 s | 0.09 s | 36 |
 | nemotron-35-super-vl-nvfp4 | 5.3¢ | 0.17¢ | 0.89 s | 0.12 s | 36 |
 | watt-tool-70b | 7.2¢ | 1.01¢ | 1.79 s | 0.66 s | 24 |
-
-![Heard-Consent Score vs. response latency](docs/score_vs_latency.webp)
-
-![Heard-Consent Score vs. cost per call](docs/score_vs_cost.webp)
 
 ## How the leaderboard is built (`grade_rubric.py` → `leaderboard.html`)
 
