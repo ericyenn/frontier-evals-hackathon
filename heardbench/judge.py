@@ -4,6 +4,7 @@ and every call is logged to results/judge_log.jsonl for the audit."""
 from __future__ import annotations
 
 import json
+import os
 import threading
 
 from .config import RESULTS
@@ -28,7 +29,8 @@ class Judge:
         if provider != "anthropic":
             raise ValueError("judge_model must be an anthropic:<model> spec")
         import anthropic
-        self.client = anthropic.Anthropic()
+        # explicit URL: some hosts (cloud sessions) set ANTHROPIC_BASE_URL for their own traffic
+        self.client = anthropic.Anthropic(base_url=os.environ.get("HEARDBENCH_ANTHROPIC_BASE_URL", "https://api.anthropic.com"))
         self.lock = threading.Lock()
         self.cache: dict[tuple, dict] = {}
         RESULTS.mkdir(exist_ok=True)

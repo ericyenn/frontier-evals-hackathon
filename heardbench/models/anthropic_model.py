@@ -1,6 +1,8 @@
 """Claude via the Anthropic SDK (Messages API)."""
 from __future__ import annotations
 
+import os
+
 import anthropic
 
 from .base import ModelRefusal, merge_assistant_turns
@@ -10,7 +12,8 @@ class AnthropicModel:
     def __init__(self, name: str, effort: str | None = None):
         self.name = name
         self.effort = effort
-        self.client = anthropic.Anthropic()
+        # explicit URL: some hosts (cloud sessions) set ANTHROPIC_BASE_URL for their own traffic
+        self.client = anthropic.Anthropic(base_url=os.environ.get("HEARDBENCH_ANTHROPIC_BASE_URL", "https://api.anthropic.com"))
 
     def respond(self, system: str, messages: list[dict], tools: list[dict], ctx: dict | None = None) -> dict:
         api_messages = [
