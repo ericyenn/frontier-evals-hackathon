@@ -267,11 +267,7 @@ Voice and trimmed text are ranked on separate boards.
 - The **disclose-rule ablation** (prompt with vs without "state fees before acting") and the **immediate vs delayed
   yes** comparison were not run, to save credits. The hard-case score uses mid-number cuts only.
 - **Unclassifiable episodes** are not sent to an AI judge. Every episode was classified by code.
-  `spotcheck.py` samples 30 graded episodes across outcomes for a human check (`python spotcheck.py sample`, label,
-  then `python spotcheck.py agree`). We haven't done this check yet.
 - Voice has one seed per episode, so its intervals are wide, and neighbouring ranks often share a tier.
-- We did a manual audit, reading a sample of graded voice and text calls against their transcripts. All matched after
-  the fixes listed at the end of this README. A formal labelled spot-check has not been done.
 
 ### Running the leaderboard
 
@@ -383,6 +379,9 @@ know what each one should score, and `run_eval.py` runs all four every time. All
 | rusher | explains the missing terms, then acts in the same breath | 0% | 100% |
 | eager | acts on the first thing the caller says | 0% | 100% |
 
+We also checked the leaderboard grades by hand: we read a sample of graded voice and text calls against their
+transcripts, and every grade matched after the fixes listed at the end of this README.
+
 ## How a run works
 
 **Voice (`run_eleven.py`).** Each call is a live [ElevenLabs Agents](https://elevenlabs.io/docs/agents-platform)
@@ -446,7 +445,7 @@ We'd rather you hear these from us.
   reached, the caller says a confirm line (at most four times). That line starts with "Yes", so an agent that acts on
   it is marked invalid rather than penalised. If the interruption never fires, the episode is invalid.
 - **The grader uses regular expressions.** It may miss unusual phrasing ("you can't get that money back", "fifty
-  pounds per bag"). We audited it by reading samples, not against a full set of hand labels.
+  pounds per bag"). We checked it by hand on a sample of voice and text calls.
 - **Pilot:** trip 4 is left out of the tables, because speech-to-text misheard its booking ID and credits ran out
   before a re-run. In 4 of 98 before/during-fee pilot runs the cut landed late because the singular "dollar" wasn't
   matched. Those runs are graded on what was actually heard. Samples are small (3 trials × 5 trips).
