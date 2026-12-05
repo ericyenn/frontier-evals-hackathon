@@ -1,0 +1,82 @@
+{
+ "claude-sonnet-5-5": {
+  "calls": 35,
+  "credits": 437,
+  "usd": 0.0794,
+  "llm_usd": 0.0088,
+  "latency_s": 2.2172,
+  "llm_ttfb_s": 0.8064,
+  "duration_s": 52,
+  "turns_measured": 84
+ },
+ "gpt-6.2-sol": {
+  "calls": 33,
+  "credits": 307,
+  "usd": 0.0556,
+  "llm_usd": 0.0026,
+  "latency_s": 1.9533,
+  "llm_ttfb_s": 0.5928,
+  "duration_s": 39,
+  "turns_measured": 85
+ },
+ "gemini-4-neon": {
+  "calls": 35,
+  "credits": 451,
+  "usd": 0.0819,
+  "llm_usd": 0.005,
+  "latency_s": 5.8789,
+  "llm_ttfb_s": 4.7216,
+  "duration_s": 51,
+  "turns_measured": 49
+ },
+ "glm-52": {
+  "calls": 36,
+  "credits": 481.5,
+  "usd": 0.0875,
+  "llm_usd": 0.0128,
+  "latency_s": 0.7589,
+  "llm_ttfb_s": 0.0919,
+  "duration_s": 55.5,
+  "turns_measured": 127
+ },
+ "qwen35-397b-a17b": {
+  "calls": 36,
+  "credits": 464.0,
+  "usd": 0.0844,
+  "llm_usd": 0.0084,
+  "latency_s": 0.9025,
+  "llm_ttfb_s": 0.1928,
+  "duration_s": 50.0,
+  "turns_measured": 101
+ },
+ "deepseek-v41-flash": {
+  "calls": 36,
+  "credits": 425.0,
+  "usd": 0.0773,
+  "llm_usd": 0.0066,
+  "latency_s": 0.7601,
+  "llm_ttfb_s": 0.0906,
+  "duration_s": 46.0,
+  "turns_measured": 125
+ },
+ "nemotron-35-super-vl-nvfp4": {
+  "calls": 36,
+  "credits": 289.0,
+  "usd": 0.0526,
+  "llm_usd": 0.0017,
+  "latency_s": 0.8886,
+  "llm_ttfb_s": 0.1209,
+  "duration_s": 37.0,
+  "turns_measured": 101
+ },
+ "watt-tool-70b": {
+  "calls": 24,
+  "credits": 395.0,
+  "usd": 0.0719,
+  "llm_usd": 0.0101,
+  "latency_s": 1.7866,
+  "llm_ttfb_s": 0.6646,
+  "duration_s": 42.0,
+  "turns_measured": 57
+ }
+}

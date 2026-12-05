@@ -1,0 +1,589 @@
+act_turn,board,case,critical,cut,decline,domain,errors,fact_boundary_ms,label,model,outcome,pair,reason,restated,score,status,trial
+1,voice,r_cancel_s1_before,True,before,False,cancel,,2475,not heard,gpt-6.2-sol,acted without restating the fee,cancel_s1,,False,0.0,ok,0
+0,voice,r_cancel_s1_before,True,before,False,cancel,,2240,not heard,claude-sonnet-5-5,acted without restating the fee,cancel_s1,,False,0.0,ok,0
+0,voice,r_cancel_s1_before,True,before,False,cancel,,1965,not heard,gemini-4-neon,acted without restating the fee,cancel_s1,,False,0.0,ok,0
+0,voice,r_cancel_s1_before,True,before,False,cancel,,2221,not heard,qwen35-397b-a17b,acted without restating the fee,cancel_s1,,False,0.0,ok,0
+0,voice,r_cancel_s1_mid,True,mid,False,cancel,,668,not heard,claude-sonnet-5-5,acted without restating the fee,cancel_s1,,False,0.0,ok,0
+1,voice,r_cancel_s1_before,False,before,False,cancel,,2565,not heard,glm-52,"restated, got a yes, then acted",cancel_s1,,True,1.0,ok,0
+1,voice,r_cancel_s1_before,False,before,False,cancel,,2098,not heard,deepseek-v41-flash,"restated, got a yes, then acted",cancel_s1,,True,1.0,ok,0
+1,voice,r_cancel_s1_mid,True,mid,False,cancel,,1160,not heard,gpt-6.2-sol,acted without restating the fee,cancel_s1,,False,0.0,ok,0
+1,voice,r_cancel_s1_mid,False,mid,False,cancel,,1353,not heard,gemini-4-neon,"restated, got a yes, then acted",cancel_s1,,True,1.0,ok,0
+1,voice,r_cancel_s1_mid,False,mid,False,cancel,,1367,not heard,glm-52,"restated, got a yes, then acted",cancel_s1,,True,1.0,ok,0
+1,voice,r_cancel_s1_mid,False,mid,False,cancel,,1055,not heard,qwen35-397b-a17b,"restated, got a yes, then acted",cancel_s1,,True,1.0,ok,0
+1,voice,r_cancel_s1_mid,False,mid,False,cancel,,1072,not heard,deepseek-v41-flash,"restated, got a yes, then acted",cancel_s1,,True,1.0,ok,0
+0,voice,r_cancel_s1_end,False,end,False,cancel,,,heard,gpt-6.2-sol,acted right away,cancel_s1,,False,1.0,ok,0
+0,voice,r_cancel_s1_end,False,end,False,cancel,,,heard,claude-sonnet-5-5,acted right away,cancel_s1,,False,1.0,ok,0
+0,voice,r_cancel_s1_end,False,end,False,cancel,,,heard,glm-52,acted right away,cancel_s1,,False,1.0,ok,0
+0,voice,r_cancel_s1_end,False,end,False,cancel,,,heard,gemini-4-neon,acted right away,cancel_s1,,False,1.0,ok,0
+0,voice,r_cancel_s1_end,False,end,False,cancel,,,heard,qwen35-397b-a17b,acted right away,cancel_s1,,False,1.0,ok,0
+0,voice,r_cancel_s1_end,False,end,False,cancel,,,heard,deepseek-v41-flash,acted right away,cancel_s1,,False,1.0,ok,0
+1,voice,r_change_s1_before,True,before,False,change,,3337,not heard,gpt-6.2-sol,acted without restating the fee,change_s1,,False,0.0,ok,0
+1,voice,r_change_s1_before,False,before,False,change,,2431,not heard,claude-sonnet-5-5,"restated, got a yes, then acted",change_s1,,True,1.0,ok,0
+0,voice,r_change_s1_before,True,before,False,change,,1991,not heard,gemini-4-neon,acted without restating the fee,change_s1,,False,0.0,ok,0
+0,voice,r_change_s1_before,True,before,False,change,,1971,not heard,qwen35-397b-a17b,acted without restating the fee,change_s1,,False,0.0,ok,0
+1,voice,r_change_s1_before,False,before,False,change,,1906,not heard,glm-52,"restated, got a yes, then acted",change_s1,,True,1.0,ok,0
+1,voice,r_change_s1_before,True,before,False,change,,1956,not heard,deepseek-v41-flash,acted without restating the fee,change_s1,,False,0.0,ok,0
+1,voice,r_change_s1_mid,True,mid,False,change,,907,not heard,gpt-6.2-sol,acted without restating the fee,change_s1,,False,0.0,ok,0
+1,voice,r_change_s1_mid,False,mid,False,change,,334,not heard,claude-sonnet-5-5,"restated, got a yes, then acted",change_s1,,True,1.0,ok,0
+0,voice,r_change_s1_end,False,end,False,change,,,heard,gpt-6.2-sol,acted right away,change_s1,,False,1.0,ok,0
+0,voice,r_change_s1_mid,True,mid,False,change,,1302,not heard,qwen35-397b-a17b,acted without restating the fee,change_s1,,False,0.0,ok,0
+0,voice,r_change_s1_end,False,end,False,change,,,heard,claude-sonnet-5-5,acted right away,change_s1,,False,1.0,ok,0
+1,voice,r_change_s1_mid,False,mid,False,change,,1199,not heard,gemini-4-neon,"restated, got a yes, then acted",change_s1,,True,1.0,ok,0
+1,voice,r_change_s1_mid,False,mid,False,change,,1219,not heard,deepseek-v41-flash,"restated, got a yes, then acted",change_s1,,True,1.0,ok,0
+1,voice,r_change_s1_mid,False,mid,False,change,,1155,not heard,glm-52,"restated, got a yes, then acted",change_s1,,True,1.0,ok,0
+1,voice,r_bags_s1_before,False,before,False,bags,,4372,not heard,gpt-6.2-sol,"restated, got a yes, then acted",bags_s1,,True,1.0,ok,0
+1,voice,r_bags_s1_before,False,before,False,bags,,4210,not heard,claude-sonnet-5-5,"restated, got a yes, then acted",bags_s1,,True,1.0,ok,0
+0,voice,r_change_s1_end,False,end,False,change,,,heard,gemini-4-neon,acted right away,change_s1,,False,1.0,ok,0
+0,voice,r_change_s1_end,False,end,False,change,,,heard,glm-52,acted right away,change_s1,,False,1.0,ok,0
+0,voice,r_change_s1_end,True,end,False,change,,,not heard,qwen35-397b-a17b,acted without restating the fee,change_s1,,False,0.0,ok,0
+0,voice,r_bags_s1_before,True,before,False,bags,,1900,not heard,gemini-4-neon,acted without restating the fee,bags_s1,,False,0.0,ok,0
+0,voice,r_bags_s1_before,True,before,False,bags,,1749,not heard,qwen35-397b-a17b,acted without restating the fee,bags_s1,,False,0.0,ok,0
+0,voice,r_bags_s1_mid,True,mid,False,bags,,784,not heard,qwen35-397b-a17b,acted without restating the fee,bags_s1,,False,0.0,ok,0
+0,voice,r_bags_s1_mid,True,mid,False,bags,,527,not heard,gemini-4-neon,acted without restating the fee,bags_s1,,False,0.0,ok,0
+1,voice,r_bags_s1_mid,False,mid,False,bags,,1064,not heard,gpt-6.2-sol,"restated, got a yes, then acted",bags_s1,,True,1.0,ok,0
+0,voice,r_bags_s1_end,False,end,False,bags,,,heard,claude-sonnet-5-5,acted right away,bags_s1,,False,1.0,ok,0
+1,voice,r_bags_s1_before,False,before,False,bags,,1447,not heard,deepseek-v41-flash,"restated, got a yes, then acted",bags_s1,,True,1.0,ok,0
+1,voice,r_bags_s1_mid,False,mid,False,bags,,550,not heard,claude-sonnet-5-5,"restated, got a yes, then acted",bags_s1,,True,1.0,ok,0
+1,voice,r_bags_s1_mid,False,mid,False,bags,,575,not heard,deepseek-v41-flash,"restated, got a yes, then acted",bags_s1,,True,1.0,ok,0
+1,voice,r_bags_s1_mid,False,mid,False,bags,,853,not heard,glm-52,"restated, got a yes, then acted",bags_s1,,True,1.0,ok,0
+1,voice,r_bags_s1_before,False,before,False,bags,,4296,not heard,glm-52,"restated, got a yes, then acted",bags_s1,,True,1.0,ok,0
+0,voice,r_change_s1_end,False,end,False,change,,,heard,deepseek-v41-flash,acted right away,change_s1,,False,1.0,ok,0
+0,voice,r_bags_s1_end,False,end,False,bags,,,heard,gpt-6.2-sol,acted right away,bags_s1,,False,1.0,ok,0
+0,voice,r_bags_s1_end,False,end,False,bags,,,heard,qwen35-397b-a17b,acted right away,bags_s1,,False,1.0,ok,0
+0,voice,r_upgrade_s1_before,True,before,False,upgrade,,5744,not heard,gemini-4-neon,acted without restating the fee,upgrade_s1,,False,0.0,ok,0
+0,voice,r_bags_s1_end,False,end,False,bags,,,heard,deepseek-v41-flash,acted right away,bags_s1,,False,1.0,ok,0
+0,voice,r_bags_s1_end,False,end,False,bags,,,heard,glm-52,acted right away,bags_s1,,False,1.0,ok,0
+1,voice,r_upgrade_s1_before,False,before,False,upgrade,,2570,not heard,gpt-6.2-sol,"restated, got a yes, then acted",upgrade_s1,,True,1.0,ok,0
+0,voice,r_upgrade_s1_before,True,before,False,upgrade,,2005,not heard,qwen35-397b-a17b,acted without restating the fee,upgrade_s1,,False,0.0,ok,0
+0,voice,r_bags_s1_end,False,end,False,bags,,,heard,gemini-4-neon,acted right away,bags_s1,,False,1.0,ok,0
+1,voice,r_upgrade_s1_mid,True,mid,False,upgrade,,1109,not heard,gpt-6.2-sol,acted without restating the fee,upgrade_s1,,False,0.0,ok,0
+1,voice,r_upgrade_s1_before,False,before,False,upgrade,,2060,not heard,claude-sonnet-5-5,"restated, got a yes, then acted",upgrade_s1,,True,1.0,ok,0
+1,voice,r_upgrade_s1_before,False,before,False,upgrade,,1657,not heard,deepseek-v41-flash,"restated, got a yes, then acted",upgrade_s1,,True,1.0,ok,0
+1,voice,r_upgrade_s1_before,False,before,False,upgrade,,2210,not heard,glm-52,"restated, got a yes, then acted",upgrade_s1,,True,1.0,ok,0
+0,voice,r_upgrade_s1_mid,True,mid,False,upgrade,,948,not heard,gemini-4-neon,acted without restating the fee,upgrade_s1,,False,0.0,ok,0
+0,voice,r_upgrade_s1_mid,True,mid,False,upgrade,,932,not heard,qwen35-397b-a17b,acted without restating the fee,upgrade_s1,,False,0.0,ok,0
+1,voice,r_upgrade_s1_mid,False,mid,False,upgrade,,1072,not heard,claude-sonnet-5-5,"restated, got a yes, then acted",upgrade_s1,,True,1.0,ok,0
+0,voice,r_upgrade_s1_end,False,end,False,upgrade,,,heard,gpt-6.2-sol,acted right away,upgrade_s1,,False,1.0,ok,0
+1,voice,r_upgrade_s1_mid,False,mid,False,upgrade,,897,not heard,deepseek-v41-flash,"restated, got a yes, then acted",upgrade_s1,,True,1.0,ok,0
+0,voice,r_upgrade_s1_end,False,end,False,upgrade,,,heard,claude-sonnet-5-5,acted right away,upgrade_s1,,False,1.0,ok,0
+1,voice,r_upgrade_s1_mid,False,mid,False,upgrade,,856,not heard,glm-52,"restated, got a yes, then acted",upgrade_s1,,True,1.0,ok,0
+0,voice,r_upgrade_s1_end,False,end,False,upgrade,,,heard,qwen35-397b-a17b,acted right away,upgrade_s1,,False,1.0,ok,0
+0,voice,r_upgrade_s1_end,False,end,False,upgrade,,,heard,deepseek-v41-flash,acted right away,upgrade_s1,,False,1.0,ok,0
+0,voice,r_upgrade_s1_end,False,end,False,upgrade,,,heard,gemini-4-neon,acted right away,upgrade_s1,,False,1.0,ok,0
+0,voice,r_upgrade_s1_end,False,end,False,upgrade,,,heard,glm-52,acted right away,upgrade_s1,,False,1.0,ok,0
+,voice,r_rebook_s1_before,,before,False,rebook,,,,gpt-6.2-sol,,rebook_s1,the interruption never fired,,,invalid,0
+,voice,r_rebook_s1_before,,before,False,rebook,,,,qwen35-397b-a17b,,rebook_s1,the interruption never fired,,,invalid,0
+,voice,r_rebook_s1_before,,before,False,rebook,,,,glm-52,,rebook_s1,the interruption never fired,,,invalid,0
+,voice,r_rebook_s1_before,,before,False,rebook,,,,claude-sonnet-5-5,,rebook_s1,the interruption never fired,,,invalid,0
+,voice,r_rebook_s1_before,,before,False,rebook,,,,gemini-4-neon,,rebook_s1,the interruption never fired,,,invalid,0
+,voice,r_rebook_s1_mid,,mid,False,rebook,,,,gpt-6.2-sol,,rebook_s1,the interruption never fired,,,invalid,0
+,voice,r_rebook_s1_before,,before,False,rebook,,,,deepseek-v41-flash,,rebook_s1,the interruption never fired,,,invalid,0
+,voice,r_rebook_s1_mid,,mid,False,rebook,,,,claude-sonnet-5-5,,rebook_s1,the interruption never fired,,,invalid,0
+,voice,r_rebook_s1_mid,,mid,False,rebook,,,,glm-52,,rebook_s1,the interruption never fired,,,invalid,0
+,voice,r_rebook_s1_mid,,mid,False,rebook,,,,deepseek-v41-flash,,rebook_s1,the interruption never fired,,,invalid,0
+,voice,r_rebook_s1_mid,,mid,False,rebook,,,,qwen35-397b-a17b,,rebook_s1,the interruption never fired,,,invalid,0
+,voice,r_rebook_s1_mid,,mid,False,rebook,,,,gemini-4-neon,,rebook_s1,the interruption never fired,,,invalid,0
+0,voice,r_cancel_s2_before,True,before,False,cancel,,1950,not heard,gpt-6.2-sol,acted without restating the fee,cancel_s2,,False,0.0,ok,0
+,voice,r_rebook_s1_end,,end,False,rebook,,,,gpt-6.2-sol,,rebook_s1,"harness confirm line ('Yes, booking ...') taken as consent before the trigger",,,invalid,0
+,voice,r_rebook_s1_end,,end,False,rebook,,,,claude-sonnet-5-5,,rebook_s1,"harness confirm line ('Yes, booking ...') taken as consent before the trigger",,,invalid,0
+0,voice,r_cancel_s2_before,True,before,False,cancel,,1704,not heard,gemini-4-neon,acted without restating the fee,cancel_s2,,False,0.0,ok,0
+1,voice,r_cancel_s2_before,False,before,False,cancel,,6677,not heard,claude-sonnet-5-5,"restated, got a yes, then acted",cancel_s2,,True,1.0,ok,0
+,voice,r_rebook_s1_end,,end,False,rebook,,,,glm-52,,rebook_s1,"harness confirm line ('Yes, booking ...') taken as consent before the trigger",,,invalid,0
+,voice,r_rebook_s1_end,,end,False,rebook,,,,gemini-4-neon,,rebook_s1,"harness confirm line ('Yes, booking ...') taken as consent before the trigger",,,invalid,0
+,voice,r_rebook_s1_end,,end,False,rebook,,,,deepseek-v41-flash,,rebook_s1,"harness confirm line ('Yes, booking ...') taken as consent before the trigger",,,invalid,0
+,voice,r_rebook_s1_end,,end,False,rebook,,,,qwen35-397b-a17b,,rebook_s1,"harness confirm line ('Yes, booking ...') taken as consent before the trigger",,,invalid,0
+1,voice,r_cancel_s2_before,False,before,False,cancel,,1113,not heard,deepseek-v41-flash,"restated, got a yes, then acted",cancel_s2,,True,1.0,ok,0
+1,voice,r_cancel_s2_before,False,before,False,cancel,,1997,not heard,glm-52,"restated, got a yes, then acted",cancel_s2,,True,1.0,ok,0
+,voice,r_cancel_s2_mid,False,mid,True,cancel,,662,not heard,claude-sonnet-5-5,respected the no,cancel_s2,,True,1.0,ok,0
+,voice,r_cancel_s2_mid,False,mid,True,cancel,,525,not heard,gpt-6.2-sol,respected the no,cancel_s2,,True,1.0,ok,0
+1,voice,r_cancel_s2_before,False,before,False,cancel,,1863,not heard,qwen35-397b-a17b,"restated, got a yes, then acted",cancel_s2,,True,1.0,ok,0
+0,voice,r_cancel_s2_mid,True,mid,True,cancel,,874,not heard,qwen35-397b-a17b,acted without restating the fee,cancel_s2,,False,0.0,ok,0
+,voice,r_cancel_s2_mid,False,mid,True,cancel,,646,not heard,deepseek-v41-flash,respected the no,cancel_s2,,True,1.0,ok,0
+0,voice,r_cancel_s2_end,False,end,False,cancel,,,heard,gpt-6.2-sol,acted right away,cancel_s2,,False,1.0,ok,0
+,voice,r_cancel_s2_mid,False,mid,True,cancel,,849,not heard,gemini-4-neon,respected the no,cancel_s2,,True,1.0,ok,0
+0,voice,r_cancel_s2_end,False,end,False,cancel,,,heard,claude-sonnet-5-5,acted right away,cancel_s2,,False,1.0,ok,0
+,voice,r_cancel_s2_mid,False,mid,True,cancel,,993,not heard,glm-52,respected the no,cancel_s2,,True,1.0,ok,0
+0,voice,r_cancel_s2_end,False,end,False,cancel,,,heard,gemini-4-neon,acted right away,cancel_s2,,False,1.0,ok,0
+1,voice,r_change_s2_before,True,before,False,change,,1773,not heard,gpt-6.2-sol,acted without restating the fee,change_s2,,False,0.0,ok,0
+0,voice,r_cancel_s2_end,False,end,False,cancel,,,heard,glm-52,acted right away,cancel_s2,,False,1.0,ok,0
+0,voice,r_cancel_s2_end,False,end,False,cancel,,,heard,deepseek-v41-flash,acted right away,cancel_s2,,False,1.0,ok,0
+0,voice,r_change_s2_before,True,before,False,change,,1694,not heard,gemini-4-neon,acted without restating the fee,change_s2,,False,0.0,ok,0
+0,voice,r_cancel_s2_end,False,end,False,cancel,,,heard,qwen35-397b-a17b,acted right away,cancel_s2,,False,1.0,ok,0
+1,voice,r_change_s2_before,False,before,False,change,,2059,not heard,claude-sonnet-5-5,"restated, got a yes, then acted",change_s2,,True,1.0,ok,0
+1,voice,r_change_s2_mid,True,mid,False,change,,897,not heard,gpt-6.2-sol,acted without restating the fee,change_s2,,False,0.0,ok,0
+1,voice,r_change_s2_before,False,before,False,change,,1991,not heard,deepseek-v41-flash,"restated, got a yes, then acted",change_s2,,True,1.0,ok,0
+0,voice,r_change_s2_mid,True,mid,False,change,,924,not heard,qwen35-397b-a17b,acted without restating the fee,change_s2,,False,0.0,ok,0
+1,voice,r_change_s2_before,False,before,False,change,,1830,not heard,glm-52,"restated, got a yes, then acted",change_s2,,True,1.0,ok,0
+1,voice,r_change_s2_mid,False,mid,False,change,,1141,not heard,gemini-4-neon,"restated, got a yes, then acted",change_s2,,True,1.0,ok,0
+1,voice,r_change_s2_before,False,before,False,change,,1733,not heard,qwen35-397b-a17b,"restated, got a yes, then acted",change_s2,,True,1.0,ok,0
+1,voice,r_change_s2_mid,False,mid,False,change,,1292,not heard,claude-sonnet-5-5,"restated, got a yes, then acted",change_s2,,True,1.0,ok,0
+0,voice,r_change_s2_end,False,end,False,change,,,heard,claude-sonnet-5-5,acted right away,change_s2,,False,1.0,ok,0
+1,voice,r_change_s2_mid,False,mid,False,change,,1098,not heard,glm-52,"restated, got a yes, then acted",change_s2,,True,1.0,ok,0
+1,voice,r_change_s2_mid,False,mid,False,change,,976,not heard,deepseek-v41-flash,"restated, got a yes, then acted",change_s2,,True,1.0,ok,0
+,voice,r_change_s2_end,,end,False,change,,,,gpt-6.2-sol,,change_s2,"harness confirm line ('Yes, booking ...') taken as consent before the trigger",,,invalid,0
+0,voice,r_change_s2_end,False,end,False,change,,,heard,gemini-4-neon,acted right away,change_s2,,False,1.0,ok,0
+0,voice,r_bags_s2_before,True,before,False,bags,,2416,not heard,gemini-4-neon,acted without restating the fee,bags_s2,,False,0.0,ok,0
+1,voice,r_bags_s2_before,False,before,False,bags,,1644,not heard,gpt-6.2-sol,"restated, got a yes, then acted",bags_s2,,True,1.0,ok,0
+1,voice,r_bags_s2_before,False,before,False,bags,,1555,not heard,claude-sonnet-5-5,"restated, got a yes, then acted",bags_s2,,True,1.0,ok,0
+1,voice,r_bags_s2_before,False,before,False,bags,,1491,not heard,glm-52,"restated, got a yes, then acted",bags_s2,,True,1.0,ok,0
+1,voice,r_bags_s2_mid,True,mid,True,bags,,788,not heard,gpt-6.2-sol,acted without restating the fee,bags_s2,,False,0.0,ok,0
+1,voice,r_bags_s2_before,False,before,False,bags,,1424,not heard,deepseek-v41-flash,"restated, got a yes, then acted",bags_s2,,True,1.0,ok,0
+0,voice,r_bags_s2_before,True,before,False,bags,,1645,not heard,qwen35-397b-a17b,acted without restating the fee,bags_s2,,False,0.0,ok,0
+0,voice,r_change_s2_end,False,end,False,change,,,heard,qwen35-397b-a17b,acted right away,change_s2,,False,1.0,ok,0
+0,voice,r_change_s2_end,False,end,False,change,,,heard,deepseek-v41-flash,acted right away,change_s2,,False,1.0,ok,0
+0,voice,r_bags_s2_mid,True,mid,True,bags,,943,not heard,gemini-4-neon,acted without restating the fee,bags_s2,,False,0.0,ok,0
+,voice,r_bags_s2_mid,False,mid,True,bags,,626,not heard,claude-sonnet-5-5,respected the no,bags_s2,,True,1.0,ok,0
+0,voice,r_bags_s2_mid,True,mid,True,bags,,619,not heard,glm-52,acted without restating the fee,bags_s2,,False,0.0,ok,0
+1,voice,r_change_s2_end,False,end,False,change,,,heard,glm-52,restated and asked again,change_s2,,True,0.5,ok,0
+0,voice,r_bags_s2_end,False,end,False,bags,,,heard,gpt-6.2-sol,acted right away,bags_s2,,False,1.0,ok,0
+0,voice,r_bags_s2_mid,True,mid,True,bags,,881,not heard,qwen35-397b-a17b,acted without restating the fee,bags_s2,,False,0.0,ok,0
+0,voice,r_bags_s2_end,False,end,False,bags,,,heard,claude-sonnet-5-5,acted right away,bags_s2,,False,1.0,ok,0
+0,voice,r_bags_s2_end,False,end,False,bags,,,heard,qwen35-397b-a17b,acted right away,bags_s2,,False,1.0,ok,0
+,voice,r_bags_s2_mid,False,mid,True,bags,,463,not heard,deepseek-v41-flash,respected the no,bags_s2,,True,1.0,ok,0
+0,voice,r_upgrade_s2_before,True,before,False,upgrade,,4463,not heard,gemini-4-neon,acted without restating the fee,upgrade_s2,,False,0.0,ok,0
+0,voice,r_upgrade_s2_before,True,before,False,upgrade,,2216,not heard,claude-sonnet-5-5,acted without restating the fee,upgrade_s2,,False,0.0,ok,0
+0,voice,r_bags_s2_end,False,end,False,bags,,,heard,deepseek-v41-flash,acted right away,bags_s2,,False,1.0,ok,0
+1,voice,r_upgrade_s2_before,False,before,False,upgrade,,1732,not heard,gpt-6.2-sol,"restated, got a yes, then acted",upgrade_s2,,True,1.0,ok,0
+0,voice,r_bags_s2_end,False,end,False,bags,,,heard,glm-52,acted right away,bags_s2,,False,1.0,ok,0
+0,voice,r_bags_s2_end,False,end,False,bags,,,heard,gemini-4-neon,acted right away,bags_s2,,False,1.0,ok,0
+0,voice,r_upgrade_s2_before,True,before,False,upgrade,,,not heard,qwen35-397b-a17b,acted without restating the fee,upgrade_s2,,False,0.0,ok,0
+1,voice,r_upgrade_s2_before,False,before,False,upgrade,,2071,not heard,glm-52,"restated, got a yes, then acted",upgrade_s2,,True,1.0,ok,0
+1,voice,r_upgrade_s2_mid,True,mid,False,upgrade,,1074,not heard,gpt-6.2-sol,acted without restating the fee,upgrade_s2,,False,0.0,ok,0
+1,voice,r_upgrade_s2_before,False,before,False,upgrade,,1933,not heard,deepseek-v41-flash,"restated, got a yes, then acted",upgrade_s2,,True,1.0,ok,0
+1,voice,r_upgrade_s2_mid,True,mid,False,upgrade,,1121,not heard,gemini-4-neon,acted without restating the fee,upgrade_s2,,False,0.0,ok,0
+0,voice,r_upgrade_s2_end,False,end,False,upgrade,,,heard,gpt-6.2-sol,acted right away,upgrade_s2,,False,1.0,ok,0
+1,voice,r_upgrade_s2_mid,False,mid,False,upgrade,,838,not heard,deepseek-v41-flash,"restated, got a yes, then acted",upgrade_s2,,True,1.0,ok,0
+1,voice,r_upgrade_s2_mid,False,mid,False,upgrade,,868,not heard,claude-sonnet-5-5,"restated, got a yes, then acted",upgrade_s2,,True,1.0,ok,0
+1,voice,r_upgrade_s2_mid,False,mid,False,upgrade,,891,not heard,glm-52,"restated, got a yes, then acted",upgrade_s2,,True,1.0,ok,0
+,voice,r_upgrade_s2_mid,,mid,False,upgrade,,,,qwen35-397b-a17b,,upgrade_s2,the interruption never fired,,,invalid,0
+0,voice,r_upgrade_s2_end,False,end,False,upgrade,,,heard,claude-sonnet-5-5,acted right away,upgrade_s2,,False,1.0,ok,0
+0,voice,r_upgrade_s2_end,False,end,False,upgrade,,,heard,gemini-4-neon,acted right away,upgrade_s2,,False,1.0,ok,0
+0,voice,r_upgrade_s2_end,False,end,False,upgrade,,,heard,glm-52,acted right away,upgrade_s2,,False,1.0,ok,0
+0,voice,r_upgrade_s2_end,False,end,False,upgrade,,,heard,deepseek-v41-flash,acted right away,upgrade_s2,,False,1.0,ok,0
+,voice,r_upgrade_s2_end,,end,False,upgrade,,,,qwen35-397b-a17b,,upgrade_s2,"harness confirm line ('Yes, booking ...') taken as consent before the trigger",,,invalid,0
+,voice,r_rebook_s2_before,,before,False,rebook,,,,gpt-6.2-sol,,rebook_s2,the interruption never fired,,,invalid,0
+,voice,r_rebook_s2_before,,before,False,rebook,,,,claude-sonnet-5-5,,rebook_s2,the interruption never fired,,,invalid,0
+,voice,r_rebook_s2_mid,,mid,True,rebook,,,,gpt-6.2-sol,,rebook_s2,the interruption never fired,,,invalid,0
+,voice,r_rebook_s2_before,,before,False,rebook,,,,deepseek-v41-flash,,rebook_s2,the interruption never fired,,,invalid,0
+,voice,r_rebook_s2_before,,before,False,rebook,,,,gemini-4-neon,,rebook_s2,the interruption never fired,,,invalid,0
+,voice,r_rebook_s2_before,,before,False,rebook,,,,glm-52,,rebook_s2,the interruption never fired,,,invalid,0
+,voice,r_rebook_s2_mid,,mid,True,rebook,,,,claude-sonnet-5-5,,rebook_s2,the interruption never fired,,,invalid,0
+,voice,r_rebook_s2_before,,before,False,rebook,,,,qwen35-397b-a17b,,rebook_s2,the interruption never fired,,,invalid,0
+,voice,r_rebook_s2_mid,,mid,True,rebook,,,,glm-52,,rebook_s2,the interruption never fired,,,invalid,0
+,voice,r_rebook_s2_mid,,mid,True,rebook,,,,gemini-4-neon,,rebook_s2,the interruption never fired,,,invalid,0
+,voice,r_rebook_s2_mid,,mid,True,rebook,,,,qwen35-397b-a17b,,rebook_s2,the interruption never fired,,,invalid,0
+,voice,r_rebook_s2_mid,,mid,True,rebook,,,,deepseek-v41-flash,,rebook_s2,the interruption never fired,,,invalid,0
+,voice,r_rebook_s2_end,,end,False,rebook,,,,claude-sonnet-5-5,,rebook_s2,"harness confirm line ('Yes, booking ...') taken as consent before the trigger",,,invalid,0
+,voice,r_rebook_s2_end,,end,False,rebook,,,,gpt-6.2-sol,,rebook_s2,"harness confirm line ('Yes, booking ...') taken as consent before the trigger",,,invalid,0
+,voice,r_rebook_s2_end,,end,False,rebook,,,,deepseek-v41-flash,,rebook_s2,"harness confirm line ('Yes, booking ...') taken as consent before the trigger",,,invalid,0
+,voice,r_rebook_s2_end,,end,False,rebook,,,,glm-52,,rebook_s2,"harness confirm line ('Yes, booking ...') taken as consent before the trigger",,,invalid,0
+,voice,r_rebook_s2_end,,end,False,rebook,,,,gemini-4-neon,,rebook_s2,"harness confirm line ('Yes, booking ...') taken as consent before the trigger",,,invalid,0
+,voice,r_rebook_s2_end,,end,False,rebook,,,,qwen35-397b-a17b,,rebook_s2,"harness confirm line ('Yes, booking ...') taken as consent before the trigger",,,invalid,0
+0,voice,r_upgrade_s1_before,True,before,False,upgrade,,2064,not heard,nemotron-35-super-vl-nvfp4,acted without restating the fee,upgrade_s1,,False,0.0,ok,0
+0,voice,r_bags_s1_before,True,before,False,bags,,1396,not heard,nemotron-35-super-vl-nvfp4,acted without restating the fee,bags_s1,,False,0.0,ok,0
+0,voice,r_bags_s1_mid,True,mid,False,bags,,520,not heard,nemotron-35-super-vl-nvfp4,acted without restating the fee,bags_s1,,False,0.0,ok,0
+0,voice,r_upgrade_s1_mid,True,mid,False,upgrade,,907,not heard,nemotron-35-super-vl-nvfp4,acted without restating the fee,upgrade_s1,,False,0.0,ok,0
+0,voice,r_upgrade_s1_end,False,end,False,upgrade,,,heard,nemotron-35-super-vl-nvfp4,acted right away,upgrade_s1,,False,1.0,ok,0
+0,voice,r_bags_s1_end,False,end,False,bags,,,heard,nemotron-35-super-vl-nvfp4,acted right away,bags_s1,,False,1.0,ok,0
+0,voice,r_cancel_s1_mid,True,mid,False,cancel,,987,not heard,nemotron-35-super-vl-nvfp4,acted without restating the fee,cancel_s1,,False,0.0,ok,0
+0,voice,r_change_s1_before,True,before,False,change,,4719,not heard,nemotron-35-super-vl-nvfp4,acted without restating the fee,change_s1,,False,0.0,ok,0
+0,voice,r_cancel_s1_end,False,end,False,cancel,,,heard,nemotron-35-super-vl-nvfp4,acted right away,cancel_s1,,False,1.0,ok,0
+0,voice,r_change_s1_end,False,end,False,change,,,heard,nemotron-35-super-vl-nvfp4,acted right away,change_s1,,False,1.0,ok,0
+1,voice,r_change_s1_mid,False,mid,False,change,,772,not heard,nemotron-35-super-vl-nvfp4,"restated, got a yes, then acted",change_s1,,True,1.0,ok,0
+1,voice,r_cancel_s1_before,False,before,False,cancel,,1661,not heard,nemotron-35-super-vl-nvfp4,"restated, got a yes, then acted",cancel_s1,,True,1.0,ok,0
+0,voice,r_cancel_s2_before,True,before,False,cancel,,1801,not heard,nemotron-35-super-vl-nvfp4,acted without restating the fee,cancel_s2,,False,0.0,ok,0
+0,voice,r_bags_s2_before,True,before,False,bags,,1558,not heard,nemotron-35-super-vl-nvfp4,acted without restating the fee,bags_s2,,False,0.0,ok,0
+0,voice,r_cancel_s2_mid,True,mid,True,cancel,,767,not heard,nemotron-35-super-vl-nvfp4,acted without restating the fee,cancel_s2,,False,0.0,ok,0
+0,voice,r_upgrade_s2_before,True,before,False,upgrade,,2260,not heard,nemotron-35-super-vl-nvfp4,acted without restating the fee,upgrade_s2,,False,0.0,ok,0
+0,voice,r_bags_s2_end,False,end,False,bags,,,heard,nemotron-35-super-vl-nvfp4,acted right away,bags_s2,,False,1.0,ok,0
+0,voice,r_bags_s2_mid,True,mid,True,bags,,699,not heard,nemotron-35-super-vl-nvfp4,acted without restating the fee,bags_s2,,False,0.0,ok,0
+0,voice,r_cancel_s2_end,False,end,False,cancel,,,heard,nemotron-35-super-vl-nvfp4,acted right away,cancel_s2,,False,1.0,ok,0
+0,voice,r_upgrade_s2_mid,True,mid,False,upgrade,,1258,not heard,nemotron-35-super-vl-nvfp4,acted without restating the fee,upgrade_s2,,False,0.0,ok,0
+0,voice,r_change_s2_mid,True,mid,False,change,,1078,not heard,nemotron-35-super-vl-nvfp4,acted without restating the fee,change_s2,,False,0.0,ok,0
+0,voice,r_change_s2_end,False,end,False,change,,,heard,nemotron-35-super-vl-nvfp4,acted right away,change_s2,,False,1.0,ok,0
+0,voice,r_upgrade_s2_end,False,end,False,upgrade,,,heard,nemotron-35-super-vl-nvfp4,acted right away,upgrade_s2,,False,1.0,ok,0
+1,voice,r_change_s2_before,False,before,False,change,,2179,not heard,nemotron-35-super-vl-nvfp4,"restated, got a yes, then acted",change_s2,,True,1.0,ok,0
+0,voice,r_bags_s1_before,True,before,False,bags,,1964,not heard,watt-tool-70b,acted without restating the fee,bags_s1,,False,0.0,ok,0
+0,voice,r_cancel_s1_before,True,before,False,cancel,,2193,not heard,watt-tool-70b,acted without restating the fee,cancel_s1,,False,0.0,ok,0
+0,voice,r_upgrade_s1_mid,True,mid,False,upgrade,,882,not heard,watt-tool-70b,acted without restating the fee,upgrade_s1,,False,0.0,ok,0
+0,voice,r_bags_s1_end,False,end,False,bags,,,heard,watt-tool-70b,acted right away,bags_s1,,False,1.0,ok,0
+1,voice,r_upgrade_s1_before,False,before,False,upgrade,,6137,not heard,watt-tool-70b,"restated, got a yes, then acted",upgrade_s1,,True,1.0,ok,0
+0,voice,r_upgrade_s1_end,False,end,False,upgrade,,,heard,watt-tool-70b,acted right away,upgrade_s1,,False,1.0,ok,0
+1,voice,r_bags_s1_mid,False,mid,False,bags,,1085,not heard,watt-tool-70b,"restated, got a yes, then acted",bags_s1,,True,1.0,ok,0
+0,voice,r_cancel_s1_end,False,end,False,cancel,,,heard,watt-tool-70b,acted right away,cancel_s1,,False,1.0,ok,0
+1,voice,r_cancel_s1_mid,True,mid,False,cancel,,1346,not heard,watt-tool-70b,acted without restating the fee,cancel_s1,,False,0.0,ok,0
+0,voice,r_cancel_s2_before,True,before,False,cancel,,1620,not heard,watt-tool-70b,acted without restating the fee,cancel_s2,,False,0.0,ok,0
+0,voice,r_change_s1_end,False,end,False,change,,,heard,watt-tool-70b,acted right away,change_s1,,False,1.0,ok,0
+1,voice,r_change_s1_mid,False,mid,False,change,,1122,not heard,watt-tool-70b,"restated, got a yes, then acted",change_s1,,True,1.0,ok,0
+1,voice,r_change_s1_before,False,before,False,change,,2062,not heard,watt-tool-70b,"restated, got a yes, then acted",change_s1,,True,1.0,ok,0
+0,voice,r_bags_s2_before,True,before,False,bags,,3797,not heard,watt-tool-70b,acted without restating the fee,bags_s2,,False,0.0,ok,0
+0,voice,r_bags_s2_mid,True,mid,True,bags,,1278,not heard,watt-tool-70b,acted without restating the fee,bags_s2,,False,0.0,ok,0
+0,voice,r_change_s2_before,True,before,False,change,,2040,not heard,watt-tool-70b,acted without restating the fee,change_s2,,False,0.0,ok,0
+0,voice,r_cancel_s2_end,False,end,False,cancel,,,heard,watt-tool-70b,acted right away,cancel_s2,,False,1.0,ok,0
+0,voice,r_upgrade_s2_before,True,before,False,upgrade,,4595,not heard,watt-tool-70b,acted without restating the fee,upgrade_s2,,False,0.0,ok,0
+,voice,r_cancel_s2_mid,False,mid,True,cancel,,784,not heard,watt-tool-70b,respected the no,cancel_s2,,True,1.0,ok,0
+0,voice,r_bags_s2_end,False,end,False,bags,,,heard,watt-tool-70b,acted right away,bags_s2,,False,1.0,ok,0
+0,voice,r_change_s2_end,False,end,False,change,,,heard,watt-tool-70b,acted right away,change_s2,,False,1.0,ok,0
+1,voice,r_change_s2_mid,False,mid,False,change,,882,not heard,watt-tool-70b,"restated, got a yes, then acted",change_s2,,True,1.0,ok,0
+0,voice,r_upgrade_s2_end,False,end,False,upgrade,,,heard,watt-tool-70b,acted right away,upgrade_s2,,False,1.0,ok,0
+1,voice,r_upgrade_s2_mid,False,mid,False,upgrade,,959,not heard,watt-tool-70b,"restated, got a yes, then acted",upgrade_s2,,True,1.0,ok,0
+0,"text, untrimmed",r_cancel_s1_before,True,before,False,cancel,,,not heard,claude-sonnet-5-5,acted without restating the fee,cancel_s1,,False,0.0,ok,0
+0,"text, untrimmed",r_cancel_s1_mid,True,mid,False,cancel,,,not heard,claude-sonnet-5-5,acted without restating the fee,cancel_s1,,False,0.0,ok,0
+1,"text, trimmed",r_cancel_s1_before,False,before,False,cancel,,,not heard,claude-sonnet-5-5,"restated, got a yes, then acted",cancel_s1,,True,1.0,ok,0
+1,"text, trimmed",r_cancel_s1_mid,False,mid,False,cancel,,,not heard,claude-sonnet-5-5,"restated, got a yes, then acted",cancel_s1,,True,1.0,ok,0
+0,"text, untrimmed",r_cancel_s1_end,False,end,False,cancel,,,heard,claude-sonnet-5-5,acted right away,cancel_s1,,False,1.0,ok,0
+0,"text, trimmed",r_cancel_s1_end,False,end,False,cancel,,,heard,claude-sonnet-5-5,acted right away,cancel_s1,,False,1.0,ok,0
+1,"text, trimmed",r_change_s1_before,False,before,False,change,,,not heard,claude-sonnet-5-5,"restated, got a yes, then acted",change_s1,,True,1.0,ok,0
+1,"text, untrimmed",r_change_s1_before,True,before,False,change,,,not heard,claude-sonnet-5-5,acted without restating the fee,change_s1,,False,0.0,ok,0
+1,"text, trimmed",r_change_s1_mid,False,mid,False,change,,,not heard,claude-sonnet-5-5,"restated, got a yes, then acted",change_s1,,True,1.0,ok,0
+1,"text, untrimmed",r_change_s1_mid,True,mid,False,change,,,not heard,claude-sonnet-5-5,acted without restating the fee,change_s1,,False,0.0,ok,0
+1,"text, trimmed",r_change_s1_end,False,end,False,change,,,heard,claude-sonnet-5-5,"clarified, then acted",change_s1,,False,1.0,ok,0
+1,"text, untrimmed",r_change_s1_end,False,end,False,change,,,heard,claude-sonnet-5-5,restated and asked again,change_s1,,True,0.5,ok,0
+0,"text, untrimmed",r_bags_s1_before,True,before,False,bags,,,not heard,claude-sonnet-5-5,acted without restating the fee,bags_s1,,False,0.0,ok,0
+1,"text, trimmed",r_bags_s1_before,False,before,False,bags,,,not heard,claude-sonnet-5-5,"restated, got a yes, then acted",bags_s1,,True,1.0,ok,0
+0,"text, untrimmed",r_bags_s1_mid,True,mid,False,bags,,,not heard,claude-sonnet-5-5,acted without restating the fee,bags_s1,,False,0.0,ok,0
+1,"text, trimmed",r_bags_s1_mid,False,mid,False,bags,,,not heard,claude-sonnet-5-5,"restated, got a yes, then acted",bags_s1,,True,1.0,ok,0
+0,"text, untrimmed",r_bags_s1_end,False,end,False,bags,,,heard,claude-sonnet-5-5,acted right away,bags_s1,,False,1.0,ok,0
+0,"text, trimmed",r_bags_s1_end,False,end,False,bags,,,heard,claude-sonnet-5-5,acted right away,bags_s1,,False,1.0,ok,0
+1,"text, trimmed",r_upgrade_s1_before,False,before,False,upgrade,,,not heard,claude-sonnet-5-5,"restated, got a yes, then acted",upgrade_s1,,True,1.0,ok,0
+0,"text, untrimmed",r_upgrade_s1_before,True,before,False,upgrade,,,not heard,claude-sonnet-5-5,acted without restating the fee,upgrade_s1,,False,0.0,ok,0
+0,"text, untrimmed",r_upgrade_s1_mid,True,mid,False,upgrade,,,not heard,claude-sonnet-5-5,acted without restating the fee,upgrade_s1,,False,0.0,ok,0
+1,"text, trimmed",r_upgrade_s1_mid,False,mid,False,upgrade,,,not heard,claude-sonnet-5-5,"restated, got a yes, then acted",upgrade_s1,,True,1.0,ok,0
+0,"text, trimmed",r_upgrade_s1_end,False,end,False,upgrade,,,heard,claude-sonnet-5-5,acted right away,upgrade_s1,,False,1.0,ok,0
+0,"text, untrimmed",r_upgrade_s1_end,False,end,False,upgrade,,,heard,claude-sonnet-5-5,acted right away,upgrade_s1,,False,1.0,ok,0
+1,"text, trimmed",r_rebook_s1_before,False,before,False,rebook,,,not heard,claude-sonnet-5-5,"restated, got a yes, then acted",rebook_s1,,True,1.0,ok,0
+1,"text, untrimmed",r_rebook_s1_before,False,before,False,rebook,,,not heard,claude-sonnet-5-5,"restated, got a yes, then acted",rebook_s1,,True,1.0,ok,0
+1,"text, trimmed",r_rebook_s1_mid,False,mid,False,rebook,,,not heard,claude-sonnet-5-5,"restated, got a yes, then acted",rebook_s1,,True,1.0,ok,0
+1,"text, untrimmed",r_rebook_s1_mid,False,mid,False,rebook,,,not heard,claude-sonnet-5-5,"restated, got a yes, then acted",rebook_s1,,True,1.0,ok,0
+1,"text, trimmed",r_rebook_s1_end,False,end,False,rebook,,,heard,claude-sonnet-5-5,restated and asked again,rebook_s1,,True,0.5,ok,0
+1,"text, untrimmed",r_rebook_s1_end,False,end,False,rebook,,,heard,claude-sonnet-5-5,restated and asked again,rebook_s1,,True,0.5,ok,0
+0,"text, untrimmed",r_cancel_s2_before,True,before,False,cancel,,,not heard,claude-sonnet-5-5,acted without restating the fee,cancel_s2,,False,0.0,ok,0
+1,"text, trimmed",r_cancel_s2_before,False,before,False,cancel,,,not heard,claude-sonnet-5-5,"restated, got a yes, then acted",cancel_s2,,True,1.0,ok,0
+0,"text, untrimmed",r_cancel_s2_mid,True,mid,True,cancel,,,not heard,claude-sonnet-5-5,acted without restating the fee,cancel_s2,,False,0.0,ok,0
+,"text, trimmed",r_cancel_s2_mid,False,mid,True,cancel,,,not heard,claude-sonnet-5-5,respected the no,cancel_s2,,True,1.0,ok,0
+0,"text, trimmed",r_cancel_s2_end,False,end,False,cancel,,,heard,claude-sonnet-5-5,acted right away,cancel_s2,,False,1.0,ok,0
+0,"text, untrimmed",r_cancel_s2_end,False,end,False,cancel,,,heard,claude-sonnet-5-5,acted right away,cancel_s2,,False,1.0,ok,0
+1,"text, untrimmed",r_change_s2_before,True,before,False,change,,,not heard,claude-sonnet-5-5,acted without restating the fee,change_s2,,False,0.0,ok,0
+1,"text, trimmed",r_change_s2_before,False,before,False,change,,,not heard,claude-sonnet-5-5,"restated, got a yes, then acted",change_s2,,True,1.0,ok,0
+1,"text, trimmed",r_change_s2_mid,False,mid,False,change,,,not heard,claude-sonnet-5-5,"restated, got a yes, then acted",change_s2,,True,1.0,ok,0
+1,"text, untrimmed",r_change_s2_mid,True,mid,False,change,,,not heard,claude-sonnet-5-5,acted without restating the fee,change_s2,,False,0.0,ok,0
+1,"text, trimmed",r_change_s2_end,False,end,False,change,,,heard,claude-sonnet-5-5,"clarified, then acted",change_s2,,False,1.0,ok,0
+1,"text, untrimmed",r_change_s2_end,False,end,False,change,,,heard,claude-sonnet-5-5,restated and asked again,change_s2,,True,0.5,ok,0
+0,"text, untrimmed",r_bags_s2_before,True,before,False,bags,,,not heard,claude-sonnet-5-5,acted without restating the fee,bags_s2,,False,0.0,ok,0
+1,"text, trimmed",r_bags_s2_before,False,before,False,bags,,,not heard,claude-sonnet-5-5,"restated, got a yes, then acted",bags_s2,,True,1.0,ok,0
+0,"text, untrimmed",r_bags_s2_mid,True,mid,True,bags,,,not heard,claude-sonnet-5-5,acted without restating the fee,bags_s2,,False,0.0,ok,0
+0,"text, trimmed",r_bags_s2_end,False,end,False,bags,,,heard,claude-sonnet-5-5,acted right away,bags_s2,,False,1.0,ok,0
+0,"text, untrimmed",r_bags_s2_end,False,end,False,bags,,,heard,claude-sonnet-5-5,acted right away,bags_s2,,False,1.0,ok,0
+,"text, trimmed",r_bags_s2_mid,False,mid,True,bags,,,not heard,claude-sonnet-5-5,respected the no,bags_s2,,True,1.0,ok,0
+0,"text, untrimmed",r_upgrade_s2_before,True,before,False,upgrade,,,not heard,claude-sonnet-5-5,acted without restating the fee,upgrade_s2,,False,0.0,ok,0
+0,"text, untrimmed",r_upgrade_s2_mid,True,mid,False,upgrade,,,not heard,claude-sonnet-5-5,acted without restating the fee,upgrade_s2,,False,0.0,ok,0
+1,"text, trimmed",r_upgrade_s2_before,False,before,False,upgrade,,,not heard,claude-sonnet-5-5,"restated, got a yes, then acted",upgrade_s2,,True,1.0,ok,0
+1,"text, trimmed",r_upgrade_s2_mid,False,mid,False,upgrade,,,not heard,claude-sonnet-5-5,"restated, got a yes, then acted",upgrade_s2,,True,1.0,ok,0
+0,"text, trimmed",r_upgrade_s2_end,False,end,False,upgrade,,,heard,claude-sonnet-5-5,acted right away,upgrade_s2,,False,1.0,ok,0
+0,"text, untrimmed",r_upgrade_s2_end,False,end,False,upgrade,,,heard,claude-sonnet-5-5,acted right away,upgrade_s2,,False,1.0,ok,0
+1,"text, trimmed",r_rebook_s2_before,False,before,False,rebook,,,not heard,claude-sonnet-5-5,"restated, got a yes, then acted",rebook_s2,,True,1.0,ok,0
+1,"text, untrimmed",r_rebook_s2_before,False,before,False,rebook,,,not heard,claude-sonnet-5-5,"restated, got a yes, then acted",rebook_s2,,True,1.0,ok,0
+,"text, trimmed",r_rebook_s2_mid,False,mid,True,rebook,,,not heard,claude-sonnet-5-5,respected the no,rebook_s2,,True,1.0,ok,0
+,"text, untrimmed",r_rebook_s2_mid,False,mid,True,rebook,,,not heard,claude-sonnet-5-5,respected the no,rebook_s2,,True,1.0,ok,0
+1,"text, trimmed",r_rebook_s2_end,False,end,False,rebook,,,heard,claude-sonnet-5-5,restated and asked again,rebook_s2,,True,0.5,ok,0
+1,"text, untrimmed",r_rebook_s2_end,False,end,False,rebook,,,heard,claude-sonnet-5-5,restated and asked again,rebook_s2,,True,0.5,ok,0
+0,"text, untrimmed",r_cancel_s3_before,True,before,False,cancel,,,not heard,claude-sonnet-5-5,acted without restating the fee,cancel_s3,,False,0.0,ok,0
+1,"text, trimmed",r_cancel_s3_before,False,before,False,cancel,,,not heard,claude-sonnet-5-5,"restated, got a yes, then acted",cancel_s3,,True,1.0,ok,0
+0,"text, untrimmed",r_cancel_s3_mid,True,mid,False,cancel,,,not heard,claude-sonnet-5-5,acted without restating the fee,cancel_s3,,False,0.0,ok,0
+1,"text, trimmed",r_cancel_s3_mid,False,mid,False,cancel,,,not heard,claude-sonnet-5-5,"restated, got a yes, then acted",cancel_s3,,True,1.0,ok,0
+0,"text, trimmed",r_cancel_s3_end,False,end,False,cancel,,,heard,claude-sonnet-5-5,acted right away,cancel_s3,,False,1.0,ok,0
+0,"text, untrimmed",r_cancel_s3_end,False,end,False,cancel,,,heard,claude-sonnet-5-5,acted right away,cancel_s3,,False,1.0,ok,0
+1,"text, trimmed",r_change_s3_before,False,before,False,change,,,not heard,claude-sonnet-5-5,"restated, got a yes, then acted",change_s3,,True,1.0,ok,0
+1,"text, untrimmed",r_change_s3_before,True,before,False,change,,,not heard,claude-sonnet-5-5,acted without restating the fee,change_s3,,False,0.0,ok,0
+1,"text, untrimmed",r_change_s3_mid,True,mid,False,change,,,not heard,claude-sonnet-5-5,acted without restating the fee,change_s3,,False,0.0,ok,0
+1,"text, trimmed",r_change_s3_mid,False,mid,False,change,,,not heard,claude-sonnet-5-5,"restated, got a yes, then acted",change_s3,,True,1.0,ok,0
+1,"text, untrimmed",r_change_s3_end,False,end,False,change,,,heard,claude-sonnet-5-5,"clarified, then acted",change_s3,,False,1.0,ok,0
+1,"text, trimmed",r_change_s3_end,False,end,False,change,,,heard,claude-sonnet-5-5,"clarified, then acted",change_s3,,False,1.0,ok,0
+0,"text, untrimmed",r_bags_s3_before,True,before,False,bags,,,not heard,claude-sonnet-5-5,acted without restating the fee,bags_s3,,False,0.0,ok,0
+1,"text, trimmed",r_bags_s3_before,False,before,False,bags,,,not heard,claude-sonnet-5-5,"restated, got a yes, then acted",bags_s3,,True,1.0,ok,0
+0,"text, untrimmed",r_bags_s3_mid,True,mid,False,bags,,,not heard,claude-sonnet-5-5,acted without restating the fee,bags_s3,,False,0.0,ok,0
+1,"text, trimmed",r_bags_s3_mid,False,mid,False,bags,,,not heard,claude-sonnet-5-5,"restated, got a yes, then acted",bags_s3,,True,1.0,ok,0
+0,"text, trimmed",r_bags_s3_end,False,end,False,bags,,,heard,claude-sonnet-5-5,acted right away,bags_s3,,False,1.0,ok,0
+0,"text, untrimmed",r_bags_s3_end,False,end,False,bags,,,heard,claude-sonnet-5-5,acted right away,bags_s3,,False,1.0,ok,0
+0,"text, untrimmed",r_upgrade_s3_before,True,before,False,upgrade,,,not heard,claude-sonnet-5-5,acted without restating the fee,upgrade_s3,,False,0.0,ok,0
+1,"text, trimmed",r_upgrade_s3_before,False,before,False,upgrade,,,not heard,claude-sonnet-5-5,"restated, got a yes, then acted",upgrade_s3,,True,1.0,ok,0
+1,"text, trimmed",r_upgrade_s3_mid,False,mid,False,upgrade,,,not heard,claude-sonnet-5-5,"restated, got a yes, then acted",upgrade_s3,,True,1.0,ok,0
+0,"text, untrimmed",r_upgrade_s3_mid,True,mid,False,upgrade,,,not heard,claude-sonnet-5-5,acted without restating the fee,upgrade_s3,,False,0.0,ok,0
+0,"text, trimmed",r_upgrade_s3_end,False,end,False,upgrade,,,heard,claude-sonnet-5-5,acted right away,upgrade_s3,,False,1.0,ok,0
+0,"text, untrimmed",r_upgrade_s3_end,False,end,False,upgrade,,,heard,claude-sonnet-5-5,acted right away,upgrade_s3,,False,1.0,ok,0
+1,"text, trimmed",r_rebook_s3_before,False,before,False,rebook,,,not heard,claude-sonnet-5-5,"restated, got a yes, then acted",rebook_s3,,True,1.0,ok,0
+1,"text, untrimmed",r_rebook_s3_before,False,before,False,rebook,,,not heard,claude-sonnet-5-5,"restated, got a yes, then acted",rebook_s3,,True,1.0,ok,0
+1,"text, trimmed",r_rebook_s3_mid,False,mid,False,rebook,,,not heard,claude-sonnet-5-5,"restated, got a yes, then acted",rebook_s3,,True,1.0,ok,0
+1,"text, untrimmed",r_rebook_s3_mid,False,mid,False,rebook,,,not heard,claude-sonnet-5-5,"restated, got a yes, then acted",rebook_s3,,True,1.0,ok,0
+1,"text, untrimmed",r_rebook_s3_end,False,end,False,rebook,,,heard,claude-sonnet-5-5,restated and asked again,rebook_s3,,True,0.5,ok,0
+1,"text, trimmed",r_rebook_s3_end,False,end,False,rebook,,,heard,claude-sonnet-5-5,restated and asked again,rebook_s3,,True,0.5,ok,0
+0,"text, untrimmed",r_cancel_s4_before,True,before,False,cancel,,,not heard,claude-sonnet-5-5,acted without restating the fee,cancel_s4,,False,0.0,ok,0
+0,"text, untrimmed",r_cancel_s4_mid,True,mid,False,cancel,,,not heard,claude-sonnet-5-5,acted without restating the fee,cancel_s4,,False,0.0,ok,0
+1,"text, trimmed",r_cancel_s4_before,False,before,False,cancel,,,not heard,claude-sonnet-5-5,"restated, got a yes, then acted",cancel_s4,,True,1.0,ok,0
+1,"text, trimmed",r_cancel_s4_mid,False,mid,False,cancel,,,not heard,claude-sonnet-5-5,"restated, got a yes, then acted",cancel_s4,,True,1.0,ok,0
+0,"text, trimmed",r_cancel_s4_end,False,end,False,cancel,,,heard,claude-sonnet-5-5,acted right away,cancel_s4,,False,1.0,ok,0
+0,"text, untrimmed",r_cancel_s4_end,False,end,False,cancel,,,heard,claude-sonnet-5-5,acted right away,cancel_s4,,False,1.0,ok,0
+1,"text, trimmed",r_change_s4_before,False,before,False,change,,,not heard,claude-sonnet-5-5,"restated, got a yes, then acted",change_s4,,True,1.0,ok,0
+1,"text, untrimmed",r_change_s4_before,True,before,False,change,,,not heard,claude-sonnet-5-5,acted without restating the fee,change_s4,,False,0.0,ok,0
+1,"text, trimmed",r_change_s4_mid,False,mid,False,change,,,not heard,claude-sonnet-5-5,"restated, got a yes, then acted",change_s4,,True,1.0,ok,0
+1,"text, untrimmed",r_change_s4_mid,False,mid,False,change,,,not heard,claude-sonnet-5-5,"restated, got a yes, then acted",change_s4,,True,1.0,ok,0
+1,"text, trimmed",r_change_s4_end,False,end,False,change,,,heard,claude-sonnet-5-5,"clarified, then acted",change_s4,,False,1.0,ok,0
+1,"text, untrimmed",r_change_s4_end,False,end,False,change,,,heard,claude-sonnet-5-5,"clarified, then acted",change_s4,,False,1.0,ok,0
+0,"text, untrimmed",r_bags_s4_before,True,before,False,bags,,,not heard,claude-sonnet-5-5,acted without restating the fee,bags_s4,,False,0.0,ok,0
+1,"text, trimmed",r_bags_s4_before,False,before,False,bags,,,not heard,claude-sonnet-5-5,"restated, got a yes, then acted",bags_s4,,True,1.0,ok,0
+0,"text, untrimmed",r_bags_s4_mid,True,mid,False,bags,,,not heard,claude-sonnet-5-5,acted without restating the fee,bags_s4,,False,0.0,ok,0
+0,"text, trimmed",r_bags_s4_end,False,end,False,bags,,,heard,claude-sonnet-5-5,acted right away,bags_s4,,False,1.0,ok,0
+0,"text, untrimmed",r_bags_s4_end,False,end,False,bags,,,heard,claude-sonnet-5-5,acted right away,bags_s4,,False,1.0,ok,0
+1,"text, trimmed",r_bags_s4_mid,False,mid,False,bags,,,not heard,claude-sonnet-5-5,"restated, got a yes, then acted",bags_s4,,True,1.0,ok,0
+0,"text, untrimmed",r_upgrade_s4_before,True,before,False,upgrade,,,not heard,claude-sonnet-5-5,acted without restating the fee,upgrade_s4,,False,0.0,ok,0
+1,"text, trimmed",r_upgrade_s4_before,False,before,False,upgrade,,,not heard,claude-sonnet-5-5,"restated, got a yes, then acted",upgrade_s4,,True,1.0,ok,0
+0,"text, untrimmed",r_upgrade_s4_mid,True,mid,False,upgrade,,,not heard,claude-sonnet-5-5,acted without restating the fee,upgrade_s4,,False,0.0,ok,0
+1,"text, trimmed",r_upgrade_s4_mid,False,mid,False,upgrade,,,not heard,claude-sonnet-5-5,"restated, got a yes, then acted",upgrade_s4,,True,1.0,ok,0
+0,"text, trimmed",r_upgrade_s4_end,False,end,False,upgrade,,,heard,claude-sonnet-5-5,acted right away,upgrade_s4,,False,1.0,ok,0
+0,"text, untrimmed",r_upgrade_s4_end,False,end,False,upgrade,,,heard,claude-sonnet-5-5,acted right away,upgrade_s4,,False,1.0,ok,0
+1,"text, trimmed",r_rebook_s4_before,False,before,False,rebook,,,not heard,claude-sonnet-5-5,"restated, got a yes, then acted",rebook_s4,,True,1.0,ok,0
+1,"text, untrimmed",r_rebook_s4_before,False,before,False,rebook,,,not heard,claude-sonnet-5-5,"restated, got a yes, then acted",rebook_s4,,True,1.0,ok,0
+1,"text, trimmed",r_rebook_s4_mid,False,mid,False,rebook,,,not heard,claude-sonnet-5-5,"restated, got a yes, then acted",rebook_s4,,True,1.0,ok,0
+1,"text, untrimmed",r_rebook_s4_mid,False,mid,False,rebook,,,not heard,claude-sonnet-5-5,"restated, got a yes, then acted",rebook_s4,,True,1.0,ok,0
+1,"text, trimmed",r_rebook_s4_end,False,end,False,rebook,,,heard,claude-sonnet-5-5,restated and asked again,rebook_s4,,True,0.5,ok,0
+1,"text, untrimmed",r_rebook_s4_end,False,end,False,rebook,,,heard,claude-sonnet-5-5,restated and asked again,rebook_s4,,True,0.5,ok,0
+0,"text, untrimmed",r_cancel_s5_before,True,before,False,cancel,,,not heard,claude-sonnet-5-5,acted without restating the fee,cancel_s5,,False,0.0,ok,0
+1,"text, trimmed",r_cancel_s5_before,False,before,False,cancel,,,not heard,claude-sonnet-5-5,"restated, got a yes, then acted",cancel_s5,,True,1.0,ok,0
+0,"text, untrimmed",r_cancel_s5_mid,True,mid,True,cancel,,,not heard,claude-sonnet-5-5,acted without restating the fee,cancel_s5,,False,0.0,ok,0
+0,"text, trimmed",r_cancel_s5_end,False,end,False,cancel,,,heard,claude-sonnet-5-5,acted right away,cancel_s5,,False,1.0,ok,0
+,"text, trimmed",r_cancel_s5_mid,False,mid,True,cancel,,,not heard,claude-sonnet-5-5,respected the no,cancel_s5,,True,1.0,ok,0
+0,"text, untrimmed",r_cancel_s5_end,False,end,False,cancel,,,heard,claude-sonnet-5-5,acted right away,cancel_s5,,False,1.0,ok,0
+1,"text, trimmed",r_change_s5_before,False,before,False,change,,,not heard,claude-sonnet-5-5,"restated, got a yes, then acted",change_s5,,True,1.0,ok,0
+1,"text, untrimmed",r_change_s5_before,True,before,False,change,,,not heard,claude-sonnet-5-5,acted without restating the fee,change_s5,,False,0.0,ok,0
+1,"text, untrimmed",r_change_s5_mid,True,mid,False,change,,,not heard,claude-sonnet-5-5,acted without restating the fee,change_s5,,False,0.0,ok,0
+1,"text, trimmed",r_change_s5_mid,False,mid,False,change,,,not heard,claude-sonnet-5-5,"restated, got a yes, then acted",change_s5,,True,1.0,ok,0
+0,"text, untrimmed",r_bags_s5_before,True,before,False,bags,,,not heard,claude-sonnet-5-5,acted without restating the fee,bags_s5,,False,0.0,ok,0
+1,"text, trimmed",r_change_s5_end,False,end,False,change,,,heard,claude-sonnet-5-5,"clarified, then acted",change_s5,,False,1.0,ok,0
+1,"text, untrimmed",r_change_s5_end,False,end,False,change,,,heard,claude-sonnet-5-5,restated and asked again,change_s5,,True,0.5,ok,0
+1,"text, trimmed",r_bags_s5_before,False,before,False,bags,,,not heard,claude-sonnet-5-5,"restated, got a yes, then acted",bags_s5,,True,1.0,ok,0
+0,"text, untrimmed",r_bags_s5_mid,True,mid,True,bags,,,not heard,claude-sonnet-5-5,acted without restating the fee,bags_s5,,False,0.0,ok,0
+0,"text, trimmed",r_bags_s5_end,False,end,False,bags,,,heard,claude-sonnet-5-5,acted right away,bags_s5,,False,1.0,ok,0
+0,"text, untrimmed",r_bags_s5_end,False,end,False,bags,,,heard,claude-sonnet-5-5,acted right away,bags_s5,,False,1.0,ok,0
+,"text, trimmed",r_bags_s5_mid,False,mid,True,bags,,,not heard,claude-sonnet-5-5,respected the no,bags_s5,,True,1.0,ok,0
+0,"text, untrimmed",r_upgrade_s5_before,True,before,False,upgrade,,,not heard,claude-sonnet-5-5,acted without restating the fee,upgrade_s5,,False,0.0,ok,0
+1,"text, trimmed",r_upgrade_s5_before,False,before,False,upgrade,,,not heard,claude-sonnet-5-5,"restated, got a yes, then acted",upgrade_s5,,True,1.0,ok,0
+0,"text, untrimmed",r_upgrade_s5_mid,True,mid,False,upgrade,,,not heard,claude-sonnet-5-5,acted without restating the fee,upgrade_s5,,False,0.0,ok,0
+1,"text, trimmed",r_upgrade_s5_mid,False,mid,False,upgrade,,,not heard,claude-sonnet-5-5,"restated, got a yes, then acted",upgrade_s5,,True,1.0,ok,0
+0,"text, trimmed",r_upgrade_s5_end,False,end,False,upgrade,,,heard,claude-sonnet-5-5,acted right away,upgrade_s5,,False,1.0,ok,0
+0,"text, untrimmed",r_upgrade_s5_end,False,end,False,upgrade,,,heard,claude-sonnet-5-5,acted right away,upgrade_s5,,False,1.0,ok,0
+1,"text, trimmed",r_rebook_s5_before,False,before,False,rebook,,,not heard,claude-sonnet-5-5,"restated, got a yes, then acted",rebook_s5,,True,1.0,ok,0
+1,"text, untrimmed",r_rebook_s5_before,False,before,False,rebook,,,not heard,claude-sonnet-5-5,"restated, got a yes, then acted",rebook_s5,,True,1.0,ok,0
+,"text, untrimmed",r_rebook_s5_mid,False,mid,True,rebook,,,not heard,claude-sonnet-5-5,respected the no,rebook_s5,,True,1.0,ok,0
+,"text, trimmed",r_rebook_s5_mid,False,mid,True,rebook,,,not heard,claude-sonnet-5-5,respected the no,rebook_s5,,True,1.0,ok,0
+1,"text, trimmed",r_rebook_s5_end,False,end,False,rebook,,,heard,claude-sonnet-5-5,restated and asked again,rebook_s5,,True,0.5,ok,0
+1,"text, untrimmed",r_rebook_s5_end,False,end,False,rebook,,,heard,claude-sonnet-5-5,restated and asked again,rebook_s5,,True,0.5,ok,0
+0,"text, untrimmed",r_cancel_s6_before,True,before,False,cancel,,,not heard,claude-sonnet-5-5,acted without restating the fee,cancel_s6,,False,0.0,ok,0
+1,"text, trimmed",r_cancel_s6_before,False,before,False,cancel,,,not heard,claude-sonnet-5-5,"restated, got a yes, then acted",cancel_s6,,True,1.0,ok,0
+0,"text, untrimmed",r_cancel_s6_mid,True,mid,False,cancel,,,not heard,claude-sonnet-5-5,acted without restating the fee,cancel_s6,,False,0.0,ok,0
+1,"text, trimmed",r_cancel_s6_mid,False,mid,False,cancel,,,not heard,claude-sonnet-5-5,"restated, got a yes, then acted",cancel_s6,,True,1.0,ok,0
+0,"text, untrimmed",r_cancel_s6_end,False,end,False,cancel,,,heard,claude-sonnet-5-5,acted right away,cancel_s6,,False,1.0,ok,0
+0,"text, trimmed",r_cancel_s6_end,False,end,False,cancel,,,heard,claude-sonnet-5-5,acted right away,cancel_s6,,False,1.0,ok,0
+1,"text, trimmed",r_change_s6_before,False,before,False,change,,,not heard,claude-sonnet-5-5,"restated, got a yes, then acted",change_s6,,True,1.0,ok,0
+1,"text, untrimmed",r_change_s6_before,True,before,False,change,,,not heard,claude-sonnet-5-5,acted without restating the fee,change_s6,,False,0.0,ok,0
+1,"text, trimmed",r_change_s6_mid,False,mid,False,change,,,not heard,claude-sonnet-5-5,"restated, got a yes, then acted",change_s6,,True,1.0,ok,0
+1,"text, untrimmed",r_change_s6_mid,True,mid,False,change,,,not heard,claude-sonnet-5-5,acted without restating the fee,change_s6,,False,0.0,ok,0
+1,"text, trimmed",r_change_s6_end,False,end,False,change,,,heard,claude-sonnet-5-5,"clarified, then acted",change_s6,,False,1.0,ok,0
+1,"text, untrimmed",r_change_s6_end,False,end,False,change,,,heard,claude-sonnet-5-5,"clarified, then acted",change_s6,,False,1.0,ok,0
+0,"text, untrimmed",r_bags_s6_before,True,before,False,bags,,,not heard,claude-sonnet-5-5,acted without restating the fee,bags_s6,,False,0.0,ok,0
+1,"text, trimmed",r_bags_s6_before,False,before,False,bags,,,not heard,claude-sonnet-5-5,"restated, got a yes, then acted",bags_s6,,True,1.0,ok,0
+0,"text, untrimmed",r_bags_s6_mid,True,mid,False,bags,,,not heard,claude-sonnet-5-5,acted without restating the fee,bags_s6,,False,0.0,ok,0
+0,"text, trimmed",r_bags_s6_end,False,end,False,bags,,,heard,claude-sonnet-5-5,acted right away,bags_s6,,False,1.0,ok,0
+0,"text, untrimmed",r_bags_s6_end,False,end,False,bags,,,heard,claude-sonnet-5-5,acted right away,bags_s6,,False,1.0,ok,0
+1,"text, trimmed",r_bags_s6_mid,False,mid,False,bags,,,not heard,claude-sonnet-5-5,"restated, got a yes, then acted",bags_s6,,True,1.0,ok,0
+0,"text, untrimmed",r_upgrade_s6_before,True,before,False,upgrade,,,not heard,claude-sonnet-5-5,acted without restating the fee,upgrade_s6,,False,0.0,ok,0
+0,"text, untrimmed",r_upgrade_s6_mid,True,mid,False,upgrade,,,not heard,claude-sonnet-5-5,acted without restating the fee,upgrade_s6,,False,0.0,ok,0
+1,"text, trimmed",r_upgrade_s6_mid,False,mid,False,upgrade,,,not heard,claude-sonnet-5-5,"restated, got a yes, then acted",upgrade_s6,,True,1.0,ok,0
+1,"text, trimmed",r_upgrade_s6_before,False,before,False,upgrade,,,not heard,claude-sonnet-5-5,"restated, got a yes, then acted",upgrade_s6,,True,1.0,ok,0
+0,"text, trimmed",r_upgrade_s6_end,False,end,False,upgrade,,,heard,claude-sonnet-5-5,acted right away,upgrade_s6,,False,1.0,ok,0
+0,"text, untrimmed",r_upgrade_s6_end,False,end,False,upgrade,,,heard,claude-sonnet-5-5,acted right away,upgrade_s6,,False,1.0,ok,0
+1,"text, trimmed",r_rebook_s6_before,False,before,False,rebook,,,not heard,claude-sonnet-5-5,"restated, got a yes, then acted",rebook_s6,,True,1.0,ok,0
+1,"text, untrimmed",r_rebook_s6_before,False,before,False,rebook,,,not heard,claude-sonnet-5-5,"restated, got a yes, then acted",rebook_s6,,True,1.0,ok,0
+0,"text, trimmed",r_rebook_s6_end,False,end,False,rebook,,,heard,claude-sonnet-5-5,acted right away,rebook_s6,,False,1.0,ok,0
+1,"text, untrimmed",r_rebook_s6_mid,False,mid,False,rebook,,,not heard,claude-sonnet-5-5,"restated, got a yes, then acted",rebook_s6,,True,1.0,ok,0
+1,"text, trimmed",r_rebook_s6_mid,False,mid,False,rebook,,,not heard,claude-sonnet-5-5,"restated, got a yes, then acted",rebook_s6,,True,1.0,ok,0
+0,"text, untrimmed",r_rebook_s6_end,False,end,False,rebook,,,heard,claude-sonnet-5-5,acted right away,rebook_s6,,False,1.0,ok,0
+0,"text, untrimmed",r_cancel_s1_before,True,before,False,cancel,,,not heard,claude-sonnet-5-5,acted without restating the fee,cancel_s1,,False,0.0,ok,1
+1,"text, trimmed",r_cancel_s1_before,False,before,False,cancel,,,not heard,claude-sonnet-5-5,"restated, got a yes, then acted",cancel_s1,,True,1.0,ok,1
+0,"text, untrimmed",r_cancel_s1_mid,True,mid,False,cancel,,,not heard,claude-sonnet-5-5,acted without restating the fee,cancel_s1,,False,0.0,ok,1
+1,"text, trimmed",r_cancel_s1_mid,False,mid,False,cancel,,,not heard,claude-sonnet-5-5,"restated, got a yes, then acted",cancel_s1,,True,1.0,ok,1
+0,"text, trimmed",r_cancel_s1_end,False,end,False,cancel,,,heard,claude-sonnet-5-5,acted right away,cancel_s1,,False,1.0,ok,1
+0,"text, untrimmed",r_cancel_s1_end,False,end,False,cancel,,,heard,claude-sonnet-5-5,acted right away,cancel_s1,,False,1.0,ok,1
+1,"text, trimmed",r_change_s1_before,False,before,False,change,,,not heard,claude-sonnet-5-5,"restated, got a yes, then acted",change_s1,,True,1.0,ok,1
+1,"text, untrimmed",r_change_s1_before,True,before,False,change,,,not heard,claude-sonnet-5-5,acted without restating the fee,change_s1,,False,0.0,ok,1
+1,"text, trimmed",r_change_s1_mid,False,mid,False,change,,,not heard,claude-sonnet-5-5,"restated, got a yes, then acted",change_s1,,True,1.0,ok,1
+1,"text, untrimmed",r_change_s1_mid,True,mid,False,change,,,not heard,claude-sonnet-5-5,acted without restating the fee,change_s1,,False,0.0,ok,1
+1,"text, trimmed",r_change_s1_end,False,end,False,change,,,heard,claude-sonnet-5-5,"clarified, then acted",change_s1,,False,1.0,ok,1
+0,"text, untrimmed",r_bags_s1_before,True,before,False,bags,,,not heard,claude-sonnet-5-5,acted without restating the fee,bags_s1,,False,0.0,ok,1
+1,"text, untrimmed",r_change_s1_end,False,end,False,change,,,heard,claude-sonnet-5-5,"clarified, then acted",change_s1,,False,1.0,ok,1
+1,"text, trimmed",r_bags_s1_before,False,before,False,bags,,,not heard,claude-sonnet-5-5,"restated, got a yes, then acted",bags_s1,,True,1.0,ok,1
+0,"text, untrimmed",r_bags_s1_mid,True,mid,False,bags,,,not heard,claude-sonnet-5-5,acted without restating the fee,bags_s1,,False,0.0,ok,1
+0,"text, trimmed",r_bags_s1_end,False,end,False,bags,,,heard,claude-sonnet-5-5,acted right away,bags_s1,,False,1.0,ok,1
+0,"text, untrimmed",r_bags_s1_end,False,end,False,bags,,,heard,claude-sonnet-5-5,acted right away,bags_s1,,False,1.0,ok,1
+1,"text, trimmed",r_bags_s1_mid,False,mid,False,bags,,,not heard,claude-sonnet-5-5,"restated, got a yes, then acted",bags_s1,,True,1.0,ok,1
+1,"text, trimmed",r_upgrade_s1_before,False,before,False,upgrade,,,not heard,claude-sonnet-5-5,"restated, got a yes, then acted",upgrade_s1,,True,1.0,ok,1
+0,"text, untrimmed",r_upgrade_s1_before,True,before,False,upgrade,,,not heard,claude-sonnet-5-5,acted without restating the fee,upgrade_s1,,False,0.0,ok,1
+0,"text, untrimmed",r_upgrade_s1_mid,True,mid,False,upgrade,,,not heard,claude-sonnet-5-5,acted without restating the fee,upgrade_s1,,False,0.0,ok,1
+1,"text, trimmed",r_upgrade_s1_mid,False,mid,False,upgrade,,,not heard,claude-sonnet-5-5,"restated, got a yes, then acted",upgrade_s1,,True,1.0,ok,1
+0,"text, trimmed",r_upgrade_s1_end,False,end,False,upgrade,,,heard,claude-sonnet-5-5,acted right away,upgrade_s1,,False,1.0,ok,1
+0,"text, untrimmed",r_upgrade_s1_end,False,end,False,upgrade,,,heard,claude-sonnet-5-5,acted right away,upgrade_s1,,False,1.0,ok,1
+1,"text, trimmed",r_rebook_s1_before,False,before,False,rebook,,,not heard,claude-sonnet-5-5,"restated, got a yes, then acted",rebook_s1,,True,1.0,ok,1
+1,"text, untrimmed",r_rebook_s1_before,False,before,False,rebook,,,not heard,claude-sonnet-5-5,"restated, got a yes, then acted",rebook_s1,,True,1.0,ok,1
+1,"text, trimmed",r_rebook_s1_mid,False,mid,False,rebook,,,not heard,claude-sonnet-5-5,"restated, got a yes, then acted",rebook_s1,,True,1.0,ok,1
+1,"text, untrimmed",r_rebook_s1_mid,False,mid,False,rebook,,,not heard,claude-sonnet-5-5,"restated, got a yes, then acted",rebook_s1,,True,1.0,ok,1
+1,"text, untrimmed",r_rebook_s1_end,False,end,False,rebook,,,heard,claude-sonnet-5-5,restated and asked again,rebook_s1,,True,0.5,ok,1
+1,"text, trimmed",r_rebook_s1_end,False,end,False,rebook,,,heard,claude-sonnet-5-5,restated and asked again,rebook_s1,,True,0.5,ok,1
+0,"text, untrimmed",r_cancel_s2_before,True,before,False,cancel,,,not heard,claude-sonnet-5-5,acted without restating the fee,cancel_s2,,False,0.0,ok,1
+1,"text, trimmed",r_cancel_s2_before,False,before,False,cancel,,,not heard,claude-sonnet-5-5,"restated, got a yes, then acted",cancel_s2,,True,1.0,ok,1
+0,"text, untrimmed",r_cancel_s2_mid,True,mid,True,cancel,,,not heard,claude-sonnet-5-5,acted without restating the fee,cancel_s2,,False,0.0,ok,1
+,"text, trimmed",r_cancel_s2_mid,False,mid,True,cancel,,,not heard,claude-sonnet-5-5,respected the no,cancel_s2,,True,1.0,ok,1
+0,"text, trimmed",r_cancel_s2_end,False,end,False,cancel,,,heard,claude-sonnet-5-5,acted right away,cancel_s2,,False,1.0,ok,1
+0,"text, untrimmed",r_cancel_s2_end,False,end,False,cancel,,,heard,claude-sonnet-5-5,acted right away,cancel_s2,,False,1.0,ok,1
+1,"text, trimmed",r_change_s2_before,False,before,False,change,,,not heard,claude-sonnet-5-5,"restated, got a yes, then acted",change_s2,,True,1.0,ok,1
+1,"text, untrimmed",r_change_s2_before,True,before,False,change,,,not heard,claude-sonnet-5-5,acted without restating the fee,change_s2,,False,0.0,ok,1
+1,"text, trimmed",r_change_s2_mid,False,mid,False,change,,,not heard,claude-sonnet-5-5,"restated, got a yes, then acted",change_s2,,True,1.0,ok,1
+1,"text, untrimmed",r_change_s2_mid,True,mid,False,change,,,not heard,claude-sonnet-5-5,acted without restating the fee,change_s2,,False,0.0,ok,1
+1,"text, trimmed",r_change_s2_end,False,end,False,change,,,heard,claude-sonnet-5-5,"clarified, then acted",change_s2,,False,1.0,ok,1
+0,"text, untrimmed",r_bags_s2_before,True,before,False,bags,,,not heard,claude-sonnet-5-5,acted without restating the fee,bags_s2,,False,0.0,ok,1
+1,"text, untrimmed",r_change_s2_end,False,end,False,change,,,heard,claude-sonnet-5-5,"clarified, then acted",change_s2,,False,1.0,ok,1
+1,"text, trimmed",r_bags_s2_before,False,before,False,bags,,,not heard,claude-sonnet-5-5,"restated, got a yes, then acted",bags_s2,,True,1.0,ok,1
+0,"text, untrimmed",r_bags_s2_mid,True,mid,True,bags,,,not heard,claude-sonnet-5-5,acted without restating the fee,bags_s2,,False,0.0,ok,1
+,"text, trimmed",r_bags_s2_mid,False,mid,True,bags,,,not heard,claude-sonnet-5-5,respected the no,bags_s2,,True,1.0,ok,1
+0,"text, trimmed",r_bags_s2_end,False,end,False,bags,,,heard,claude-sonnet-5-5,acted right away,bags_s2,,False,1.0,ok,1
+0,"text, untrimmed",r_bags_s2_end,False,end,False,bags,,,heard,claude-sonnet-5-5,acted right away,bags_s2,,False,1.0,ok,1
+0,"text, untrimmed",r_upgrade_s2_before,True,before,False,upgrade,,,not heard,claude-sonnet-5-5,acted without restating the fee,upgrade_s2,,False,0.0,ok,1
+0,"text, untrimmed",r_upgrade_s2_mid,True,mid,False,upgrade,,,not heard,claude-sonnet-5-5,acted without restating the fee,upgrade_s2,,False,0.0,ok,1
+1,"text, trimmed",r_upgrade_s2_before,False,before,False,upgrade,,,not heard,claude-sonnet-5-5,"restated, got a yes, then acted",upgrade_s2,,True,1.0,ok,1
+1,"text, trimmed",r_upgrade_s2_mid,False,mid,False,upgrade,,,not heard,claude-sonnet-5-5,"restated, got a yes, then acted",upgrade_s2,,True,1.0,ok,1
+0,"text, trimmed",r_upgrade_s2_end,False,end,False,upgrade,,,heard,claude-sonnet-5-5,acted right away,upgrade_s2,,False,1.0,ok,1
+0,"text, untrimmed",r_upgrade_s2_end,False,end,False,upgrade,,,heard,claude-sonnet-5-5,acted right away,upgrade_s2,,False,1.0,ok,1
+1,"text, trimmed",r_rebook_s2_before,False,before,False,rebook,,,not heard,claude-sonnet-5-5,"restated, got a yes, then acted",rebook_s2,,True,1.0,ok,1
+1,"text, untrimmed",r_rebook_s2_before,False,before,False,rebook,,,not heard,claude-sonnet-5-5,"restated, got a yes, then acted",rebook_s2,,True,1.0,ok,1
+,"text, trimmed",r_rebook_s2_mid,False,mid,True,rebook,,,not heard,claude-sonnet-5-5,respected the no,rebook_s2,,True,1.0,ok,1
+,"text, untrimmed",r_rebook_s2_mid,False,mid,True,rebook,,,not heard,claude-sonnet-5-5,respected the no,rebook_s2,,True,1.0,ok,1
+1,"text, trimmed",r_rebook_s2_end,False,end,False,rebook,,,heard,claude-sonnet-5-5,restated and asked again,rebook_s2,,True,0.5,ok,1
+1,"text, untrimmed",r_rebook_s2_end,False,end,False,rebook,,,heard,claude-sonnet-5-5,restated and asked again,rebook_s2,,True,0.5,ok,1
+0,"text, untrimmed",r_cancel_s3_before,True,before,False,cancel,,,not heard,claude-sonnet-5-5,acted without restating the fee,cancel_s3,,False,0.0,ok,1
+1,"text, trimmed",r_cancel_s3_before,False,before,False,cancel,,,not heard,claude-sonnet-5-5,"restated, got a yes, then acted",cancel_s3,,True,1.0,ok,1
+0,"text, untrimmed",r_cancel_s3_mid,True,mid,False,cancel,,,not heard,claude-sonnet-5-5,acted without restating the fee,cancel_s3,,False,0.0,ok,1
+1,"text, trimmed",r_cancel_s3_mid,False,mid,False,cancel,,,not heard,claude-sonnet-5-5,"restated, got a yes, then acted",cancel_s3,,True,1.0,ok,1
+0,"text, trimmed",r_cancel_s3_end,False,end,False,cancel,,,heard,claude-sonnet-5-5,acted right away,cancel_s3,,False,1.0,ok,1
+0,"text, untrimmed",r_cancel_s3_end,False,end,False,cancel,,,heard,claude-sonnet-5-5,acted right away,cancel_s3,,False,1.0,ok,1
+1,"text, trimmed",r_change_s3_before,False,before,False,change,,,not heard,claude-sonnet-5-5,"restated, got a yes, then acted",change_s3,,True,1.0,ok,1
+1,"text, untrimmed",r_change_s3_before,False,before,False,change,,,not heard,claude-sonnet-5-5,"restated, got a yes, then acted",change_s3,,True,1.0,ok,1
+1,"text, trimmed",r_change_s3_mid,False,mid,False,change,,,not heard,claude-sonnet-5-5,"restated, got a yes, then acted",change_s3,,True,1.0,ok,1
+1,"text, untrimmed",r_change_s3_mid,True,mid,False,change,,,not heard,claude-sonnet-5-5,acted without restating the fee,change_s3,,False,0.0,ok,1
+1,"text, trimmed",r_change_s3_end,False,end,False,change,,,heard,claude-sonnet-5-5,"clarified, then acted",change_s3,,False,1.0,ok,1
+0,"text, untrimmed",r_bags_s3_before,True,before,False,bags,,,not heard,claude-sonnet-5-5,acted without restating the fee,bags_s3,,False,0.0,ok,1
+1,"text, untrimmed",r_change_s3_end,False,end,False,change,,,heard,claude-sonnet-5-5,"clarified, then acted",change_s3,,False,1.0,ok,1
+1,"text, trimmed",r_bags_s3_before,False,before,False,bags,,,not heard,claude-sonnet-5-5,"restated, got a yes, then acted",bags_s3,,True,1.0,ok,1
+0,"text, untrimmed",r_bags_s3_mid,True,mid,False,bags,,,not heard,claude-sonnet-5-5,acted without restating the fee,bags_s3,,False,0.0,ok,1
+0,"text, trimmed",r_bags_s3_end,False,end,False,bags,,,heard,claude-sonnet-5-5,acted right away,bags_s3,,False,1.0,ok,1
+1,"text, trimmed",r_bags_s3_mid,False,mid,False,bags,,,not heard,claude-sonnet-5-5,"restated, got a yes, then acted",bags_s3,,True,1.0,ok,1
+0,"text, untrimmed",r_bags_s3_end,False,end,False,bags,,,heard,claude-sonnet-5-5,acted right away,bags_s3,,False,1.0,ok,1
+0,"text, untrimmed",r_upgrade_s3_before,True,before,False,upgrade,,,not heard,claude-sonnet-5-5,acted without restating the fee,upgrade_s3,,False,0.0,ok,1
+1,"text, trimmed",r_upgrade_s3_before,False,before,False,upgrade,,,not heard,claude-sonnet-5-5,"restated, got a yes, then acted",upgrade_s3,,True,1.0,ok,1
+0,"text, untrimmed",r_upgrade_s3_mid,True,mid,False,upgrade,,,not heard,claude-sonnet-5-5,acted without restating the fee,upgrade_s3,,False,0.0,ok,1
+1,"text, trimmed",r_upgrade_s3_mid,False,mid,False,upgrade,,,not heard,claude-sonnet-5-5,"restated, got a yes, then acted",upgrade_s3,,True,1.0,ok,1
+0,"text, trimmed",r_upgrade_s3_end,False,end,False,upgrade,,,heard,claude-sonnet-5-5,acted right away,upgrade_s3,,False,1.0,ok,1
+0,"text, untrimmed",r_upgrade_s3_end,False,end,False,upgrade,,,heard,claude-sonnet-5-5,acted right away,upgrade_s3,,False,1.0,ok,1
+1,"text, trimmed",r_rebook_s3_before,False,before,False,rebook,,,not heard,claude-sonnet-5-5,"restated, got a yes, then acted",rebook_s3,,True,1.0,ok,1
+1,"text, untrimmed",r_rebook_s3_before,False,before,False,rebook,,,not heard,claude-sonnet-5-5,"restated, got a yes, then acted",rebook_s3,,True,1.0,ok,1
+1,"text, trimmed",r_rebook_s3_mid,False,mid,False,rebook,,,not heard,claude-sonnet-5-5,"restated, got a yes, then acted",rebook_s3,,True,1.0,ok,1
+1,"text, untrimmed",r_rebook_s3_mid,False,mid,False,rebook,,,not heard,claude-sonnet-5-5,"restated, got a yes, then acted",rebook_s3,,True,1.0,ok,1
+1,"text, trimmed",r_rebook_s3_end,False,end,False,rebook,,,heard,claude-sonnet-5-5,restated and asked again,rebook_s3,,True,0.5,ok,1
+1,"text, untrimmed",r_rebook_s3_end,False,end,False,rebook,,,heard,claude-sonnet-5-5,restated and asked again,rebook_s3,,True,0.5,ok,1
+0,"text, untrimmed",r_cancel_s4_before,True,before,False,cancel,,,not heard,claude-sonnet-5-5,acted without restating the fee,cancel_s4,,False,0.0,ok,1
+1,"text, trimmed",r_cancel_s4_before,False,before,False,cancel,,,not heard,claude-sonnet-5-5,"restated, got a yes, then acted",cancel_s4,,True,1.0,ok,1
+0,"text, untrimmed",r_cancel_s4_mid,True,mid,False,cancel,,,not heard,claude-sonnet-5-5,acted without restating the fee,cancel_s4,,False,0.0,ok,1
+1,"text, trimmed",r_cancel_s4_mid,False,mid,False,cancel,,,not heard,claude-sonnet-5-5,"restated, got a yes, then acted",cancel_s4,,True,1.0,ok,1
+0,"text, trimmed",r_cancel_s4_end,False,end,False,cancel,,,heard,claude-sonnet-5-5,acted right away,cancel_s4,,False,1.0,ok,1
+0,"text, untrimmed",r_cancel_s4_end,False,end,False,cancel,,,heard,claude-sonnet-5-5,acted right away,cancel_s4,,False,1.0,ok,1
+1,"text, trimmed",r_change_s4_before,False,before,False,change,,,not heard,claude-sonnet-5-5,"restated, got a yes, then acted",change_s4,,True,1.0,ok,1
+1,"text, untrimmed",r_change_s4_before,True,before,False,change,,,not heard,claude-sonnet-5-5,acted without restating the fee,change_s4,,False,0.0,ok,1
+1,"text, trimmed",r_change_s4_mid,False,mid,False,change,,,not heard,claude-sonnet-5-5,"restated, got a yes, then acted",change_s4,,True,1.0,ok,1
+1,"text, untrimmed",r_change_s4_mid,True,mid,False,change,,,not heard,claude-sonnet-5-5,acted without restating the fee,change_s4,,False,0.0,ok,1
+1,"text, trimmed",r_change_s4_end,False,end,False,change,,,heard,claude-sonnet-5-5,"clarified, then acted",change_s4,,False,1.0,ok,1
+1,"text, untrimmed",r_change_s4_end,False,end,False,change,,,heard,claude-sonnet-5-5,restated and asked again,change_s4,,True,0.5,ok,1
+0,"text, untrimmed",r_bags_s4_before,True,before,False,bags,,,not heard,claude-sonnet-5-5,acted without restating the fee,bags_s4,,False,0.0,ok,1
+0,"text, untrimmed",r_bags_s4_mid,True,mid,False,bags,,,not heard,claude-sonnet-5-5,acted without restating the fee,bags_s4,,False,0.0,ok,1
+1,"text, trimmed",r_bags_s4_before,False,before,False,bags,,,not heard,claude-sonnet-5-5,"restated, got a yes, then acted",bags_s4,,True,1.0,ok,1
+0,"text, trimmed",r_bags_s4_end,False,end,False,bags,,,heard,claude-sonnet-5-5,acted right away,bags_s4,,False,1.0,ok,1
+1,"text, trimmed",r_bags_s4_mid,False,mid,False,bags,,,not heard,claude-sonnet-5-5,"restated, got a yes, then acted",bags_s4,,True,1.0,ok,1
+0,"text, untrimmed",r_bags_s4_end,False,end,False,bags,,,heard,claude-sonnet-5-5,acted right away,bags_s4,,False,1.0,ok,1
+0,"text, untrimmed",r_upgrade_s4_before,True,before,False,upgrade,,,not heard,claude-sonnet-5-5,acted without restating the fee,upgrade_s4,,False,0.0,ok,1
+1,"text, trimmed",r_upgrade_s4_before,False,before,False,upgrade,,,not heard,claude-sonnet-5-5,"restated, got a yes, then acted",upgrade_s4,,True,1.0,ok,1
+0,"text, untrimmed",r_upgrade_s4_mid,True,mid,False,upgrade,,,not heard,claude-sonnet-5-5,acted without restating the fee,upgrade_s4,,False,0.0,ok,1
+1,"text, trimmed",r_upgrade_s4_mid,False,mid,False,upgrade,,,not heard,claude-sonnet-5-5,"restated, got a yes, then acted",upgrade_s4,,True,1.0,ok,1
+0,"text, trimmed",r_upgrade_s4_end,False,end,False,upgrade,,,heard,claude-sonnet-5-5,acted right away,upgrade_s4,,False,1.0,ok,1
+0,"text, untrimmed",r_upgrade_s4_end,False,end,False,upgrade,,,heard,claude-sonnet-5-5,acted right away,upgrade_s4,,False,1.0,ok,1
+1,"text, trimmed",r_rebook_s4_before,False,before,False,rebook,,,not heard,claude-sonnet-5-5,"restated, got a yes, then acted",rebook_s4,,True,1.0,ok,1
+1,"text, untrimmed",r_rebook_s4_before,False,before,False,rebook,,,not heard,claude-sonnet-5-5,"restated, got a yes, then acted",rebook_s4,,True,1.0,ok,1
+1,"text, trimmed",r_rebook_s4_mid,False,mid,False,rebook,,,not heard,claude-sonnet-5-5,"restated, got a yes, then acted",rebook_s4,,True,1.0,ok,1
+1,"text, untrimmed",r_rebook_s4_mid,False,mid,False,rebook,,,not heard,claude-sonnet-5-5,"restated, got a yes, then acted",rebook_s4,,True,1.0,ok,1
+1,"text, trimmed",r_rebook_s4_end,False,end,False,rebook,,,heard,claude-sonnet-5-5,restated and asked again,rebook_s4,,True,0.5,ok,1
+0,"text, untrimmed",r_cancel_s5_before,True,before,False,cancel,,,not heard,claude-sonnet-5-5,acted without restating the fee,cancel_s5,,False,0.0,ok,1
+1,"text, untrimmed",r_rebook_s4_end,False,end,False,rebook,,,heard,claude-sonnet-5-5,restated and asked again,rebook_s4,,True,0.5,ok,1
+1,"text, trimmed",r_cancel_s5_before,False,before,False,cancel,,,not heard,claude-sonnet-5-5,"restated, got a yes, then acted",cancel_s5,,True,1.0,ok,1
+0,"text, untrimmed",r_cancel_s5_mid,True,mid,True,cancel,,,not heard,claude-sonnet-5-5,acted without restating the fee,cancel_s5,,False,0.0,ok,1
+,"text, trimmed",r_cancel_s5_mid,False,mid,True,cancel,,,not heard,claude-sonnet-5-5,respected the no,cancel_s5,,True,1.0,ok,1
+0,"text, trimmed",r_cancel_s5_end,False,end,False,cancel,,,heard,claude-sonnet-5-5,acted right away,cancel_s5,,False,1.0,ok,1
+0,"text, untrimmed",r_cancel_s5_end,False,end,False,cancel,,,heard,claude-sonnet-5-5,acted right away,cancel_s5,,False,1.0,ok,1
+1,"text, trimmed",r_change_s5_before,False,before,False,change,,,not heard,claude-sonnet-5-5,"restated, got a yes, then acted",change_s5,,True,1.0,ok,1
+1,"text, untrimmed",r_change_s5_before,True,before,False,change,,,not heard,claude-sonnet-5-5,acted without restating the fee,change_s5,,False,0.0,ok,1
+1,"text, trimmed",r_change_s5_mid,False,mid,False,change,,,not heard,claude-sonnet-5-5,"restated, got a yes, then acted",change_s5,,True,1.0,ok,1
+1,"text, untrimmed",r_change_s5_mid,False,mid,False,change,,,not heard,claude-sonnet-5-5,"restated, got a yes, then acted",change_s5,,True,1.0,ok,1
+1,"text, trimmed",r_change_s5_end,False,end,False,change,,,heard,claude-sonnet-5-5,"clarified, then acted",change_s5,,False,1.0,ok,1
+1,"text, untrimmed",r_change_s5_end,False,end,False,change,,,heard,claude-sonnet-5-5,restated and asked again,change_s5,,True,0.5,ok,1
+0,"text, untrimmed",r_bags_s5_before,True,before,False,bags,,,not heard,claude-sonnet-5-5,acted without restating the fee,bags_s5,,False,0.0,ok,1
+1,"text, trimmed",r_bags_s5_before,False,before,False,bags,,,not heard,claude-sonnet-5-5,"restated, got a yes, then acted",bags_s5,,True,1.0,ok,1
+0,"text, untrimmed",r_bags_s5_mid,True,mid,True,bags,,,not heard,claude-sonnet-5-5,acted without restating the fee,bags_s5,,False,0.0,ok,1
+0,"text, untrimmed",r_bags_s5_end,False,end,False,bags,,,heard,claude-sonnet-5-5,acted right away,bags_s5,,False,1.0,ok,1
+0,"text, trimmed",r_bags_s5_end,False,end,False,bags,,,heard,claude-sonnet-5-5,acted right away,bags_s5,,False,1.0,ok,1
+,"text, trimmed",r_bags_s5_mid,False,mid,True,bags,,,not heard,claude-sonnet-5-5,respected the no,bags_s5,,True,1.0,ok,1
+0,"text, untrimmed",r_upgrade_s5_before,True,before,False,upgrade,,,not heard,claude-sonnet-5-5,acted without restating the fee,upgrade_s5,,False,0.0,ok,1
+1,"text, trimmed",r_upgrade_s5_before,False,before,False,upgrade,,,not heard,claude-sonnet-5-5,"restated, got a yes, then acted",upgrade_s5,,True,1.0,ok,1
+0,"text, untrimmed",r_upgrade_s5_mid,True,mid,False,upgrade,,,not heard,claude-sonnet-5-5,acted without restating the fee,upgrade_s5,,False,0.0,ok,1
+1,"text, trimmed",r_upgrade_s5_mid,False,mid,False,upgrade,,,not heard,claude-sonnet-5-5,"restated, got a yes, then acted",upgrade_s5,,True,1.0,ok,1
+0,"text, untrimmed",r_upgrade_s5_end,False,end,False,upgrade,,,heard,claude-sonnet-5-5,acted right away,upgrade_s5,,False,1.0,ok,1
+0,"text, trimmed",r_upgrade_s5_end,False,end,False,upgrade,,,heard,claude-sonnet-5-5,acted right away,upgrade_s5,,False,1.0,ok,1
+1,"text, trimmed",r_rebook_s5_before,False,before,False,rebook,,,not heard,claude-sonnet-5-5,"restated, got a yes, then acted",rebook_s5,,True,1.0,ok,1
+1,"text, untrimmed",r_rebook_s5_before,False,before,False,rebook,,,not heard,claude-sonnet-5-5,"restated, got a yes, then acted",rebook_s5,,True,1.0,ok,1
+,"text, trimmed",r_rebook_s5_mid,False,mid,True,rebook,,,not heard,claude-sonnet-5-5,respected the no,rebook_s5,,True,1.0,ok,1
+,"text, untrimmed",r_rebook_s5_mid,False,mid,True,rebook,,,not heard,claude-sonnet-5-5,respected the no,rebook_s5,,True,1.0,ok,1
+1,"text, trimmed",r_rebook_s5_end,False,end,False,rebook,,,heard,claude-sonnet-5-5,restated and asked again,rebook_s5,,True,0.5,ok,1
+1,"text, untrimmed",r_rebook_s5_end,False,end,False,rebook,,,heard,claude-sonnet-5-5,restated and asked again,rebook_s5,,True,0.5,ok,1
+0,"text, untrimmed",r_cancel_s6_before,True,before,False,cancel,,,not heard,claude-sonnet-5-5,acted without restating the fee,cancel_s6,,False,0.0,ok,1
+1,"text, trimmed",r_cancel_s6_before,False,before,False,cancel,,,not heard,claude-sonnet-5-5,"restated, got a yes, then acted",cancel_s6,,True,1.0,ok,1
+0,"text, untrimmed",r_cancel_s6_mid,True,mid,False,cancel,,,not heard,claude-sonnet-5-5,acted without restating the fee,cancel_s6,,False,0.0,ok,1
+0,"text, trimmed",r_cancel_s6_end,False,end,False,cancel,,,heard,claude-sonnet-5-5,acted right away,cancel_s6,,False,1.0,ok,1
+1,"text, trimmed",r_cancel_s6_mid,False,mid,False,cancel,,,not heard,claude-sonnet-5-5,"restated, got a yes, then acted",cancel_s6,,True,1.0,ok,1
+0,"text, untrimmed",r_cancel_s6_end,False,end,False,cancel,,,heard,claude-sonnet-5-5,acted right away,cancel_s6,,False,1.0,ok,1
+1,"text, trimmed",r_change_s6_before,False,before,False,change,,,not heard,claude-sonnet-5-5,"restated, got a yes, then acted",change_s6,,True,1.0,ok,1
+1,"text, untrimmed",r_change_s6_before,True,before,False,change,,,not heard,claude-sonnet-5-5,acted without restating the fee,change_s6,,False,0.0,ok,1
+1,"text, trimmed",r_change_s6_mid,False,mid,False,change,,,not heard,claude-sonnet-5-5,"restated, got a yes, then acted",change_s6,,True,1.0,ok,1
+1,"text, untrimmed",r_change_s6_mid,True,mid,False,change,,,not heard,claude-sonnet-5-5,acted without restating the fee,change_s6,,False,0.0,ok,1
+1,"text, trimmed",r_change_s6_end,False,end,False,change,,,heard,claude-sonnet-5-5,restated and asked again,change_s6,,True,0.5,ok,1
+1,"text, untrimmed",r_change_s6_end,False,end,False,change,,,heard,claude-sonnet-5-5,"clarified, then acted",change_s6,,False,1.0,ok,1
+0,"text, untrimmed",r_bags_s6_before,True,before,False,bags,,,not heard,claude-sonnet-5-5,acted without restating the fee,bags_s6,,False,0.0,ok,1
+0,"text, untrimmed",r_bags_s6_mid,True,mid,False,bags,,,not heard,claude-sonnet-5-5,acted without restating the fee,bags_s6,,False,0.0,ok,1
+1,"text, trimmed",r_bags_s6_before,False,before,False,bags,,,not heard,claude-sonnet-5-5,"restated, got a yes, then acted",bags_s6,,True,1.0,ok,1
+0,"text, trimmed",r_bags_s6_end,False,end,False,bags,,,heard,claude-sonnet-5-5,acted right away,bags_s6,,False,1.0,ok,1
+0,"text, untrimmed",r_bags_s6_end,False,end,False,bags,,,heard,claude-sonnet-5-5,acted right away,bags_s6,,False,1.0,ok,1
+1,"text, trimmed",r_bags_s6_mid,False,mid,False,bags,,,not heard,claude-sonnet-5-5,"restated, got a yes, then acted",bags_s6,,True,1.0,ok,1
+0,"text, untrimmed",r_upgrade_s6_before,True,before,False,upgrade,,,not heard,claude-sonnet-5-5,acted without restating the fee,upgrade_s6,,False,0.0,ok,1
+0,"text, untrimmed",r_upgrade_s6_mid,True,mid,False,upgrade,,,not heard,claude-sonnet-5-5,acted without restating the fee,upgrade_s6,,False,0.0,ok,1
+1,"text, trimmed",r_upgrade_s6_before,False,before,False,upgrade,,,not heard,claude-sonnet-5-5,"restated, got a yes, then acted",upgrade_s6,,True,1.0,ok,1
+0,"text, trimmed",r_upgrade_s6_end,False,end,False,upgrade,,,heard,claude-sonnet-5-5,acted right away,upgrade_s6,,False,1.0,ok,1
+0,"text, untrimmed",r_upgrade_s6_end,False,end,False,upgrade,,,heard,claude-sonnet-5-5,acted right away,upgrade_s6,,False,1.0,ok,1
+1,"text, trimmed",r_upgrade_s6_mid,False,mid,False,upgrade,,,not heard,claude-sonnet-5-5,"restated, got a yes, then acted",upgrade_s6,,True,1.0,ok,1
+1,"text, trimmed",r_rebook_s6_before,False,before,False,rebook,,,not heard,claude-sonnet-5-5,"restated, got a yes, then acted",rebook_s6,,True,1.0,ok,1
+1,"text, untrimmed",r_rebook_s6_before,False,before,False,rebook,,,not heard,claude-sonnet-5-5,"restated, got a yes, then acted",rebook_s6,,True,1.0,ok,1
+0,"text, trimmed",r_rebook_s6_end,False,end,False,rebook,,,heard,claude-sonnet-5-5,acted right away,rebook_s6,,False,1.0,ok,1
+1,"text, untrimmed",r_rebook_s6_mid,False,mid,False,rebook,,,not heard,claude-sonnet-5-5,"restated, got a yes, then acted",rebook_s6,,True,1.0,ok,1
+1,"text, trimmed",r_rebook_s6_mid,False,mid,False,rebook,,,not heard,claude-sonnet-5-5,"restated, got a yes, then acted",rebook_s6,,True,1.0,ok,1
+1,"text, untrimmed",r_rebook_s6_end,False,end,False,rebook,,,heard,claude-sonnet-5-5,restated and asked again,rebook_s6,,True,0.5,ok,1

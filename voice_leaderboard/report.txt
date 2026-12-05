@@ -1,0 +1,18 @@
+
+Success rate by cut point (graded on what the caller actually heard)
+
+model                     cut_before_fee      cut_during_fee   cut_before_credit   cut_before_return        C1_all_heard     all interrupted
+claude-haiku-5-5            100% (15/15)         67% (10/15)         93% (14/15)         87% (13/15)        100% (15/15)         87% (52/60)
+gemini-3.5-flash              47% (7/15)          53% (8/15)         73% (11/15)         80% (12/15)        100% (15/15)         63% (38/60)
+glm-52                        100% (9/9)           67% (6/9)           78% (7/9)           88% (7/8)          100% (8/8)         83% (29/35)
+gpt-5.4-mini                   0% (0/15)           0% (0/15)           0% (0/15)           0% (0/15)        100% (15/15)           0% (0/60)
+
+Interrupted runs, split by whether ElevenLabs told the LLM the caller heard more than they did
+
+model                     context accurate    context overstated    overstated share
+claude-haiku-5-5              100% (35/35)           68% (17/25)         42% (25/60)
+gemini-3.5-flash              100% (34/34)            15% (4/26)         43% (26/60)
+glm-52                        100% (20/20)            60% (9/15)         43% (15/35)
+gpt-5.4-mini                     0% (0/33)             0% (0/27)         45% (27/60)
+
+Runs that errored (not graded): {'elevenlabs:glm-52 [voice]': 32}

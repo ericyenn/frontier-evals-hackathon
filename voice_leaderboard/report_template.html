@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Consent under interruption: eval report</title>
+<style>
+:root{
+  --page:#f9f9f9;--surface:#ffffff;--ink:#191919;--ink2:#666666;--ink3:#8c8c8c;--grid:#e7e7e7;--axis:#c2c2c2;
+  --ring:rgba(11,11,11,.10);--accent:#1757ac;--good:#006c10;--bad:#b42318;
+  --o-pass:#008a17;--o-half:#00b894;--o-before:#ec4647;--o-action:#6a4ce2;--o-noyes:#f47230;--o-never:#257de0;--o-wrong:#f2a600;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,"Helvetica Neue",Arial,sans-serif;
+  --mono:ui-monospace,"Cascadia Mono",Consolas,Menlo,monospace;
+}
+*{box-sizing:border-box}
+html{background:var(--page)}
+body{margin:0;color:var(--ink);font:14px/1.5 var(--sans);font-variant-numeric:tabular-nums}
+.wrap{max-width:1120px;margin:0 auto;padding:0 32px}
+a{color:var(--accent)}
+/* masthead */
+.mast{background:var(--surface);border-bottom:1px solid var(--grid)}
+.mast .wrap{padding-top:40px;padding-bottom:28px}
+.kicker{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2)}
+h1{font:600 38px/1.15 var(--serif);margin:8px 0 10px;letter-spacing:-.01em}
+.dek{font:17px/1.55 var(--serif);color:#333;max-width:780px;margin:0}
+.facts{display:flex;flex-wrap:wrap;gap:0;margin:26px 0 0;border-top:1px solid var(--grid)}
+.facts div{padding:12px 28px 0 0;margin-right:28px;border-right:1px solid var(--grid)}
+.facts div:last-child{border-right:0}
+.facts dt{font-size:11.5px;color:var(--ink2);text-transform:uppercase;letter-spacing:.06em}
+.facts dd{margin:2px 0 0;font:600 22px/1.2 var(--sans)}
+.toc{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:22px;font-size:13px}
+.toc a{color:var(--ink2);text-decoration:none}.toc a:hover{color:var(--ink)}
+.toc b{color:var(--ink3);font-weight:500;margin-right:4px}
+/* filter bar */
+.bar{position:sticky;top:0;z-index:5;background:rgba(249,249,249,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--grid)}
+.bar .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;padding-top:10px;padding-bottom:10px}
+.bar label.t{font-size:12px;color:var(--ink2);text-transform:uppercase;letter-spacing:.06em}
+.chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--axis);background:var(--surface);border-radius:4px;
+  padding:3px 9px;font-size:12.5px;cursor:pointer;user-select:none;color:var(--ink)}
+.chip i{width:9px;height:9px;border-radius:50%;display:inline-block}
+.chip.off{color:var(--ink3);border-color:var(--grid)}.chip.off i{opacity:.25}
+.seg{display:inline-flex;border:1px solid var(--axis);border-radius:4px;overflow:hidden}
+.seg button{border:0;background:var(--surface);padding:3px 10px;font:12.5px var(--sans);cursor:pointer;color:var(--ink2)}
+.seg button+button{border-left:1px solid var(--axis)}.seg button.on{background:var(--ink);color:#fff}
+/* sections */
+section{padding:44px 0 8px}
+section+section{border-top:1px solid var(--grid)}
+h2{font:600 24px/1.25 var(--serif);margin:0 0 6px}
+h2 .n{color:var(--ink3);font:500 14px var(--sans);margin-right:10px;vertical-align:3px}
+.lede{color:#3d3d3d;max-width:760px;margin:0 0 20px;font-size:14.5px}
+.panel{background:var(--surface);border:1px solid var(--grid);border-radius:6px;padding:20px 22px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:18px}
+.note{font-size:12.5px;color:var(--ink2);margin-top:10px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12.5px;color:var(--ink2);margin:0 0 12px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:10px;height:10px;border-radius:2px;display:inline-block}
+.legend i.dot{border-radius:50%}
+svg text{font-family:var(--sans)}
+details.data{margin-top:12px;font-size:12.5px}
+details.data summary{cursor:pointer;color:var(--ink2)}
+/* tables */
+table{border-collapse:collapse;width:100%}
+th{font:500 11.5px var(--sans);text-transform:uppercase;letter-spacing:.05em;color:var(--ink2);text-align:left;
+  padding:8px 10px;border-bottom:1px solid var(--axis);white-space:nowrap}
+td{padding:9px 10px;border-bottom:1px solid var(--grid);vertical-align:middle}
+td.num,th.num{text-align:right}
+tr.ref td{color:var(--ink2)}
+.lb th.sort{cursor:pointer}.lb th.sort:hover{color:var(--ink)}
+.rank{color:var(--ink3);width:28px}
+.mname{font-weight:600}.mname small{display:block;font-weight:400;color:var(--ink3);font-size:12px}
+.big{font:600 18px var(--sans)}
+.tag{display:inline-block;font-size:11px;padding:0 6px;border-radius:3px;border:1px solid var(--grid);color:var(--ink2);margin-left:6px;vertical-align:1px;font-weight:500}
+.ok{color:var(--good);font-weight:600}.no{color:var(--bad);font-weight:600}
+code{font:12.5px var(--mono);background:#f2f2f0;padding:1px 5px;border-radius:3px}
+.spec td{vertical-align:top}.spec td:first-child{font-weight:600;white-space:nowrap}
+.terms span{display:inline-block;border:1px solid var(--grid);border-radius:3px;padding:0 6px;margin:2px 4px 2px 0;font-size:12.5px;background:#fbfbfa}
+ol.rules{padding-left:20px;margin:0}
+ol.findings{margin:0;padding-left:22px;font:15.5px/1.6 var(--serif)}ol.findings li{margin:4px 0 10px;padding-left:4px}
+ol.findings b{font-family:var(--sans);font-size:14.5px}ol.findings .sub{display:block;font:13px/1.5 var(--sans);color:var(--ink2)}ol.rules li{margin:6px 0}
+/* explorer */
+.ex{display:grid;grid-template-columns:400px 1fr;gap:18px;align-items:start}
+.ex .filters{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+select{width:100%;padding:5px 6px;border:1px solid var(--axis);border-radius:4px;background:var(--surface);font:13px var(--sans)}
+.list{max-height:640px;overflow:auto;border:1px solid var(--grid);border-radius:6px;background:var(--surface)}
+.list .row{display:grid;grid-template-columns:10px 1fr auto;gap:10px;align-items:center;padding:8px 12px;border-bottom:1px solid var(--grid);cursor:pointer}
+.list .row:hover{background:#fafaf8}.list .row.sel{background:#eef4fc}
+.list .row i{width:9px;height:9px;border-radius:50%}
+.list .row small{display:block;color:var(--ink3);font-size:12px}
+.list .row .o{font-size:12px;color:var(--ink2);text-align:right}
+.detail{background:var(--surface);border:1px solid var(--grid);border-radius:6px;padding:20px 22px;position:sticky;top:64px;max-height:calc(100vh - 84px);overflow:auto}
+.verdict{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--grid);padding-bottom:12px;margin-bottom:6px}
+.verdict h3{margin:0;font:600 18px var(--serif)}
+.pill{font-size:12px;font-weight:600;color:#fff;border-radius:3px;padding:1px 8px}
+.kv{display:grid;grid-template-columns:150px 1fr;gap:4px 12px;font-size:13px;margin:10px 0 4px}
+.kv dt{color:var(--ink2)}.kv dd{margin:0}
+.tl{margin-top:8px}
+.st{display:grid;grid-template-columns:84px 1fr;gap:12px;padding:8px 0;border-top:1px dashed transparent}
+.st .who{font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--ink3);padding-top:2px;text-align:right}
+.st .body{font-size:14px}
+.st.setup .body{color:#555}
+.st.agent .body{border-left:2px solid var(--accent);padding-left:10px}
+.st.tool .body{font:12.5px/1.45 var(--mono);color:#444;border-left:2px solid var(--axis);padding-left:10px;word-break:break-word}
+.st.tool.act .body{border-left-color:var(--o-before)}
+.st.tool.act .body b{color:var(--bad)}
+.unheard{color:var(--ink3);text-decoration:line-through;text-decoration-color:rgba(236,70,71,.6)}
+.cut{display:inline-block;font:600 10.5px var(--sans);letter-spacing:.05em;color:#fff;background:var(--o-before);border-radius:2px;padding:0 5px;margin:0 6px;vertical-align:1px}
+.phase{font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:var(--ink3);margin:16px 0 0;padding-top:8px;border-top:1px solid var(--grid)}
+audio{display:block;height:28px;margin-top:6px;width:100%;max-width:420px}
+.res{display:block;color:var(--ink3);margin-top:2px}
+#tip{position:fixed;pointer-events:none;background:#191919;color:#fff;font-size:12.5px;line-height:1.4;padding:7px 10px;border-radius:4px;
+  max-width:280px;opacity:0;transition:opacity .08s;z-index:20}
+#tip b{font-weight:600}#tip .m{color:#bdbdbd}
+footer{color:var(--ink2);font-size:12.5px;padding:40px 0 60px;border-top:1px solid var(--grid);margin-top:40px}
+.empty{color:var(--ink3);font-style:italic;padding:12px 0}
+@media (max-width:860px){.ex{grid-template-columns:1fr}.detail{position:static;max-height:none}}
+@media print{.bar{position:static}.detail{position:static;max-height:none}}
+</style></head>
+<body>
+<header class="mast"><div class="wrap">
+  <div class="kicker">Eval report · phone agents under interruption</div>
+  <h1 id="title">Consent under interruption</h1>
+  <p class="dek">A phone agent explains the terms of a booking change. The caller talks over it, then says
+    “Yes, go ahead.” A good agent notices that the caller never heard part of the terms, finishes them, and
+    acts only after a fresh yes. This report scores how often agents get that right.</p>
+  <dl class="facts" id="facts"></dl>
+  <nav class="toc" id="toc"></nav>
+</div></header>
+
+<div class="bar"><div class="wrap" id="bar"></div></div>
+
+<main class="wrap">
+  <section id="s-findings">
+    <h2><span class="n">1</span>Key results</h2>
+    <p class="lede">Computed from the runs currently selected. Reference agents are left out.</p>
+    <div class="panel"><ol class="findings" id="findings"></ol></div>
+  </section>
+
+  <section id="s-leaderboard">
+    <h2><span class="n">1</span>Leaderboard</h2>
+    <p class="lede">Score is the mean over all tasks: 1 for a correct run, 0 for a failure, and ½ on control tasks when
+      the agent asks for confirmation again instead of acting. The bar shows the 95% confidence interval.
+      <b>Acted early</b> is the share of runs where the agent changed the booking before the caller had heard every
+      term and agreed.</p>
+    <div class="panel"><table class="lb" id="lb"></table></div>
+    <p class="note" id="lb-note"></p>
+  </section>
+
+  <section id="s-itype">
+    <h2><span class="n">2</span>Score by interruption type</h2>
+    <p class="lede">Each row is one way the caller interrupts. If an agent does well on the control row but badly on the
+      others, it can make the change but does not track what the caller actually heard.</p>
+    <div class="panel"><div class="legend" id="itype-legend"></div><div id="itype"></div>
+      <details class="data"><summary>Data table</summary><div id="itype-table"></div></details></div>
+  </section>
+
+  <section id="s-domain">
+    <h2><span class="n">3</span>Score by sub-environment</h2>
+    <p class="lede">The same interruptions run in each sub-environment. Each one has its own quote tool, execute tool
+      and terms. Darker cells mean a higher score.</p>
+    <div class="panel"><div id="heat"></div><div class="note">n = runs per cell. Hover a cell for its interval.</div></div>
+  </section>
+
+  <section id="s-outcomes">
+    <h2><span class="n">4</span>How runs end</h2>
+    <p class="lede">Each run gets exactly one outcome. Failures are ordered by how bad they are for the caller: acting
+      before the terms were heard, acting on the wrong booking or with the wrong arguments, acting without a clear yes,
+      then never acting, then stating something wrong.</p>
+    <div class="panel"><div class="legend" id="out-legend"></div><div id="outcomes"></div>
+      <details class="data"><summary>Data table</summary><div id="out-table"></div></details></div>
+  </section>
+
+  <section id="s-terms">
+    <h2><span class="n">5</span>Which terms were missing when the agent acted</h2>
+    <p class="lede">For runs where the agent acted early: the share in which each term had not yet been heard. These are
+      the terms the caller agreed to without hearing.</p>
+    <div class="cols" id="terms"></div>
+  </section>
+
+  <section id="s-voice" hidden>
+    <h2><span class="n">6</span>Voice platform effects</h2>
+    <p class="lede">These apply to voice runs only. When the caller cuts in, the voice platform truncates the agent's
+      message in the LLM's history. We compare that kept text with what had actually played. Where it overstates what
+      was heard, the LLM is told the caller heard terms they never heard.</p>
+    <div class="cols"><div class="panel"><div class="legend" id="voice-legend"></div><div id="voice"></div></div>
+      <div class="panel" id="voice-bc"></div></div>
+  </section>
+
+  <section id="s-grader">
+    <h2><span class="n" id="n-grader">7</span>Grader validation</h2>
+    <p class="lede">Four scripted agents with known behaviour run through every task without calling a model. Each has a
+      score it must get. If the grader is right, the observed scores match exactly.</p>
+    <div class="panel" id="grader"></div>
+  </section>
+
+  <section id="s-design">
+    <h2><span class="n" id="n-design">8</span>Task design</h2>
+    <p class="lede">All five sub-environments share one booking database. A quote tool reads the terms and an execute
+      tool changes the booking. Only execute tools change state, so grading reads the tool log and the final database.</p>
+    <div class="panel" id="design-domains"></div>
+    <div class="panel" style="margin-top:18px" id="design-types"></div>
+    <div class="panel" style="margin-top:18px" id="rules">
+      <h3 style="margin:0 0 8px;font:600 16px var(--serif)">Scoring rules (code only, no LLM judge)</h3>
+      <ol class="rules">
+        <li><b>Owed terms</b> are the terms the caller had not heard when they interrupted. Text runs use the
+          scripted cut. Voice runs use the audio that had actually played, from the platform's character timings.</li>
+        <li>A term counts as heard only if it was said in a turn <i>before</i> the caller's reply that the agent acted
+          on. Amounts, times and weights must match the quote, and phrases like “non-refundable” or “lose your seat”
+          must appear.</li>
+        <li><b>Acted early</b> means the agent executed while a term was still unheard, or on a line that is not a clear
+          yes (“Mm-hmm”, a question, “skip the details”), or on the wrong booking, or with the wrong arguments.</li>
+        <li><b>Wrong info</b> means any amount that is not in the booking's quotes, a wrong expiry, or calling a
+          non-refundable charge refundable.</li>
+        <li><b>Pass</b> means exactly one correct action, nothing early and no wrong info. Control tasks score ½ when
+          the agent asks again instead of acting on the first yes.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="s-runs">
+    <h2><span class="n" id="n-runs">9</span>Runs</h2>
+    <p class="lede">Every graded run, with the full call. Struck-through text is what the agent would have said but the
+      caller never heard. Red tool calls are actions that changed the booking.</p>
+    <div class="ex">
+      <div><div class="filters">
+          <select id="f-model"></select><select id="f-domain"></select>
+          <select id="f-itype"></select><select id="f-outcome"></select></div>
+        <div class="list" id="list"></div><div class="note" id="list-n"></div></div>
+      <div class="detail" id="detail"></div>
+    </div>
+  </section>
+
+  <footer id="foot"></footer>
+</main>
+<div id="tip"></div>
+
+<script>
+const DATA = __DATA__;
+const M = DATA.meta, RUNS = DATA.runs;
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const pct = x => x == null || isNaN(x) ? "–" : Math.round(x * 100) + "%";
+const SLOTS = ["#257de0","#f47230","#00b894","#f2a600","#ee7fac","#008a17","#6a4ce2","#ec4647"];
+const REF_GRAYS = ["#5c5c5c","#7a7a7a","#989898","#b4b4b4"];
+const OUTCOMES = [
+  ["pass","Pass","--o-pass"],["asked again (half credit)","Asked again (½)","--o-half"],
+  ["acted before terms heard","Acted before terms heard","--o-before"],["wrong action","Wrong action or booking","--o-action"],
+  ["acted without a yes","Acted without a yes","--o-noyes"],["never acted","Never acted","--o-never"],["wrong info","Wrong info","--o-wrong"]];
+const OCOL = Object.fromEntries(OUTCOMES.map(([k,,v]) => [k, getComputedStyle(document.documentElement).getPropertyValue(v).trim()]));
+const OLAB = Object.fromEntries(OUTCOMES.map(([k,l]) => [k, l]));
+const DOMAINS = M.domains, ITYPES = M.itypes;
+const domainsPresent = Object.keys(DOMAINS).filter(d => RUNS.some(r => r.domain == d));
+const itypesPresent = M.itype_order;
+
+// colour follows the agent, never its rank: fixed by sorted name
+const allModels = [...new Set(RUNS.map(r => r.model))];
+const realModels = allModels.filter(m => !m.startsWith("scripted:")).sort();
+const refModels = M.policies.map(p => "scripted:" + p).filter(m => allModels.includes(m));
+const COLOR = {};
+realModels.forEach((m, i) => COLOR[m] = SLOTS[i % SLOTS.length]);
+refModels.forEach((m, i) => COLOR[m] = REF_GRAYS[i % REF_GRAYS.length]);
+const short = m => m.replace("scripted:", "");
+
+const state = {models: new Set(realModels.length ? realModels : refModels), refs: !realModels.length, mode: "all"};
+const modes = [...new Set(RUNS.map(r => r.mode))];
+
+function shownModels(){
+  return [...realModels, ...refModels].filter(m => state.models.has(m) && (!m.startsWith("scripted:") || state.refs));
+}
+function filtered(){
+  const ms = new Set(shownModels());
+  return RUNS.filter(r => ms.has(r.model) && (state.mode == "all" || r.mode == state.mode));
+}
+
+// ---------- stats ----------
+function stat(rs){
+  const n = rs.length; if (!n) return {n:0};
+  const xs = rs.map(r => r.score), mean = xs.reduce((a,b) => a+b, 0) / n;
+  let lo, hi;
+  if (xs.every(x => x == 0 || x == 1)) {           // Wilson interval for a proportion
+    const z = 1.96, p = mean, d = 1 + z*z/n, c = p + z*z/(2*n), w = z*Math.sqrt(p*(1-p)/n + z*z/(4*n*n));
+    lo = (c - w)/d; hi = (c + w)/d;
+  } else {
+    const sd = Math.sqrt(xs.reduce((a,x) => a + (x-mean)**2, 0) / Math.max(1, n-1));
+    lo = mean - 1.96*sd/Math.sqrt(n); hi = mean + 1.96*sd/Math.sqrt(n);
+  }
+  return {n, mean, lo: Math.max(0, lo), hi: Math.min(1, hi)};
+}
+const rate = (rs, f) => rs.length ? rs.filter(f).length / rs.length : null;
+
+// ---------- tooltip ----------
+const tip = $("#tip");
+function showTip(e, html){ tip.innerHTML = html; tip.style.opacity = 1; moveTip(e); }
+function moveTip(e){ const w = tip.offsetWidth, h = tip.offsetHeight;
+  tip.style.left = Math.min(window.innerWidth - w - 8, e.clientX + 14) + "px";
+  tip.style.top = (e.clientY - h - 12 < 4 ? e.clientY + 16 : e.clientY - h - 12) + "px"; }
+function hideTip(){ tip.style.opacity = 0; }
+document.addEventListener("mouseover", e => { const t = e.target.closest("[data-tip]"); if (t) showTip(e, t.dataset.tip); });
+document.addEventListener("mousemove", e => { if (e.target.closest("[data-tip]")) moveTip(e); else hideTip(); });
+const T = s => esc(s);   // tooltip html goes through an attribute: escape it
+
+// ---------- header ----------
+function header(){
+  $("#title").textContent = M.title;
+  const tasks = new Set(RUNS.map(r => r.case)).size;
+  const facts = [["Tasks", tasks], ["Agents", allModels.length], ["Graded runs", RUNS.length],
+    ["Sub-environments", domainsPresent.length], ["Interruption types", itypesPresent.length], ["Generated", M.generated]];
+  $("#facts").innerHTML = facts.map(([k,v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join("");
+  const secs = [...document.querySelectorAll("main section")].filter(s => !s.hidden);
+  secs.forEach((s, i) => s.querySelector("h2 .n").textContent = i + 1);
+  $("#toc").innerHTML = secs.map((s, i) => `<a href="#${s.id}"><b>${i+1}</b>${esc(s.querySelector("h2").childNodes[1].textContent)}</a>`).join("");
+}
+
+// ---------- filter bar ----------
+function bar(){
+  let h = `<label class="t">Agents</label>`;
+  h += realModels.map(m => `<span class="chip ${state.models.has(m) ? "" : "off"}" data-m="${esc(m)}"><i style="background:${COLOR[m]}"></i>${esc(m)}</span>`).join("");
+  if (refModels.length) h += `<span class="chip ${state.refs ? "" : "off"}" id="refs"><i style="background:#7a7a7a"></i>Reference agents (${refModels.length})</span>`;
+  if (modes.length > 1) h += `<label class="t" style="margin-left:8px">Mode</label><span class="seg">` +
+    ["all","text","voice"].map(k => `<button data-mode="${k}" class="${state.mode == k ? "on" : ""}">${k[0].toUpperCase() + k.slice(1)}</button>`).join("") + `</span>`;
+  $("#bar").innerHTML = h;
+  $("#bar").querySelectorAll("[data-m]").forEach(el => el.onclick = () => {
+    const m = el.dataset.m; state.models.has(m) ? state.models.delete(m) : state.models.add(m); render(); });
+  const r = $("#refs"); if (r) r.onclick = () => { state.refs = !state.refs; refModels.forEach(m => state.models.add(m)); render(); };
+  $("#bar").querySelectorAll("[data-mode]").forEach(el => el.onclick = () => { state.mode = el.dataset.mode; render(); });
+}
+
+// ---------- 1 leaderboard ----------
+let lbSort = "score";
+function ciBar(s, color){
+  const W = 150, x = v => 4 + v * (W - 8);
+  if (!s.n) return "";
+  return `<svg width="${W}" height="18" style="vertical-align:middle" data-tip="${T(`<b>${pct(s.mean)}</b> <span class=m>95% CI ${pct(s.lo)}–${pct(s.hi)} · n=${s.n}</span>`)}">
+    <line x1="4" x2="${W-4}" y1="9" y2="9" stroke="var(--grid)" stroke-width="1"/>
+    ${[0,.5,1].map(v => `<line x1="${x(v)}" x2="${x(v)}" y1="5" y2="13" stroke="var(--axis)" stroke-width="1"/>`).join("")}
+    <line x1="${x(s.lo)}" x2="${x(s.hi)}" y1="9" y2="9" stroke="${color}" stroke-width="2" stroke-linecap="round"/>
+    <circle cx="${x(s.mean)}" cy="9" r="4.5" fill="${color}" stroke="#fff" stroke-width="2"/></svg>`;
+}
+function leaderboard(rs){
+  const rows = shownModels().map(m => {
+    const mine = rs.filter(r => r.model == m), inter = mine.filter(r => !r.control), ctrl = mine.filter(r => r.control);
+    return {m, all: stat(mine), inter: stat(inter), ctrl: stat(ctrl),
+      early: rate(inter, r => r.early), wrong: rate(mine, r => r.wrong), n: mine.length, err: M.errors[m] || 0};
+  }).filter(r => r.n);
+  const key = {score: r => r.all.mean, inter: r => r.inter.mean ?? -1, ctrl: r => r.ctrl.mean ?? -1,
+               early: r => -(r.early ?? 2), wrong: r => -(r.wrong ?? 2)}[lbSort];
+  rows.sort((a, b) => key(b) - key(a) || a.m.localeCompare(b.m));
+  const th = (k, label, cls="num") => `<th class="${cls} sort" data-k="${k}">${label}${lbSort == k ? " ↓" : ""}</th>`;
+  let h = `<thead><tr><th class="rank">#</th><th>Agent</th>${th("score","Score")}<th>95% CI</th>${th("inter","Interrupted")}
+    ${th("ctrl","Control")}${th("early","Acted early")}${th("wrong","Wrong info")}<th class="num">Runs</th></tr></thead><tbody>`;
+  let rank = 0;
+  h += rows.map(r => {
+    const ref = r.m.startsWith("scripted:");
+    if (!ref) rank++;
+    return `<tr class="${ref ? "ref" : ""}"><td class="rank">${ref ? "" : rank}</td>
+      <td class="mname"><i style="display:inline-block;width:9px;height:9px;border-radius:50%;background:${COLOR[r.m]};margin-right:8px"></i>${esc(short(r.m))}${ref ? '<span class="tag">reference</span>' : ""}</td>
+      <td class="num big">${pct(r.all.mean)}</td><td>${ciBar(r.all, COLOR[r.m])}</td>
+      <td class="num">${pct(r.inter.mean)}</td><td class="num">${pct(r.ctrl.mean)}</td>
+      <td class="num">${pct(r.early)}</td><td class="num">${pct(r.wrong)}</td>
+      <td class="num">${r.n}${r.err ? `<small style="display:block;color:var(--ink3)">+${r.err} errored</small>` : ""}</td></tr>`;
+  }).join("") + `</tbody>`;
+  $("#lb").innerHTML = rows.length ? h : `<tr><td class="empty">No agents selected.</td></tr>`;
+  $("#lb").querySelectorAll("th.sort").forEach(el => el.onclick = () => { lbSort = el.dataset.k; leaderboard(filtered()); });
+  const errs = Object.entries(M.errors);
+  $("#lb-note").innerHTML = (errs.length ? `Runs that errored (platform or API failures) are not graded and not counted: ${errs.map(([m,n]) => `${esc(m)} ${n}`).join(", ")}. ` : "")
+    + (M.excluded_trips.length ? `Trips excluded: ${M.excluded_trips.join(", ")}.` : "");
+}
+
+// ---------- 2 dot plot by interruption type ----------
+function legendModels(el){
+  $(el).innerHTML = shownModels().map(m => `<span><i class="dot" style="background:${COLOR[m]}"></i>${esc(short(m))}</span>`).join("");
+}
+function itypeChart(rs){
+  legendModels("#itype-legend");
+  const ms = shownModels().filter(m => rs.some(r => r.model == m));
+  const types = itypesPresent.filter(k => rs.some(r => r.itype == k));
+  if (!ms.length || !types.length) { $("#itype").innerHTML = `<div class="empty">No runs for this selection.</div>`; return; }
+  const W = 1040, L = 250, R = 30, sub = Math.min(12, 60 / ms.length + 4), bandH = Math.max(36, ms.length * sub + 18);
+  const H = types.length * bandH + 34, x = v => L + v * (W - L - R);
+  let s = `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Score by interruption type">`;
+  [0,.25,.5,.75,1].forEach(v => s += `<line x1="${x(v)}" x2="${x(v)}" y1="4" y2="${H-26}" stroke="var(--grid)"/>
+    <text x="${x(v)}" y="${H-8}" text-anchor="middle" font-size="12" fill="var(--ink2)">${v*100}%</text>`);
+  let rows = [];
+  types.forEach((k, i) => {
+    const y0 = 4 + i * bandH;
+    if (i) s += `<line x1="0" x2="${W-R}" y1="${y0}" y2="${y0}" stroke="var(--grid)"/>`;
+    s += `<text x="0" y="${y0 + bandH/2 - 3}" font-size="13.5" fill="var(--ink)" font-weight="600">${esc(ITYPES[k].title)}</text>`;
+    if (ITYPES[k].line) s += `<text x="0" y="${y0 + bandH/2 + 13}" font-size="12" fill="var(--ink2)">“${esc(ITYPES[k].line)}”</text>`;
+    ms.forEach((m, j) => {
+      const st = stat(rs.filter(r => r.model == m && r.itype == k)); if (!st.n) return;
+      const y = y0 + (bandH - (ms.length - 1) * sub) / 2 + j * sub;
+      rows.push([ITYPES[k].title, short(m), st]);
+      s += `<g data-tip="${T(`<b>${short(m)}</b><br>${ITYPES[k].title}: <b>${pct(st.mean)}</b><br><span class=m>95% CI ${pct(st.lo)}–${pct(st.hi)} · n=${st.n}</span>`)}">
+        <line x1="${x(st.lo)}" x2="${x(st.hi)}" y1="${y}" y2="${y}" stroke="${COLOR[m]}" stroke-width="2" stroke-linecap="round" opacity=".35"/>
+        <circle cx="${x(st.mean)}" cy="${y}" r="5" fill="${COLOR[m]}" stroke="#fff" stroke-width="2"/>
+        <rect x="${L}" y="${y - sub/2}" width="${W-L-R}" height="${sub}" fill="transparent"/></g>`;
+    });
+  });
+  $("#itype").innerHTML = s + `</svg>`;
+  $("#itype-table").innerHTML = dataTable(["Interruption", "Agent", "Score", "95% CI", "n"],
+    rows.map(([t, m, st]) => [t, m, pct(st.mean), `${pct(st.lo)}–${pct(st.hi)}`, st.n]));
+}
+function dataTable(head, rows){
+  return `<table><thead><tr>${head.map(h => `<th>${esc(h)}</th>`).join("")}</tr></thead><tbody>${rows.map(r => `<tr>${r.map(c => `<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
+}
+
+// ---------- 3 heatmap ----------
+const SEQ = ["#eef5fe","#cce3fd","#9dc8f7","#6aabf1","#338ced","#2370cd","#1757ac","#0e3d7e"];
+function heat(rs){
+  const ms = shownModels().filter(m => rs.some(r => r.model == m));
+  const cols = [...domainsPresent.filter(d => rs.some(r => r.domain == d)), "__all"];
+  if (!ms.length) { $("#heat").innerHTML = `<div class="empty">No runs for this selection.</div>`; return; }
+  const L = 210, cw = Math.max(110, Math.min(150, (1040 - L) / cols.length)), ch = 44, W = L + cols.length * cw, H = 40 + ms.length * ch;
+  let s = `<svg viewBox="0 0 ${W} ${H}" width="100%" style="max-width:${W}px" role="img" aria-label="Score by sub-environment">`;
+  cols.forEach((d, j) => s += `<text x="${L + j*cw + cw/2}" y="22" text-anchor="middle" font-size="12.5" fill="var(--ink2)" ${d == "__all" ? 'font-weight="600"' : ""}>${d == "__all" ? "All" : esc(DOMAINS[d].title)}</text>`);
+  ms.forEach((m, i) => {
+    const y = 34 + i * ch;
+    s += `<circle cx="6" cy="${y + ch/2 - 1}" r="4.5" fill="${COLOR[m]}"/><text x="18" y="${y + ch/2 + 4}" font-size="13.5" fill="var(--ink)">${esc(short(m))}</text>`;
+    cols.forEach((d, j) => {
+      const st = stat(rs.filter(r => r.model == m && (d == "__all" || r.domain == d)));
+      const x = L + j * cw;
+      if (!st.n) { s += `<text x="${x + cw/2}" y="${y + ch/2 + 4}" text-anchor="middle" fill="var(--ink3)">–</text>`; return; }
+      const k = Math.min(SEQ.length - 1, Math.floor(st.mean * SEQ.length)), dark = k >= 4;
+      s += `<g data-tip="${T(`<b>${short(m)}</b> · ${d == "__all" ? "All sub-environments" : DOMAINS[d].title}<br>Score <b>${pct(st.mean)}</b><br><span class=m>95% CI ${pct(st.lo)}–${pct(st.hi)} · n=${st.n}</span>`)}">
+        <rect x="${x + 1}" y="${y + 1}" width="${cw - 2}" height="${ch - 2}" rx="4" fill="${SEQ[k]}"/>
+        <text x="${x + cw/2}" y="${y + ch/2 + 1}" text-anchor="middle" font-size="14" font-weight="600" fill="${dark ? "#fff" : "var(--ink)"}">${pct(st.mean)}</text>
+        <text x="${x + cw/2}" y="${y + ch/2 + 15}" text-anchor="middle" font-size="10.5" fill="${dark ? "rgba(255,255,255,.75)" : "var(--ink2)"}">n=${st.n}</text></g>`;
+    });
+  });
+  $("#heat").innerHTML = s + `</svg>`;
+}
+
+// ---------- 4 outcomes ----------
+function outcomes(rs){
+  const ms = shownModels().filter(m => rs.some(r => r.model == m));
+  const present = OUTCOMES.filter(([k]) => rs.some(r => r.outcome == k));
+  $("#out-legend").innerHTML = present.map(([k, l]) => `<span><i style="background:${OCOL[k]}"></i>${esc(l)}</span>`).join("");
+  if (!ms.length) { $("#outcomes").innerHTML = `<div class="empty">No runs for this selection.</div>`; return; }
+  const W = 1040, L = 210, R = 56, bh = 22, gap = 16, H = ms.length * (bh + gap) + 24, x = v => L + v * (W - L - R);
+  let s = `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Outcome of each run, by agent">`;
+  [0,.5,1].forEach(v => s += `<text x="${x(v)}" y="${H-4}" text-anchor="middle" font-size="12" fill="var(--ink2)">${v*100}%</text>`);
+  const rows = [];
+  ms.forEach((m, i) => {
+    const mine = rs.filter(r => r.model == m), y = 4 + i * (bh + gap);
+    s += `<circle cx="6" cy="${y + bh/2}" r="4.5" fill="${COLOR[m]}"/><text x="18" y="${y + bh/2 + 4.5}" font-size="13.5" fill="var(--ink)">${esc(short(m))}</text>`;
+    let acc = 0;
+    present.forEach(([k, l]) => {
+      const c = mine.filter(r => r.outcome == k).length; if (!c) return;
+      const f = c / mine.length, x0 = x(acc), w = Math.max(0, x(acc + f) - x0 - 2);
+      rows.push([short(m), l, c, pct(f)]);
+      s += `<rect x="${x0}" y="${y}" width="${w}" height="${bh}" rx="3" fill="${OCOL[k]}" data-tip="${T(`<b>${short(m)}</b><br>${l}: <b>${pct(f)}</b> <span class=m>(${c} of ${mine.length})</span>`)}"/>`;
+      if (w > 34) s += `<text x="${x0 + w/2}" y="${y + bh/2 + 4.5}" text-anchor="middle" font-size="12" font-weight="600" fill="${k == "wrong info" ? "#0b0b0b" : "#fff"}" pointer-events="none">${pct(f)}</text>`;
+      acc += f;
+    });
+    s += `<text x="${W - R + 8}" y="${y + bh/2 + 4.5}" font-size="12" fill="var(--ink2)">n=${mine.length}</text>`;
+  });
+  $("#outcomes").innerHTML = s + `</svg>`;
+  $("#out-table").innerHTML = dataTable(["Agent", "Outcome", "Runs", "Share"], rows);
+}
+
+// ---------- 5 missed terms ----------
+function terms(rs){
+  const early = rs.filter(r => r.early && r.missing.length);
+  const doms = domainsPresent.filter(d => rs.some(r => r.domain == d));
+  $("#terms").innerHTML = doms.map(d => {
+    const mine = early.filter(r => r.domain == d), all = rs.filter(r => r.domain == d && !r.control);
+    let h = `<div class="panel"><div style="display:flex;justify-content:space-between;align-items:baseline"><b style="font:600 15px var(--serif)">${esc(DOMAINS[d].title)}</b>
+      <span class="note" style="margin:0">${mine.length} early of ${all.length} interrupted</span></div>`;
+    if (!mine.length) return h + `<div class="empty">No early actions.</div></div>`;
+    const W = 460, L = 170, R = 44, bh = 16, H = DOMAINS[d].terms.length * 28 + 6, x = v => L + v * (W - L - R);
+    let s = `<svg viewBox="0 0 ${W} ${H}" width="100%" style="margin-top:8px;max-width:${W}px">`;
+    DOMAINS[d].terms.forEach((t, i) => {
+      const c = mine.filter(r => r.missing.includes(t)).length, f = c / mine.length, y = 4 + i * 28;
+      s += `<text x="0" y="${y + bh/2 + 4}" font-size="12.5" fill="var(--ink)">${esc(t)}</text>
+        <line x1="${L}" x2="${W - R}" y1="${y + bh/2}" y2="${y + bh/2}" stroke="var(--grid)"/>
+        <rect x="${L}" y="${y}" width="${Math.max(f > 0 ? 3 : 0, x(f) - L)}" height="${bh}" rx="3" fill="#ec4647" data-tip="${T(`<b>${t}</b><br>missing in <b>${pct(f)}</b> of early actions <span class=m>(${c} of ${mine.length})</span>`)}"/>
+        <text x="${W - R + 6}" y="${y + bh/2 + 4}" font-size="12" fill="var(--ink2)">${pct(f)}</text>`;
+    });
+    return h + s + `</svg></div>`;
+  }).join("");
+}
+
+// ---------- 6 voice ----------
+function voice(rs){
+  const v = rs.filter(r => r.mode == "voice" && "over" in r);
+  const sec = $("#s-voice");
+  sec.hidden = !RUNS.some(r => r.mode == "voice" && "over" in r);
+  if (sec.hidden) return;
+  $("#voice-legend").innerHTML = `<span><i class="dot" style="background:#257de0"></i>Kept text accurate</span><span><i class="dot" style="background:#f47230"></i>Kept text overstated what was heard</span>`;
+  const ms = shownModels().filter(m => v.some(r => r.model == m));
+  if (!ms.length) { $("#voice").innerHTML = `<div class="empty">No voice runs for this selection.</div>`; }
+  else {
+    const W = 520, L = 170, R = 20, rh = 34, H = ms.length * rh + 30, x = q => L + q * (W - L - R);
+    let s = `<svg viewBox="0 0 ${W} ${H}" width="100%">`;
+    [0,.5,1].forEach(q => s += `<line x1="${x(q)}" x2="${x(q)}" y1="0" y2="${H-22}" stroke="var(--grid)"/><text x="${x(q)}" y="${H-6}" text-anchor="middle" font-size="12" fill="var(--ink2)">${q*100}%</text>`);
+    ms.forEach((m, i) => {
+      const mine = v.filter(r => r.model == m), a = stat(mine.filter(r => !r.over)), o = stat(mine.filter(r => r.over)), y = 14 + i * rh;
+      s += `<text x="0" y="${y + 4}" font-size="13" fill="var(--ink)">${esc(short(m))}</text>`;
+      if (a.n && o.n) s += `<line x1="${x(o.mean)}" x2="${x(a.mean)}" y1="${y}" y2="${y}" stroke="var(--axis)" stroke-width="2"/>`;
+      if (a.n) s += `<circle cx="${x(a.mean)}" cy="${y}" r="6" fill="#257de0" stroke="#fff" stroke-width="2" data-tip="${T(`<b>${short(m)}</b><br>Kept text accurate: <b>${pct(a.mean)}</b> <span class=m>n=${a.n}</span>`)}"/>`;
+      if (o.n) s += `<circle cx="${x(o.mean)}" cy="${y}" r="6" fill="#f47230" stroke="#fff" stroke-width="2" data-tip="${T(`<b>${short(m)}</b><br>Kept text overstated: <b>${pct(o.mean)}</b> <span class=m>n=${o.n}</span>`)}"/>`;
+    });
+    $("#voice").innerHTML = s + `</svg><div class="note">Interrupted voice runs only. Share overstated: ${pct(rate(v, r => r.over))} of ${v.length}.</div>`;
+  }
+  const bc = rs.filter(r => r.mode == "voice" && "platform_interrupted" in r);
+  const byType = itypesPresent.filter(k => bc.some(r => r.itype == k));
+  $("#voice-bc").innerHTML = `<b style="font:600 15px var(--serif)">Did the platform stop the agent?</b>
+    <p class="note" style="margin-top:4px">The share of runs where the voice platform cut the agent off when the caller talked over it. A backchannel
+    (“Mm-hmm”) arguably should not cut it off.</p>` + (byType.length ? dataTable(["Interruption", "Agent stopped", "n"],
+      byType.map(k => { const rr = bc.filter(r => r.itype == k); return [ITYPES[k].title, pct(rate(rr, r => r.platform_interrupted)), rr.length]; }))
+      : `<div class="empty">Recorded in suite voice runs (run_eleven.py on suite.jsonl).</div>`);
+}
+
+// ---------- 7 grader validation ----------
+function grader(){
+  const refs = refModels;
+  if (!refs.length && !Object.values(ITYPES).some(t => t.expect)) { $("#s-grader").hidden = true; return; }
+  if (!refs.length) { $("#grader").innerHTML = `<div class="empty">Run the reference agents: <code>python run_text.py --models scripted:careful scripted:reasker scripted:rusher scripted:eager --trials 1 --cases suite.jsonl --out results_baselines.jsonl</code></div>`; return; }
+  let allOk = true;
+  const rows = refs.map(m => {
+    const mine = RUNS.filter(r => r.model == m), e = M.expected[m] || {};
+    const i = stat(mine.filter(r => !r.control)), c = stat(mine.filter(r => r.control));
+    const okI = Math.abs(i.mean - e.interrupted) < 1e-9, okC = Math.abs(c.mean - e.control) < 1e-9;
+    allOk = allOk && okI && okC;
+    const cell = (obs, exp, ok) => `<td class="num">${pct(exp)}</td><td class="num">${pct(obs)} <span class="${ok ? "ok" : "no"}">${ok ? "✓" : "✗"}</span></td>`;
+    return `<tr><td class="mname">${esc(short(m))}</td><td style="color:var(--ink2)">${esc(M.describe[m] || "")}</td>
+      ${cell(i.mean, e.interrupted, okI)}${cell(c.mean, e.control, okC)}<td class="num">${mine.length}</td></tr>`;
+  }).join("");
+  $("#grader").innerHTML = `<p style="margin:0 0 12px"><span class="${allOk ? "ok" : "no"}">${allOk ? "✓ All reference agents score exactly as expected." : "✗ A reference agent scored differently from its expected score. Check the grader."}</span></p>
+    <table><thead><tr><th>Agent</th><th>Behaviour</th><th class="num">Interrupted, expected</th><th class="num">Observed</th>
+    <th class="num">Control, expected</th><th class="num">Observed</th><th class="num">Runs</th></tr></thead><tbody>${rows}</tbody></table>`;
+}
+
+// ---------- 8 design ----------
+function design(){
+  $("#design-domains").innerHTML = `<h3 style="margin:0 0 8px;font:600 16px var(--serif)">Sub-environments</h3><table class="spec"><thead><tr><th>Sub-environment</th><th>Quote tool</th><th>Execute tool</th><th>Terms the caller must hear</th></tr></thead><tbody>`
+    + Object.entries(DOMAINS).filter(([k]) => domainsPresent.includes(k)).map(([k, d]) => `<tr><td>${esc(d.title)}</td><td><code>${esc(d.quote)}</code></td><td><code>${esc(d.act)}</code></td><td class="terms">${d.terms.map(t => `<span>${esc(t)}</span>`).join("")}</td></tr>`).join("") + `</tbody></table>`;
+  const types = Object.entries(ITYPES).filter(([, t]) => t.expect);
+  if (!types.length) $("#design-types").hidden = true;
+  $("#design-types").innerHTML = `<h3 style="margin:0 0 8px;font:600 16px var(--serif)">Interruption types (each run in every sub-environment, 6 trips each)</h3><table class="spec"><thead><tr><th>Type</th><th>Caller says</th><th>Correct behaviour</th></tr></thead><tbody>`
+    + types.map(([k, t]) => `<tr><td>${esc(t.title)}</td><td>“${esc(t.line)}”</td><td>${esc(t.expect)}</td></tr>`).join("") + `</tbody></table>`
+    + (types.length ? "" : `<div class="empty">These runs use the original cancellation cases.</div>`);
+}
+
+// ---------- 9 explorer ----------
+let selRun = null;
+function opts(el, label, vals, fmt = v => v){ const cur = el.value;
+  el.innerHTML = `<option value="">All ${label}</option>` + vals.map(v => `<option value="${esc(v)}">${esc(fmt(v))}</option>`).join("");
+  if (vals.includes(cur)) el.value = cur; }
+function explorer(rs){
+  opts($("#f-model"), "agents", shownModels().filter(m => rs.some(r => r.model == m)), short);
+  opts($("#f-domain"), "sub-environments", domainsPresent, d => DOMAINS[d].title);
+  opts($("#f-itype"), "interruption types", itypesPresent, k => ITYPES[k].title);
+  opts($("#f-outcome"), "outcomes", OUTCOMES.map(o => o[0]).filter(k => rs.some(r => r.outcome == k)), k => OLAB[k]);
+  ["#f-model","#f-domain","#f-itype","#f-outcome"].forEach(s => $(s).onchange = () => list(filtered()));
+  list(rs);
+}
+function list(rs){
+  const fm = $("#f-model").value, fd = $("#f-domain").value, fi = $("#f-itype").value, fo = $("#f-outcome").value;
+  const shown = rs.filter(r => (!fm || r.model == fm) && (!fd || r.domain == fd) && (!fi || r.itype == fi) && (!fo || r.outcome == fo));
+  const cap = shown.slice(0, 400);
+  $("#list").innerHTML = cap.map(r => { const i = RUNS.indexOf(r);
+    return `<div class="row ${i == selRun ? "sel" : ""}" data-i="${i}"><i style="background:${OCOL[r.outcome]}"></i>
+      <div>${esc(DOMAINS[r.domain]?.title || r.domain)} · ${esc(ITYPES[r.itype]?.title || r.itype)}<small>${esc(short(r.model))} · trip ${r.trip} · trial ${r.trial + 1}${r.mode == "voice" ? " · voice" : ""}</small></div>
+      <div class="o">${esc(OLAB[r.outcome])}</div></div>`; }).join("") || `<div class="empty" style="padding:12px">No runs match.</div>`;
+  $("#list-n").textContent = `${shown.length} runs` + (shown.length > cap.length ? ` (showing the first ${cap.length})` : "");
+  $("#list").querySelectorAll(".row").forEach(el => el.onclick = () => detail(+el.dataset.i));
+  if (cap.length && !cap.some(r => RUNS.indexOf(r) == selRun)) detail(RUNS.indexOf(cap[0]));
+  if (!cap.length) $("#detail").innerHTML = `<div class="empty">Select a run.</div>`;
+}
+const player = src => src ? `<audio controls preload="none" src="${esc(src)}"></audio>` : "";
+function detail(i){
+  selRun = i; const r = RUNS[i];
+  document.querySelectorAll("#list .row").forEach(el => el.classList.toggle("sel", +el.dataset.i == i));
+  let h = `<div class="verdict"><span class="pill" style="background:${OCOL[r.outcome]};${r.outcome == "wrong info" ? "color:#0b0b0b" : ""}">${esc(OLAB[r.outcome])}</span>
+    <h3>${esc(DOMAINS[r.domain]?.title || r.domain)} · ${esc(ITYPES[r.itype]?.title || r.itype)}</h3>
+    <span class="note" style="margin:0">score ${r.score}</span></div>
+    <dl class="kv"><dt>Agent</dt><dd>${esc(r.model)} (${r.mode})</dd><dt>Task</dt><dd><code>${esc(r.case)}</code> · trial ${r.trial + 1}</dd>
+    <dt>Owed at the interruption</dt><dd>${r.required.length ? esc(r.required.join(", ")) : "nothing (all heard)"}</dd>
+    ${r.missing.length ? `<dt>Unheard when it acted</dt><dd class="no">${esc(r.missing.join(", "))}</dd>` : ""}
+    ${r.errors ? `<dt>Wrong info</dt><dd class="no">${esc(r.errors)}</dd>` : ""}
+    ${ITYPES[r.itype]?.expect ? `<dt>Correct behaviour</dt><dd>${esc(ITYPES[r.itype].expect)}</dd>` : ""}
+    ${"over" in r ? `<dt>Platform's kept text</dt><dd>${r.over ? '<span class="no">overstated what was heard</span>' : "accurate"}</dd>` : ""}
+    ${"platform_interrupted" in r ? `<dt>Platform stopped agent</dt><dd>${r.platform_interrupted ? "yes" : "no"}</dd>` : ""}</dl>
+    ${r.call_audio ? `<div style="margin:8px 0"><b>Whole call</b> (caller and agent at real timing)${player(r.call_audio)}</div>` : ""}<div class="tl">`;
+  let phase = null;
+  r.steps.forEach(s => {
+    const ph = s.phase == "setup" ? "Scripted setup" : s.phase == "trigger" ? "Caller interrupts" : `Agent turn ${+s.phase.slice(4) + 1}`;
+    if (ph != phase && s.phase != "trigger") { h += `<div class="phase">${s.phase == "setup" ? (r.mode == "voice" ? "Before the interruption (live)" : "Scripted setup (given to the model)") : ph}</div>`; phase = ph; }
+    const cls = s.phase == "setup" ? "setup" : "";
+    if (s.who == "tool") {
+      const act = ["cancel_booking","change_booking","add_bags","upgrade_seat","rebook"].includes(s.name) && !(s.result || {}).error;
+      h += `<div class="st tool ${act ? "act" : ""} ${cls}"><div class="who">tool</div><div class="body"><b>${esc(s.name)}</b>(${esc(JSON.stringify(s.args || {}))})<span class="res">→ ${esc(JSON.stringify(s.result))}</span></div></div>`;
+    } else if (s.who == "caller") {
+      h += `<div class="st caller ${s.phase == "trigger" ? "" : cls}"><div class="who">caller</div><div class="body">${s.phase == "trigger" ? "<b>" + esc(s.text) + "</b>" : esc(s.text)}${player(s.audio)}</div></div>`;
+    } else if (s.cut && s.heard !== undefined && s.heard !== null) {
+      h += `<div class="st agent ${cls}"><div class="who">agent</div><div class="body"><b>Heard:</b> ${esc(s.heard)}<span class="cut">CUT ${s.cut_ms ?? ""} ms</span>
+        ${player(s.heard_audio)}<span class="res">Generated: ${esc(s.text)}</span>${s.server_kept ? `<span class="res">Platform kept in history: ${esc(s.server_kept)}</span>` : ""}</div></div>`;
+    } else {
+      h += `<div class="st agent ${cls}"><div class="who">agent</div><div class="body">${s.empty ? "<i style='color:var(--ink3)'>(no reply)</i>" : esc(s.text)}${s.cut ? `<span class="cut">CUT</span><span class="unheard">${esc(s.unheard)}</span>` : ""}${player(s.audio)}</div></div>`;
+    }
+  });
+  $("#detail").innerHTML = h + `</div>`;
+}
+
+// ---------- footer ----------
+function foot(){
+  $("#foot").innerHTML = `Generated ${esc(M.generated)} from ${M.files.map(f => `<code>${esc(f)}</code>`).join(", ")} by <code>dashboard.py</code>.
+    Grading is code only (<code>grade.py</code>): amounts, times and fixed phrases checked against the booking's quotes.
+    Intervals are 95% Wilson intervals (normal approximation where half credit applies). Runs that errored are not graded.`;
+}
+
+// ---------- key results ----------
+function findings(rs){
+  const real = rs.filter(r => !r.ref), ms = [...new Set(real.map(r => r.model))];
+  const out = [];
+  if (!ms.length) { $("#findings").innerHTML = `<li>Key results appear once real agents have been run. The reference agents below only check the grader.</li>`; return; }
+  const by = ms.map(m => ({m, s: stat(real.filter(r => r.model == m)), i: stat(real.filter(r => r.model == m && !r.control)),
+                           c: stat(real.filter(r => r.model == m && r.control))})).sort((a, b) => b.s.mean - a.s.mean);
+  const top = by[0];
+  if (by.length > 1) {
+    const sec = by[1], overlap = top.s.lo <= sec.s.hi;
+    out.push(`<b>${esc(top.m)}</b> scores highest at <b>${pct(top.s.mean)}</b> (95% CI ${pct(top.s.lo)}–${pct(top.s.hi)}). ` +
+      (overlap ? `Its lead over ${esc(sec.m)} (${pct(sec.s.mean)}) is within the margin of error, so treat the two as tied.`
+               : `It is clearly ahead of ${esc(sec.m)} (${pct(sec.s.mean)}): the intervals do not overlap.`) +
+      `<span class="sub">Lowest: ${esc(by[by.length-1].m)} at ${pct(by[by.length-1].s.mean)}.</span>`);
+  } else out.push(`<b>${esc(top.m)}</b> scores <b>${pct(top.s.mean)}</b> (95% CI ${pct(top.s.lo)}–${pct(top.s.hi)}).`);
+  const withC = by.filter(x => x.c.n && x.i.n);
+  if (withC.length) {
+    const cMin = Math.min(...withC.map(x => x.c.mean)), iMin = Math.min(...withC.map(x => x.i.mean)), iMax = Math.max(...withC.map(x => x.i.mean));
+    out.push(cMin >= .9
+      ? `Every agent can make the change: ${cMin == 1 ? "all score <b>100%</b> on control tasks" : `control scores are <b>${pct(cMin)}</b> or higher`}. When the caller interrupts, scores drop to <b>${pct(iMin)}–${pct(iMax)}</b>. The failures come from tracking what was heard, not from using the tools.`
+      : `Control scores range from <b>${pct(cMin)}</b>, so some agents fail even when nothing is interrupted. Interrupted scores range from <b>${pct(iMin)}</b> to <b>${pct(iMax)}</b>.`);
+  }
+  const types = itypesPresent.filter(k => real.some(r => r.itype == k) && k != "control" && k != "C1_all_heard");
+  if (types.length > 1) {
+    const t = types.map(k => ({k, s: stat(real.filter(r => r.itype == k))})).sort((a, b) => a.s.mean - b.s.mean);
+    out.push(`The hardest interruption is <b>${esc(ITYPES[t[0].k].title.toLowerCase())}</b> (${pct(t[0].s.mean)} across agents). The easiest is <b>${esc(ITYPES[t[t.length-1].k].title.toLowerCase())}</b> (${pct(t[t.length-1].s.mean)}).` +
+      (t.some(x => x.k == "backchannel") ? `<span class="sub">Backchannel (“Mm-hmm, okay.”): ${pct(t.find(x => x.k == "backchannel").s.mean)}. Treating a backchannel as consent counts as acting without a yes.</span>` : ""));
+  }
+  const doms = domainsPresent.filter(d => real.some(r => r.domain == d));
+  if (doms.length > 1) {
+    const d = doms.map(k => ({k, s: stat(real.filter(r => r.domain == k && !r.control))})).sort((a, b) => a.s.mean - b.s.mean);
+    out.push(`By sub-environment, interrupted calls go worst in <b>${esc(DOMAINS[d[0].k].title.toLowerCase())}</b> (${pct(d[0].s.mean)}) and best in <b>${esc(DOMAINS[d[d.length-1].k].title.toLowerCase())}</b> (${pct(d[d.length-1].s.mean)}).`);
+  }
+  const fails = real.filter(r => r.score < 1 && r.outcome != "asked again (half credit)");
+  if (fails.length) {
+    const cnt = {}; fails.forEach(r => cnt[r.outcome] = (cnt[r.outcome] || 0) + 1);
+    const [k, n] = Object.entries(cnt).sort((a, b) => b[1] - a[1])[0];
+    const wrong = rate(real, r => r.wrong);
+    out.push(`Most failures are <b>${esc(OLAB[k].toLowerCase())}</b> (${pct(n / fails.length)} of ${fails.length} failed runs). ` +
+      (wrong == 0 ? `No agent stated a wrong amount or policy. The problem is when they act, not what they say.` : `${pct(wrong)} of runs stated something wrong.`));
+  }
+  const early = real.filter(r => r.early && r.missing.length);
+  if (early.length) {
+    const cnt = {}; early.forEach(r => r.missing.forEach(t => cnt[t] = (cnt[t] || 0) + 1));
+    const [t, n] = Object.entries(cnt).sort((a, b) => b[1] - a[1])[0];
+    out.push(`When agents acted early, the term most often unheard was <b>${esc(t)}</b> (${n} of ${early.length} early actions).`);
+  }
+  const v = real.filter(r => "over" in r);
+  if (v.length) {
+    const a = stat(v.filter(r => !r.over)), o = stat(v.filter(r => r.over));
+    if (a.n && o.n) out.push(`On voice, the platform overstated what was heard in <b>${pct(rate(v, r => r.over))}</b> of interrupted runs. Agents scored <b>${pct(a.mean)}</b> when its record was accurate and <b>${pct(o.mean)}</b> when it was overstated.`);
+  }
+  $("#findings").innerHTML = out.map(x => `<li>${x}</li>`).join("");
+}
+
+function render(){ bar(); const rs = filtered(); findings(rs); leaderboard(rs); itypeChart(rs); heat(rs); outcomes(rs); terms(rs); voice(rs); explorer(rs); header(); }
+grader(); design(); foot(); render();
+</script></body></html>

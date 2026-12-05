@@ -1,0 +1,25 @@
+# Secrets (ElevenLabs key)
+/.env
+# Your ElevenLabs agent and tool IDs (recreated on first run)
+/.eleven_agents.json
+
+# Per-run audio (hundreds of MB); a few example calls are kept in samples/
+/runs/
+/audio/
+
+# Scratch output from debugging and smoke tests
+__pycache__/
+*.log
+/last_run.txt
+/pilot/
+/results_*smoke*.jsonl
+/results_debug.jsonl
+/results_L1test.jsonl
+/timeline_*.html
+/followup.sh
+/followup2.sh
+/results_s4test.jsonl
+/timeline.html
+/results_smoke_v3.jsonl
+/results_smoke_text.jsonl
+/graded_suite.csv
