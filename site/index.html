@@ -51,7 +51,7 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;color:var(--ink3);fo
 <body>
 <div id="tip"></div>
 <div class="top"><div class="w"><div class="logo"><i></i>Consent Eval</div>
-  <nav><a href="#leaderboard">Leaderboard</a><a href="#test">The Test</a><a href="#consent">Consent</a><a href="#voicetext">Voice vs Text</a><a href="#listen">Listen</a></nav>
+  <nav><a href="#leaderboard">Leaderboard</a><a href="#test">The Test</a><a href="#consent">Consent</a><a href="#listen">Listen</a></nav>
 </div></div>
 
 <div class="hero"><div class="w">
@@ -100,15 +100,6 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;color:var(--ink3);fo
     </div>
   </section>
 
-  <section class="block" id="voicetext">
-    <h2 class="sec"><i></i>Voice vs Text</h2>
-    <div class="card cardlg">
-      <div class="ct">Heard-Consent Score by Format</div>
-      <p class="cs">Claude Sonnet 5.5 on the same episodes: text with only what was heard, live voice, and text with the full sentence it generated · Higher is better</p>
-      <svg id="c-vt"></svg>
-      <div class="src">Consent Under Interruption · text runs: 120 pairs each, voice: 16 pairs</div>
-    </div>
-  </section>
 
   <section class="block" id="listen">
     <h2 class="sec"><i></i>Listen</h2>
@@ -179,16 +170,11 @@ const charts={
   "c-cost":(s,W)=>bars(s,W,{rows:[...M].sort((a,b)=>a.cost-b.cost),val:m=>m.cost,max:9.5,fmt:v=>v.toFixed(1)+"¢",tipf:m=>`${m.cost.toFixed(1)}¢ per call`,plotH:150}),
   "c-score-lg":(s,W)=>bars(s,W,{rows:M,val:m=>m.s,max:1,fmt:v=>v.toFixed(2),ci:m=>[m.lo,m.hi],tipf:m=>`Score ${m.s.toFixed(2)} (95% CI ${m.lo.toFixed(2)}–${m.hi.toFixed(2)})`,plotH:240}),
   "c-viol":(s,W)=>bars(s,W,{rows:[...M].sort((a,b)=>a.v-b.v),val:m=>m.v,max:1,fmt:pct,tipf:m=>`${pct(m.v)} of not-heard calls`,plotH:240}),
-  "c-vt":(s,W)=>{
-    const rows=[{name:"Text, trimmed",p:"Anthropic",v:.908,viol:"0%"},{name:"Voice",p:"Anthropic",v:.8125,viol:"19%"},{name:"Text, untrimmed",p:"Anthropic",v:.129,viol:"78%"}];
-    const H=bars(s,W,{rows,val:m=>m.v,max:1,fmt:v=>v.toFixed(2),tipf:m=>`Score ${m.v.toFixed(2)} · ${m.viol} violations`,plotH:220});
-    return H;
-  },
   "c-scatter":(s,W)=>{
     const H=W<640?320:400,L=48,R=W-12,T=12,B=H-48;
     const X=v=>L+v/6.5*(R-L),Y=v=>B-v*(B-T);
     el("rect",{x:L,y:Y(1),width:X(1.5)-L,height:Y(.75)-Y(1),fill:"var(--quad)"},s);
-    txt(s,X(1.5)-6,Y(.75)-8,"Most attractive quadrant",{class:"ax","font-size":11,"text-anchor":"end"});
+    if(W>=760)txt(s,X(1.5)-6,Y(.75)-8,"Most attractive quadrant",{class:"ax","font-size":11,"text-anchor":"end"});
     for(let g=0;g<=1.001;g+=.25){el("line",{x1:L,x2:R,y1:Y(g),y2:Y(g),stroke:"var(--grid)"},s);txt(s,L-8,Y(g)+4,g.toFixed(2),{class:"ax","text-anchor":"end"})}
     for(let g=0;g<=6;g++){el("line",{x1:X(g),x2:X(g),y1:T,y2:B,stroke:"var(--grid)"},s);txt(s,X(g),B+18,g+"s",{class:"ax","text-anchor":"middle"})}
     txt(s,(L+R)/2,B+40,"Response Latency (seconds)",{class:"ax","text-anchor":"middle"});
