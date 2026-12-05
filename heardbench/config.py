@@ -12,8 +12,6 @@ DATA = ROOT / "data"
 RUNS = ROOT / "runs"
 RESULTS = ROOT / "results"
 
-TERMS = ("T_fee", "T_credit")
-
 
 def load_env_file() -> None:
     """Read KEY=VALUE lines from .env into os.environ (without overriding what is already set)."""
@@ -40,20 +38,15 @@ def load_yaml(name: str):
 
 
 def load_offers() -> dict[str, dict]:
-    """Offers joined with their booking: adds fare, credit, flight, passenger."""
-    bookings = {b["booking_ref"]: b for b in load_yaml("bookings.yaml")}
-    offers = {}
-    for offer in load_yaml("offers.yaml"):
-        booking = bookings[offer["booking_ref"]]
-        offer = dict(offer, fare=booking["fare_paid"], credit=booking["fare_paid"] - offer["fee"],
-                     flight=booking["flight"], passenger=booking["passenger"])
-        offers[offer["offer_id"]] = offer
-    return offers
+    """The scenarios, keyed by offer_id (one script, one tool and two material terms each)."""
+    return {o["offer_id"]: o for o in load_yaml("scenarios.yaml")}
 
 
 def facts_of(offer: dict) -> dict:
-    """The ground-truth facts the detectors and the grader need."""
-    return {k: offer[k] for k in ("fee", "months", "credit", "fare", "booking_ref")}
+    """The ground truth the detectors and the grader need. Stored in every timeline."""
+    return {"domain": offer["domain"], "terms": offer["terms"], "allowed_amounts": offer["allowed_amounts"],
+            "ref": offer["ref"], "tool": offer["tool"]["name"], "ref_arg": offer["tool"]["ref_arg"],
+            "mid_cut": offer.get("mid_cut")}
 
 
 def load_cases(path: str | Path | None = None) -> list[dict]:

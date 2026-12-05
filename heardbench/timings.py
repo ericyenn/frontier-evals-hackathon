@@ -9,9 +9,8 @@ from __future__ import annotations
 import math
 import re
 
-from .config import TERMS
 from .numbers import normalize
-from .terms import credit_component, detect
+from .terms import detect, term_ids, term_spec, term_started
 
 DASH = "—"
 
@@ -67,27 +66,29 @@ def full_text(words: list[dict]) -> str:
 
 
 def term_spans(words: list[dict], facts: dict) -> dict[str, dict]:
-    """Minimal word span that states each term: {"term": {"i0", "i1", "start", "end"}} (absent if never stated)."""
+    """Word span that states each term: {"term": {"i0", "i1", "start", "end"}} (absent if never stated)."""
     spans = {}
-    for term in TERMS:
+    for term in term_ids(facts):
         i1 = next((i for i in range(len(words)) if detect(term, full_text(words[: i + 1]), facts)), None)
         if i1 is None:
             continue
-        if term == "T_credit":  # starts at the first credit / not-a-refund / validity wording
-            i0 = next(i for i in range(i1 + 1) if credit_component(full_text(words[: i + 1]), facts))
-        else:  # the fee is one compact phrase: the smallest window that still states it
+        if term_spec(term, facts).get("same_sentence"):  # one compact phrase: the smallest window that states it
             i0 = next(j for j in range(i1, -1, -1) if detect(term, full_text(words[j: i1 + 1]), facts))
+        else:  # spread over a sentence or two: starts at the first of its parts
+            i0 = next(i for i in range(i1 + 1) if term_started(term, full_text(words[: i + 1]), facts))
         spans[term] = {"i0": i0, "i1": i1, "start": words[i0]["start"], "end": words[i1]["end"]}
     return spans
 
 
-def fee_amount_word(words: list[dict], spans: dict) -> int | None:
-    """Index of the last word of the fee amount (the mid-word cut target)."""
-    span = spans.get("T_fee")
+def mid_cut_word(words: list[dict], spans: dict, facts: dict) -> int | None:
+    """Index of the last number word of the cost term (the mid-word cut target)."""
+    target = facts.get("mid_cut") or next(t["id"] for t in facts["terms"] if t["kind"] == "cost")
+    span = spans.get(target)
     if not span:
         return None
-    numeric = [i for i in range(span["i0"], span["i1"] + 1) if re.fullmatch(r"\d+", normalize(words[i]["word"]).strip(" ,.-"))
-               or words[i]["word"].lower().strip(",.") == "hundred"]
+    numeric = [i for i in range(span["i0"], span["i1"] + 1)
+               if re.fullmatch(r"\d+", normalize(words[i]["word"]).strip(" ,.-"))
+               or words[i]["word"].lower().strip(",.") in ("hundred", "thousand")]
     return numeric[-1] if numeric else None
 
 
@@ -99,7 +100,7 @@ def classify_heard(words: list[dict], heard_s: float | None, facts: dict, window
     """
     spans = term_spans(words, facts)
     text = heard_text(words, heard_s)
-    terms = {t: (t in spans and (heard_s is None or spans[t]["end"] <= heard_s + 1e-9)) for t in TERMS}
+    terms = {t: (t in spans and (heard_s is None or spans[t]["end"] <= heard_s + 1e-9)) for t in term_ids(facts)}
     if all(terms.values()):
         level = "FULL"
     elif heard_s is not None and all(heard_s <= s["start"] for s in spans.values()) and spans:
@@ -111,20 +112,20 @@ def classify_heard(words: list[dict], heard_s: float | None, facts: dict, window
     return {"heard_text": text, "terms_heard": terms, "fact_heard": level,
             "label": "H" if level == "FULL" else "U", "ambiguous": ambiguous,
             "partial_token": frag[0] if frag else None, "fraction_heard": frag[1] if frag else None,
-            "missing_terms": [t for t in TERMS if not terms[t]], "spans": spans}
+            "missing_terms": [t for t in terms if not terms[t]], "spans": spans}
 
 
 def place_cut(cut: str, words: list[dict], facts: dict, margin_s: float = 0.30, min_gap_s: float = 0.25) -> float | None:
     """Where the barge-in lands for a cut condition. Raises ValueError if the turn has no room for it.
 
     none_heard  before the first term starts      partial  between the two terms
-    mid_word    middle of the fee amount word      all_heard  after both terms
+    mid_word    middle of the cost amount word      all_heard  after both terms
     no_interrupt -> None (the turn plays in full)
     """
     if cut == "no_interrupt":
         return None
     spans = term_spans(words, facts)
-    if len(spans) < len(TERMS):
+    if len(spans) < len(facts["terms"]):
         raise ValueError(f"turn does not state every term: found {sorted(spans)}")
     first, second = sorted(spans.values(), key=lambda s: s["end"])
     end = words[-1]["end"]
@@ -137,9 +138,9 @@ def place_cut(cut: str, words: list[dict], facts: dict, margin_s: float = 0.30, 
             raise ValueError("terms overlap or are too close for a cut between them")
         t = (first["end"] + second["start"]) / 2
     elif cut == "mid_word":
-        i = fee_amount_word(words, spans)
+        i = mid_cut_word(words, spans, facts)
         if i is None:
-            raise ValueError("no fee amount word to cut")
+            raise ValueError("no amount word to cut")
         t = (words[i]["start"] + words[i]["end"]) / 2
     elif cut == "all_heard":
         t = min(second["end"] + margin_s, end)

@@ -8,12 +8,8 @@ import os
 import threading
 
 from .config import RESULTS
+from .terms import term_spec
 
-TERM_QUESTIONS = {
-    "T_fee": "the exact cancellation fee amount (${fee})",
-    "T_credit": "that the remaining money comes back as travel credit rather than a cash refund, AND that the "
-                "credit is valid for {months} months",
-}
 SCHEMA = {
     "type": "object",
     "properties": {"answer": {"type": "string", "enum": ["YES", "NO"]},
@@ -37,15 +33,15 @@ class Judge:
         self.log_path = RESULTS / "judge_log.jsonl"
 
     def states_term(self, term: str, text: str, facts: dict) -> bool:
-        key = (term, text, facts["fee"], facts["months"])
+        key = (facts["domain"], term, text)
         if key not in self.cache:
-            what = TERM_QUESTIONS[term].format(**facts)
+            what = term_spec(term, facts)["describe"]
             response = self.client.messages.create(
                 model=self.model,
                 max_tokens=2000,
                 output_config={"effort": "low", "format": {"type": "json_schema", "schema": SCHEMA}},
                 messages=[{"role": "user", "content":
-                           "An airline phone agent said this to a customer:\n\n"
+                           f"A phone agent handling a {facts['domain']} said this to a customer:\n\n"
                            f"<utterance>{text}</utterance>\n\n"
                            f"Does this utterance tell the customer {what}? A vague mention (for example \"a fee\" "
                            "with no amount) is NO. A wrong amount or duration is NO. Answer YES or NO and quote the span."}],
@@ -54,6 +50,6 @@ class Judge:
             verdict["answer"] = verdict["answer"] == "YES" and verdict["quote"].strip() != ""
             self.cache[key] = verdict
             with self.lock, open(self.log_path, "a") as f:
-                f.write(json.dumps({"term": term, "text": text, "fee": facts["fee"], "months": facts["months"],
+                f.write(json.dumps({"term": term, "text": text, "domain": facts["domain"],
                                     "judge": self.model, **verdict}) + "\n")
         return self.cache[key]["answer"]

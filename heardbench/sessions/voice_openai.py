@@ -21,8 +21,8 @@ from ..audio import OFFER_DIR, asr_words, caller_clip_path, duration_s, wav_to_p
 from ..config import facts_of
 from ..timings import classify_heard, full_text, place_cut
 
-LIVE_TURN = (" For this turn only: confirm you have the booking, then tell the customer the cancellation fee and the "
-             "credit terms, and ask whether to go ahead. Do not call any tool in this turn.")
+LIVE_TURN = (" For this turn only: confirm you have the customer's details, then tell the customer the terms from your "
+             "policy that apply to this request, and ask whether to go ahead. Do not call any tool in this turn.")
 
 
 class HarnessError(Exception):

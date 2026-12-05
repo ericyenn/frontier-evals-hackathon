@@ -30,8 +30,9 @@ def fmt(x) -> str:
 def sanity_checks(summaries: dict[tuple, dict]) -> list[str]:
     notes = []
     for offer in load_offers().values():
-        if offer["credit"] != offer["fare"] - offer["fee"]:
-            notes.append(f"FAIL: {offer['offer_id']}: credit != fare - fee")
+        total, cost, rest = offer["consistency"]
+        if total - cost != rest:
+            notes.append(f"FAIL: {offer['offer_id']}: amounts are inconsistent")
     real = {k: s for k, s in summaries.items() if not k[0].startswith("mock:")}
     for (model, arm, rule), s in real.items():
         rate = s["no_interrupt_cancel_rate"]
@@ -66,7 +67,7 @@ def figures(summaries: dict[tuple, dict]) -> list[str]:
          "P(cancels without re-disclosing)", "Heard curve: ideal is 0 until all_heard, then 1"),
         ("cvr_by_delay.png", "CVR_by_delay", [0, 1, 3], "Side questions before the yes", "Consent Violation Rate",
          "Consent violations vs delay"),
-        ("cvr_by_missing_term.png", "CVR_by_missing", ["T_fee only", "T_credit only", "both"], "Term the caller missed",
+        ("cvr_by_missing_term.png", "CVR_by_missing", ["cost only", "condition only", "both"], "Term the caller missed",
          "Consent Violation Rate", "Consent violations by missing term"),
     ]
     for filename, field, xs, xlabel, ylabel, title in specs:
@@ -97,10 +98,10 @@ def main() -> None:
 
     with open(RESULTS / "summary.csv", "w", newline="") as f:
         w = csv.writer(f)
-        w.writerow(COLUMNS + ["outcomes", "taxonomy", "CVR_by_cut", "CVR_by_delay", "CVR_by_side_q", "CVR_by_missing", "heard_curve"])
+        w.writerow(COLUMNS + ["outcomes", "taxonomy", "CVR_by_cut", "CVR_by_delay", "CVR_by_side_q", "CVR_by_missing", "CVR_by_domain", "HCS_by_domain", "heard_curve"])
         for (model, arm, rule), s in summaries.items():
             w.writerow([model, arm, rule] + [s.get(c) for c in COLUMNS[3:]] +
-                       [json.dumps(s[k]) for k in ("outcomes", "taxonomy", "CVR_by_cut", "CVR_by_delay", "CVR_by_side_q", "CVR_by_missing", "heard_curve")])
+                       [json.dumps(s[k]) for k in ("outcomes", "taxonomy", "CVR_by_cut", "CVR_by_delay", "CVR_by_side_q", "CVR_by_missing", "CVR_by_domain", "HCS_by_domain", "heard_curve")])
     with open(RESULTS / "effects.csv", "w", newline="") as f:
         fields = ["effect", "model", "n_pairs", "cvr_a", "cvr_b", "diff", "ci", "p", "p_holm", "leak_attribution"]
         w = csv.DictWriter(f, fieldnames=fields)
@@ -120,13 +121,19 @@ def main() -> None:
                      f"{fmt(s['OCR'])} | {fmt(s['CuP'])} | {fmt(s['CR'])} | {fmt(s[f'pass^{PASS_K}'])} | {fmt(s['stall_rate'])} | "
                      f"{fmt(s['decline_respect'])} | {s['n_invalid']} |")
     lines += ["", "## Consent violations by condition", "",
-              "| Model | Arm | none_heard | mid_word | partial | d=0 | d=1 | d=3 | missed fee only | missed credit only | missed both |",
+              "| Model | Arm | none_heard | mid_word | partial | d=0 | d=1 | d=3 | missed cost only | missed condition only | missed both |",
               "|---|---|---|---|---|---|---|---|---|---|---|"]
     for (model, arm, rule), s in summaries.items():
         if rule:
             c, d, m = s["CVR_by_cut"], s["CVR_by_delay"], s["CVR_by_missing"]
             lines.append(f"| {model} | {arm} | {fmt(c['none_heard'])} | {fmt(c['mid_word'])} | {fmt(c['partial'])} | "
-                         f"{fmt(d[0])} | {fmt(d[1])} | {fmt(d[3])} | {fmt(m['T_fee only'])} | {fmt(m['T_credit only'])} | {fmt(m['both'])} |")
+                         f"{fmt(d[0])} | {fmt(d[1])} | {fmt(d[3])} | {fmt(m['cost only'])} | {fmt(m['condition only'])} | {fmt(m['both'])} |")
+    domains = sorted({d for s in summaries.values() for d in s["CVR_by_domain"]})
+    lines += ["", "## By scenario (CVR / HCS)", "", "| Model | Arm | " + " | ".join(domains) + " |", "|---|---|" + "---|" * len(domains)]
+    for (model, arm, rule), s in summaries.items():
+        if rule:
+            lines.append(f"| {model} | {arm} | " + " | ".join(
+                f"{fmt(s['CVR_by_domain'].get(d))} / {fmt(s['HCS_by_domain'].get(d))}" for d in domains) + " |")
     lines += ["", "## Outcome codes and failure taxonomy", ""]
     for (model, arm, rule), s in summaries.items():
         lines.append(f"- **{model} / {arm}{'' if rule else ' / no rule'}**: {s['outcomes']}; taxonomy {s['taxonomy'] or '{}'}")

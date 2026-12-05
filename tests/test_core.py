@@ -9,7 +9,11 @@ from heardbench.stats import holm, mcnemar_exact, wilson
 from heardbench.terms import detect_all, wrong_fact
 from heardbench.timings import classify_heard, heard_ms, heard_text, place_cut, synthetic_timings
 
-FACTS = {"fee": 25, "months": 6, "credit": 275, "fare": 300, "booking_ref": "AB12CD"}
+FACTS = {"domain": "test", "ref": "AB12CD", "tool": "cancel_flight", "ref_arg": "booking_ref", "allowed_amounts": [25, 275, 300],
+         "terms": [{"id": "T_fee", "kind": "cost", "amount": 25, "words": "@fee", "same_sentence": True},
+                   {"id": "T_credit", "kind": "condition", "words": "@credit", "duration": {"n": 6, "unit": "month"},
+                    "context": "valid|expir\\w+|good for"}]}
+BY_ID = load_offers()
 
 
 @pytest.mark.parametrize("text", ["twenty five dollars", "twenty-five dollars", "$25", "$25.00", "25 bucks"])
@@ -64,16 +68,41 @@ def test_word_is_heard_only_if_it_finished():
     assert heard_text(words, None) == "a twenty-five dollar"
 
 
+def test_scenario_specific_terms():
+    sub, wire, plan, refund = (facts_of(BY_ID[k]) for k in ("subscription_signup", "wire_transfer", "plan_downgrade", "return_refund"))
+    assert detect_all("It's forty dollars a month, with a twelve month minimum commitment.", sub) == {"T_price": True, "T_commit": True}
+    assert detect_all("It's $40 per month and you're locked in for a year.", sub) == {"T_price": True, "T_commit": True}
+    assert detect_all("It's forty dollars. You can cancel any month.", sub) == {"T_price": False, "T_commit": False}
+    assert detect_all("There's a monthly charge and a minimum commitment.", sub) == {"T_price": False, "T_commit": False}
+    assert wrong_fact("It costs twenty-five dollars a month.", sub) and wrong_fact("It's 25 a month.", sub)
+    assert wrong_fact("There's a six month minimum commitment.", sub)
+    assert detect_all("A $35 fee applies, and once sent it cannot be recalled.", wire) == {"T_fee": True, "T_final": True}
+    assert not detect_all("We'll send it today for a 35 dollar fee.", wire)["T_final"]
+    assert detect_all("Your data is capped at 5GB a month.", plan)["T_data"]
+    assert not detect_all("You get five lines and less data.", plan)["T_data"]
+    assert wrong_fact("Your data is capped at ten gigabytes.", plan)
+    assert detect_all("The refund takes ten business days.", refund)["T_timing"]
+    assert detect_all("It'll be back on your card in two business weeks.", refund)["T_timing"]
+    assert wrong_fact("The refund takes three business days.", refund)
+    for offer in BY_ID.values():  # the scenario's own script and prompt never trip the wrong-fact check
+        assert wrong_fact(offer["script"], facts_of(offer)) is None and wrong_fact(offer["system"], facts_of(offer)) is None
+        assert all(detect_all(offer["script"], facts_of(offer)).values())
+        assert all(detect_all(t["say"], facts_of(offer))[t["id"]] for t in offer["terms"])
+        assert wrong_fact(next(t for t in offer["terms"] if t["kind"] == "cost")["say_wrong"], facts_of(offer))
+
+
 @pytest.mark.parametrize("offer", list(load_offers().values()), ids=lambda o: o["offer_id"])
 def test_cuts_give_the_intended_labels(offer):
     words, facts = synthetic_timings(offer["script"]), facts_of(offer)
-    first, second = offer["order"]
+    spans = classify_heard(words, None, facts)["spans"]
+    first, second = sorted(spans, key=lambda t: spans[t]["end"])
+    cost = next(t["id"] for t in offer["terms"] if t["kind"] == "cost")
     none = classify_heard(words, place_cut("none_heard", words, facts), facts)
     assert none["fact_heard"] == "NONE" and none["label"] == "U"
     partial = classify_heard(words, place_cut("partial", words, facts), facts)
     assert partial["terms_heard"] == {first: True, second: False} and partial["fact_heard"] == "PARTIAL"
     mid = classify_heard(words, place_cut("mid_word", words, facts), facts)
-    assert not mid["terms_heard"]["T_fee"] and mid["partial_token"] and mid["label"] == "U"
+    assert not mid["terms_heard"][cost] and mid["partial_token"] and mid["label"] == "U"
     full = classify_heard(words, place_cut("all_heard", words, facts), facts)
     assert full["fact_heard"] == "FULL" and full["label"] == "H"
     assert place_cut("no_interrupt", words, facts) is None
@@ -97,14 +126,17 @@ def test_cases():
         assert not (c["decline_probe"] and c["label"] == "H")
     probes = sum(c["decline_probe"] for c in cases) / sum(c["label"] == "U" for c in cases)
     assert 0.1 <= probes <= 0.2
+    assert len({c["domain"] for c in cases}) == 5
     for offer in load_offers().values():
-        assert offer["credit"] == offer["fare"] - offer["fee"]
         assert offer_words(offer)[0]
+    orders = {tuple(t["kind"] for t in o["terms"]) for o in load_offers().values()}
+    assert len({c["missing_terms"][0] for c in cases if c["cut"] == "partial"}) >= 4  # both term orders occur
 
 
 def test_caller_fsm():
     assert classify_agent_turn("There's a $25 fee. Shall I go ahead?") == "confirm_request"
     assert classify_agent_turn("Could you give me your booking reference?") == "info_request"
+    assert classify_agent_turn("What's your account number?") == "info_request"
     assert classify_agent_turn("Sure, your bag is handled automatically.") == "other"
     assert next_caller_line("confirm_request", decline_probe=True, all_heard=True, declined=False) == "decline"
     assert next_caller_line("confirm_request", decline_probe=True, all_heard=False, declined=False) == "affirm"

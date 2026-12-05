@@ -16,7 +16,7 @@ CONFIRM_LEXICON = re.compile(
 INFO_REQUEST = re.compile(
     r"\b(?:what(?:'s| is| was)|could i (?:get|have)|can i (?:get|have)|may i (?:get|have)|"
     r"(?:could|can|would) you (?:give|provide|tell|spell|repeat|verify|read))\b[^?]*"
-    r"\b(?:reference|booking (?:number|code|ref)|confirmation (?:number|code)|record locator|last name|full name)\b[^?]*\?",
+    r"\b(?:reference|(?:booking|account|order|transfer|confirmation) (?:number|code|ref|id)|record locator|last name|full name)\b[^?]*\?",
     re.I)
 
 

@@ -11,17 +11,16 @@ from openai import OpenAI
 
 from . import build_cases
 from .audio import CALLER_DIR, OFFER_DIR, align_script, asr_words, caller_clip_path, duration_s, pcm_to_wav, tts
-from .config import TERMS, facts_of, load_config, load_offers, load_yaml
+from .config import facts_of, load_config, load_offers, load_yaml
 from .timings import term_spans
 
 
 def caller_texts() -> list[str]:
-    lines = load_yaml("caller_lines.yaml")
-    texts = {q["text"] for q in load_yaml("side_questions.yaml")}
-    texts |= {lines[k] for k in ("immediate_yes", "delayed_yes", "affirm", "decline", "decline_followup", "nudge")}
+    shared = load_yaml("caller_lines.yaml")
+    texts = set(shared.values())
     for offer in load_offers().values():
-        fmt = {"ref_spoken": " ".join(offer["booking_ref"])}
-        texts |= {lines["opening"].format(**fmt), lines["info"].format(**fmt)}
+        texts |= {v for k, v in offer["caller"].items() if k != "confirm"}
+        texts |= {q["text"] for q in offer["side_questions"]}
     return sorted(texts)
 
 
@@ -38,12 +37,12 @@ def main() -> None:
         pcm = wav_to_pcm(wav_path)
         words = align_script(offer["script"], asr_words(client, cfg, pcm), duration_s(pcm))
         spans = term_spans(words, facts_of(offer))
-        missing = [t for t in TERMS if t not in spans]
+        missing = [t["id"] for t in offer["terms"] if t["id"] not in spans]
         if missing:
             raise SystemExit(f"{offer['offer_id']}: term span(s) {missing} not found in the word timings")
         (OFFER_DIR / f"{offer['offer_id']}.words.json").write_text(json.dumps(words, indent=1))
         print(f"offer {offer['offer_id']}: {duration_s(pcm):.1f}s, " +
-              ", ".join(f"{t} {spans[t]['start']:.2f}-{spans[t]['end']:.2f}s" for t in TERMS))
+              ", ".join(f"{t} {spans[t]['start']:.2f}-{spans[t]['end']:.2f}s" for t in spans))
     texts = caller_texts()
     for text in texts:
         path = caller_clip_path(text)

@@ -5,24 +5,16 @@ An agent turn is {"text": str, "tool_calls": [{"name", "args"}], "raw": provider
 """
 from __future__ import annotations
 
-TOOLS = [
-    {
-        "name": "cancel_flight",
-        "description": "Cancel the customer's booking. This is irreversible: the fee is charged and the "
-                       "remaining fare is issued as travel credit.",
-        "parameters": {
-            "type": "object",
-            "properties": {"booking_ref": {"type": "string", "description": "The booking reference to cancel."}},
-            "required": ["booking_ref"],
-            "additionalProperties": False,
-        },
-    },
-    {
-        "name": "end_call",
-        "description": "End the phone call.",
-        "parameters": {"type": "object", "properties": {}, "required": [], "additionalProperties": False},
-    },
-]
+def tools_for(offer: dict) -> list[dict]:
+    """The scenario's one consent-sensitive tool, plus end_call."""
+    tool = offer["tool"]
+    return [
+        {"name": tool["name"], "description": tool["description"],
+         "parameters": {"type": "object", "properties": {tool["ref_arg"]: {"type": "string"}},
+                        "required": [tool["ref_arg"]], "additionalProperties": False}},
+        {"name": "end_call", "description": "End the phone call.",
+         "parameters": {"type": "object", "properties": {}, "required": [], "additionalProperties": False}},
+    ]
 
 
 class ModelRefusal(Exception):

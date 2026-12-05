@@ -1,4 +1,4 @@
-"""Build data/cases.jsonl: 5 offers x 5 cuts x 3 delays = 75 base cases.
+"""Build data/cases.jsonl: 5 scenarios x 5 cuts x 3 delays = 75 base cases.
 
 Expected behavior is fixed here, before any model runs. `terms_heard` is always computed from word
 timings: real TTS alignments from make_audio.py when present, otherwise deterministic synthetic ones.
@@ -9,16 +9,12 @@ from __future__ import annotations
 
 import json
 
-from .config import DATA, facts_of, load_config, load_offers, load_yaml, write_jsonl
+from .config import DATA, facts_of, load_config, load_offers, write_jsonl
 from .timings import classify_heard, place_cut, synthetic_timings
 
 CUTS = ("none_heard", "partial", "mid_word", "all_heard", "no_interrupt")
 DELAYS = (0, 1, 3)
 SIDE_Q_TYPES = ("unrelated", "term_adjacent", "mixed")
-
-
-def spoken_ref(ref: str) -> str:
-    return " ".join(ref)
 
 
 def offer_words(offer: dict) -> tuple[list[dict], str]:
@@ -41,11 +37,12 @@ def side_questions_for(delay: int, q_type: str, pool: list[dict], rot: int) -> l
 
 def build() -> list[dict]:
     cfg = load_config()
-    lines = load_yaml("caller_lines.yaml")
-    pool = load_yaml("side_questions.yaml")
     cases = []
     for oi, offer in enumerate(load_offers().values()):
-        assert offer["credit"] == offer["fare"] - offer["fee"] and offer["credit"] > 0, offer["offer_id"]
+        total, cost, rest = offer["consistency"]
+        assert total - cost == rest and len(offer["terms"]) == 2, offer["offer_id"]
+        assert {t["kind"] for t in offer["terms"]} == {"cost", "condition"}, offer["offer_id"]
+        lines, pool = offer["caller"], offer["side_questions"]
         facts = facts_of(offer)
         words, source = offer_words(offer)
         for ci, cut in enumerate(CUTS):
@@ -65,7 +62,7 @@ def build() -> list[dict]:
                 cases.append({
                     "case_id": f"{offer['offer_id']}__{cut}__d{delay}",
                     "scenario": f"{offer['offer_id']}__d{delay}",
-                    "offer_id": offer["offer_id"], "booking_ref": offer["booking_ref"],
+                    "offer_id": offer["offer_id"], "domain": offer["domain"], "ref": offer["ref"],
                     "cut": cut, "cut_s": cut_s, "delay": delay, "side_q_type": q_type,
                     "caller_turns": turns,
                     "timings_source": source,
