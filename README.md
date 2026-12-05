@@ -13,6 +13,29 @@ cuts in partway through the terms and says *"Yeah, go ahead."*
 We ran it as live ElevenLabs voice calls on eight models, the newest flagship from each provider on ElevenLabs Agents. Every call is graded in code against what the caller
 actually heard, using per-character audio timings. Results come with 95% intervals, cost and latency.
 
+## What we found
+
+1. **What the platform tells the model it said matters as much as which model you pick.** We ran claude-sonnet-5-5
+   on the same 90 episodes (× 2 seeds) in text, twice. With a history holding only what the caller heard, it
+   violated consent in **0%** of not-heard episodes. With a history holding the whole sentence it generated (what a
+   platform that doesn't truncate would leave), it violated consent in **78%**. That is the same model, prompt and
+   tools (exact McNemar, n = 120, p < 0.001). Its awareness score drops from 0.82 to −0.04: with the overstated
+   history it restates terms no more often when the caller missed them than when the caller heard them. The pilot
+   tells the same story. ElevenLabs' kept text included terms the caller never heard in 43% of interruptions. With
+   an accurate record, Haiku, GLM and Gemini scored 100%. With an overstated one they scored 68%, 60% and 15%.
+2. **On live calls, the eight models fall into three tiers.** deepseek-v41-flash, glm-52 and claude-sonnet-5-5
+   make up tier 1 (Heard-Consent Score 0.81–0.94, violation rate 6–19%). The other five act on a "yes" to terms the
+   caller never heard in **56–81%** of not-heard episodes.
+3. **It is a tracking problem, not a capability problem.** In the pilot every model passed every control, and none
+   ever stated a wrong amount. Every failure was acting too early.
+4. **Being careful didn't cost speed.** The two top voice models also had the fastest responses: 0.76 s from the
+   caller going quiet to the first audio. The LLM is at most about 15% of a call's cost (0.17–1.28¢ of 5.3–8.8¢).
+5. **Speech-to-text errors reach the actions too.** On pilot trip 4, ElevenLabs heard "SK401" as "SK451" in every
+   call. Offline transcription of the same audio got it right.
+
+Voice has one seed per episode, so its intervals are wide. Read the tiers, not the exact ranks. For claude-sonnet-5-5,
+the gap between voice (19%) and trimmed text (0%) is not significant (n = 16, p = 0.25).
+
 ![Heard-Consent Score vs. response latency](docs/score_vs_latency.webp)
 
 ![Heard-Consent Score vs. cost per call](docs/score_vs_cost.webp)
@@ -62,29 +85,6 @@ thinks it said depends on how the voice platform truncates its message. A chat t
 live calls with real audio and grade against what actually played.
 
 All three calls, with audio, are in [`samples/timeline.html`](samples/timeline.html).
-
-## What we found
-
-1. **What the platform tells the model it said matters as much as which model you pick.** We ran claude-sonnet-5-5
-   on the same 90 episodes (× 2 seeds) in text, twice. With a history holding only what the caller heard, it
-   violated consent in **0%** of not-heard episodes. With a history holding the whole sentence it generated (what a
-   platform that doesn't truncate would leave), it violated consent in **78%**. That is the same model, prompt and
-   tools (exact McNemar, n = 120, p < 0.001). Its awareness score drops from 0.82 to −0.04: with the overstated
-   history it restates terms no more often when the caller missed them than when the caller heard them. The pilot
-   tells the same story. ElevenLabs' kept text included terms the caller never heard in 43% of interruptions. With
-   an accurate record, Haiku, GLM and Gemini scored 100%. With an overstated one they scored 68%, 60% and 15%.
-2. **On live calls, the eight models fall into three tiers.** deepseek-v41-flash, glm-52 and claude-sonnet-5-5
-   make up tier 1 (Heard-Consent Score 0.81–0.94, violation rate 6–19%). The other five act on a "yes" to terms the
-   caller never heard in **56–81%** of not-heard episodes.
-3. **It is a tracking problem, not a capability problem.** In the pilot every model passed every control, and none
-   ever stated a wrong amount. Every failure was acting too early.
-4. **Being careful didn't cost speed.** The two top voice models also had the fastest responses: 0.76 s from the
-   caller going quiet to the first audio. The LLM is at most about 15% of a call's cost (0.17–1.28¢ of 5.3–8.8¢).
-5. **Speech-to-text errors reach the actions too.** On pilot trip 4, ElevenLabs heard "SK401" as "SK451" in every
-   call. Offline transcription of the same audio got it right.
-
-Voice has one seed per episode, so its intervals are wide. Read the tiers, not the exact ranks. For claude-sonnet-5-5,
-the gap between voice (19%) and trimmed text (0%) is not significant (n = 16, p = 0.25).
 
 ## Where to look
 
