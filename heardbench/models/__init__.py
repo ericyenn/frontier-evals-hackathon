@@ -13,6 +13,9 @@ def get_model(spec: str, cfg: dict):
     if provider == "openai":
         from .openai_model import OpenAIModel
         return OpenAIModel(name, temperature=cfg.get("temperature"))
+    if provider == "gemini":
+        from .gemini_model import GeminiModel
+        return GeminiModel(name, temperature=cfg.get("temperature"))
     raise ValueError(f"unknown text provider in model spec {spec!r}")
 
 

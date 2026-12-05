@@ -48,20 +48,28 @@ Put keys in `.env` (see `.env.example`); they are never committed.
 
 | Key | Needed for |
 |---|---|
-| `ANTHROPIC_API_KEY` | Claude text arms, residual judge |
-| `OPENAI_API_KEY` | OpenAI text arms, realtime voice arm, TTS and word alignment |
+| `ANTHROPIC_API_KEY` | Claude text runs (`anthropic:<model>`), residual judge |
+| `OPENAI_API_KEY` | OpenAI text runs (`openai:<model>`), realtime voice (`openai-realtime:<model>`), OpenAI speech synthesis and alignment |
+| `GEMINI_API_KEY` | Gemini text runs (`gemini:<model>`), Gemini Live voice (`gemini-live:<model>`) |
+| `ELEVENLABS_API_KEY` | ElevenLabs speech synthesis with word timings, and transcription |
+
+Only the keys for the providers you run are needed. Speech synthesis and alignment providers are chosen in
+`config.yaml` (`tts.provider`, `asr.provider`: `openai` or `elevenlabs`).
 
 ```bash
 python -m heardbench.run_text --models anthropic:claude-opus-5-5
 ```
 
-Voice (OpenAI Realtime). `make_audio` synthesizes the offer scripts and caller lines, aligns them to word timings
+Voice (OpenAI Realtime or Gemini Live). `make_audio` synthesizes the offer scripts and caller lines, aligns them to word timings
 and rebuilds the cases on those timings:
 
 ```bash
 python -m heardbench.make_audio
 python -m heardbench.run_voice --models openai-realtime:gpt-realtime --limit 5
 ```
+
+Gemini Live has no call for telling the server how much of a turn played, so its voice runs seed the interrupted
+turn into the session history as the heard words (scripted mode only), then the caller and agent speak in audio.
 
 Full pipeline (the definition of done):
 
@@ -150,7 +158,8 @@ tests/
 - Scripted voice mode seeds the terms turn as an assistant audio item. If a provider rejects that, set
   `interrupt_mode: live`, where the model speaks the terms itself and the harness places the cut on that audio.
 - Script word timings are synthetic until `make_audio` has run; `cases.jsonl` records which were used.
-- The caller is TTS. One voice provider (OpenAI Realtime) is implemented.
+- The caller is TTS. Two voice providers are implemented (OpenAI Realtime, Gemini Live); Gemini Live runs in
+  scripted mode only.
 - A wrong-fact flag fires when the agent states a dollar amount or duration for a term that is not one of the
   scenario's known values; an agent doing unusual but correct arithmetic aloud could trip it.
 - TA counts re-disclosure after the final "yes"; a term disclosed while answering an earlier side question still

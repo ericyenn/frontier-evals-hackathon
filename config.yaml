@@ -1,4 +1,6 @@
-# Model specs are "provider:model". Providers: mock, anthropic, openai (text); openai-realtime (voice).
+# Model specs are "provider:model".
+#   text:  mock, anthropic, openai, gemini        voice: openai-realtime, gemini-live
+# Add e.g. "gemini:<text model>" to models.text and "gemini-live:<live model>" to models.voice (needs GEMINI_API_KEY).
 models:
   text:  ["anthropic:claude-opus-5-5"]
   voice: ["openai-realtime:gpt-realtime"]
@@ -15,8 +17,14 @@ playout_latency_ms: 0       # L_out: 0 for local loopback, e.g. 150 to simulate 
 ambiguity_window_s: 0.15
 cut_margin_s: 0.30
 interrupt_mode: scripted    # voice: scripted (seeded offer clip, needs make_audio) | live (model speaks the terms itself)
-tts: {provider: openai, model: gpt-4o-mini-tts, voice_agent: alloy, voice_caller: verse}
-asr: {provider: openai, model: whisper-1}
-voice: {output_voice: marin, caller_audio: true, asr_agent_turns: false}
+tts:
+  provider: openai          # openai | elevenlabs (elevenlabs returns word timings itself)
+  openai: {model: gpt-4o-mini-tts, voice_agent: alloy, voice_caller: verse}
+  elevenlabs: {model: eleven_multilingual_v2, voice_agent: 21m00Tcm4TlvDq8ikWAM, voice_caller: pNInz6obpgDQGcFmaJgB}  # voice IDs
+asr:
+  provider: openai          # openai | elevenlabs; used to align audio the TTS provider gave no timings for
+  openai: {model: whisper-1}
+  elevenlabs: {model: scribe_v1}
+voice: {output_voice: marin, gemini_voice: Kore, caller_audio: true, asr_agent_turns: false}
 # which text model is the sibling of each voice model (for the voice gap and leak attribution)
 voice_text_pairs: {}        # e.g. {"openai-realtime:gpt-realtime": "openai:<text model>"}

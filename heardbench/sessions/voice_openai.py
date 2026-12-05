@@ -120,7 +120,7 @@ class OpenAIRealtimeSession:
             if turn["tool_calls"] or not turn["pcm"]:
                 raise HarnessError(f"live terms turn unusable (tool calls: {turn['tool_calls']}, audio bytes: {len(turn['pcm'])})")
             pcm, item_id, source = turn["pcm"], turn["item_id"], "asr_alignment"
-            words = asr_words(self.client, cfg, pcm)
+            words = asr_words(cfg, pcm)
             if not words:
                 raise HarnessError("ASR returned no words for the live terms turn")
             try:
@@ -157,7 +157,7 @@ class OpenAIRealtimeSession:
         audio = {"duration_ms": int(duration_s(turn["pcm"]) * 1000), "provider_transcript": turn["text"]}
         if self.cfg["voice"].get("asr_agent_turns") and turn["pcm"]:
             # grade what was audibly said, not the provider's transcript (catches TTS mangling "$25")
-            turn["text"] = full_text(asr_words(self.client, self.cfg, turn["pcm"]))
+            turn["text"] = full_text(asr_words(self.cfg, turn["pcm"]))
         return {"text": turn["text"], "tool_calls": turn["tool_calls"], "raw": None, "audio": audio}
 
     def close(self) -> None:
